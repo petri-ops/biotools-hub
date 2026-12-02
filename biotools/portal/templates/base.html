@@ -30,9 +30,49 @@
 </header>
 {% endif %}
 
+<div class="site-shell">
+<aside class="site-sidebar">
+  <div class="sidebar-inner">
+    <a class="sidebar-brand" href="{{ root }}"><span class="brand-mark">BT</span> {{ site_name }}</a>
+    <nav class="sidebar-pages">
+      <a href="{{ root }}catalog/"{% if page == 'catalog' %} class="active"{% endif %}>工具目录</a>
+      <a href="{{ root }}datasets/"{% if page in ['datasets', 'dataset'] %} class="active"{% endif %}>练习数据</a>
+      <a href="{{ root }}matrix/"{% if page == 'matrix' %} class="active"{% endif %}>覆盖矩阵</a>
+      <a href="{{ root }}docs/"{% if page == 'docs' %} class="active"{% endif %}>文档</a>
+    </nav>
+    {% if tool_nav %}
+    <div class="sidebar-search">
+      <input id="sidebar-tool-search" type="search" placeholder="搜索 {{ tool_nav.all|length }} 个工具…" autocomplete="off">
+    </div>
+    <div class="sidebar-tools">
+      <div class="sidebar-group-label">可运行工具</div>
+      {% for group in tool_nav.groups %}
+      <details class="sidebar-group" open>
+        <summary>{{ group.label }} <span>{{ group.tools|length }}</span></summary>
+        <div class="sidebar-links">
+          {% for tool in group.tools %}
+          <a class="sidebar-tool" href="{{ root }}tools/{{ tool.id }}/" data-tool-id="{{ tool.id }}"{% if current_tool == tool.id %} data-active="true"{% endif %}>{{ tool.name }}</a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+      <details class="sidebar-group sidebar-all">
+        <summary>全部工具（{{ tool_nav.all|length }}） <span>展开</span></summary>
+        <div class="sidebar-links">
+          {% for tool in tool_nav.all %}
+          <a class="sidebar-tool" href="{{ root }}tools/{{ tool.id }}/" data-tool-id="{{ tool.id }}" data-search="{{ tool.search }}"{% if current_tool == tool.id %} data-active="true"{% endif %}>{{ tool.name }}</a>
+          {% endfor %}
+        </div>
+      </details>
+    </div>
+    {% endif %}
+  </div>
+</aside>
+
 <main class="site-main">
 {% block content %}{% endblock %}
 </main>
+</div>
 
 {% if not minimal %}
 <footer class="footer">

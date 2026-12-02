@@ -58,6 +58,25 @@
     installButtons[0].classList.add("active");
   }
 
+  // Sidebar tool search
+  const sidebarSearch = document.getElementById("sidebar-tool-search");
+  if (sidebarSearch) {
+    const tools = $$(".sidebar-tool");
+    sidebarSearch.addEventListener("input", () => {
+      const needle = sidebarSearch.value.trim().toLowerCase();
+      tools.forEach((tool) => {
+        const text = `${tool.textContent || ""} ${tool.dataset.search || ""}`.toLowerCase();
+        tool.hidden = needle ? !text.includes(needle) : false;
+      });
+      if (needle) {
+        $$(".sidebar-group").forEach((group) => {
+          const visible = $$(".sidebar-tool", group).some((tool) => !tool.hidden);
+          if (visible) group.open = true;
+        });
+      }
+    });
+  }
+
   // Catalog filters
   const table = document.getElementById("catalog-table");
   if (table) {

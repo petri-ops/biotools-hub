@@ -29,6 +29,12 @@ def test_portal_build(settings, tmp_path: Path):
     assert "/tools/fastp/report/" in (out / "sitemap.xml").read_text(encoding="utf-8")
     assert (out / ".nojekyll").is_file()
 
+    home_check = (out / "index.html").read_text(encoding="utf-8")
+    assert 'class="site-sidebar"' in home_check
+    assert "sidebar-tool-search" in home_check
+    assert "可运行工具" in home_check
+    assert "全部工具（363）" in home_check
+
     tool_page = (out / "tools" / "fastp" / "index.html").read_text(encoding="utf-8")
     assert "fastp" in tool_page
     assert "Q30" in tool_page
@@ -53,6 +59,8 @@ def test_portal_build(settings, tmp_path: Path):
     assert "封装定义（spec）" in tool_page
     assert "ParamType.INT" not in tool_page
     assert "<th>必填</th>" not in tool_page
+    assert 'data-tool-id="fastp"' in tool_page
+    assert 'data-active="true"' in tool_page
     assert 'class="container tool-hero"' in tool_page
     assert 'class="container tool-layout"' in tool_page
     assert "toc-link" not in tool_page

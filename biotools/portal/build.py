@@ -202,6 +202,52 @@ def load_reports(settings: Settings) -> dict[str, dict[str, Any]]:
     return reports
 
 
+NAV_GROUPS = [
+    ("QC / 预处理", "qc_preprocessing"),
+    ("比对 / 组装", "alignment_assembly"),
+    ("定量", "quantification"),
+    ("变异检测", "variant_calling"),
+    ("变异注释", "variant_annotation"),
+    ("差异 / 富集", "differential_analysis"),
+    ("表观组", "epigenomic_analysis"),
+    ("单细胞 / 空间", "singlecell_analysis"),
+    ("微生物 / 宏基因组", "microbiome_analysis"),
+    ("系统发育", "phylogenetic_analysis"),
+    ("结构建模", "structure_analysis"),
+    ("统计 / 可视化", "statistical_testing"),
+]
+
+
+def build_tool_nav(tools: list[dict[str, Any]]) -> dict[str, Any]:
+    """Group runnable tools by analysis stage; keep all tools searchable."""
+    runnable = [tool for tool in tools if tool.get("has_spec")]
+    grouped: dict[str, list[dict[str, str]]] = {label: [] for label, _ in NAV_GROUPS}
+    other: list[dict[str, str]] = []
+    for tool in runnable:
+        stages = set(tool.get("stages", []))
+        placed = False
+        for label, stage_id in NAV_GROUPS:
+            if stage_id in stages:
+                grouped[label].append({"id": tool["id"], "name": tool["name"]})
+                placed = True
+                break
+        if not placed:
+            other.append({"id": tool["id"], "name": tool["name"]})
+    if other:
+        grouped["其他"] = other
+    return {
+        "groups": [
+            {"label": label, "tools": items}
+            for label, items in grouped.items()
+            if items
+        ],
+        "all": [
+            {"id": tool["id"], "name": tool["name"], "search": tool.get("search_text", "")}
+            for tool in tools
+        ],
+    }
+
+
 def _human_size(num_bytes: int | float) -> str:
     size = float(num_bytes)
     for unit in ("B", "KB", "MB", "GB", "TB"):
@@ -334,6 +380,7 @@ def build_portal(
         "omics": omics_items,
         "stages": stage_items,
         "docs_pages": docs_pages,
+        "tool_nav": build_tool_nav(tools),
     }
 
     # Home
@@ -379,6 +426,7 @@ def build_portal(
         context.update(
             common_nav,
             tool=tool,
+            current_tool=tool["id"],
             tool_json=_json_for_html(
                 {
                     "id": tool["id"],
@@ -405,7 +453,9 @@ def build_portal(
                 title=f"{tool['name']} 报告 · {config.site_name}",
                 description=tool.get("summary") or config.description,
             )
-            report_context.update(common_nav, tool=tool, minimal=True)
+            report_context.update(
+                common_nav, tool=tool, current_tool=tool["id"], minimal=True
+            )
             _write_html(
                 env,
                 "tool_report.html",
