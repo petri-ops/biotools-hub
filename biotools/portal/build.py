@@ -24,6 +24,7 @@ ASSET_DIR = PORTAL_DIR / "assets"
 DOCS = [
     ("spec", "封装规范", "docs/SPEC.md"),
     ("data", "练习数据", "docs/DATA.md"),
+    ("deployment", "部署方式", "docs/DEPLOYMENT.md"),
     ("survey", "DeepSeek 调研", "docs/SURVEY.md"),
     ("testing", "真实数据测试", "docs/TESTING.md"),
     ("contributing", "贡献指南", "CONTRIBUTING.md"),
@@ -209,6 +210,7 @@ def _base_context(
         "site_name": config.site_name,
         "description": description or config.description,
         "repo_url": config.repo_url,
+        "repo_slug": config.repo_url.removeprefix("https://github.com/").strip("/"),
         "base_url": config.base_url.rstrip("/"),
         "lang": config.lang,
         "root": root,

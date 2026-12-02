@@ -138,6 +138,9 @@ class PracticeSpec(BaseModel):
     expect: PracticeExpect = Field(default_factory=PracticeExpect)
     steps: list[PracticeStep] = Field(default_factory=list)
     runtime: Literal["short", "medium", "long"] = "short"
+    cloud_targets: list[Literal["binder", "colab"]] = Field(
+        default_factory=lambda: ["binder", "colab"]
+    )
     notes: str = ""
 
     @model_validator(mode="after")

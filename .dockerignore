@@ -1,0 +1,14 @@
+.git
+.venv
+.venv-install
+.env
+.cache
+.pytest_cache
+runs
+site
+dist
+build
+survey
+practice_runs
+*.egg-info
+/data

@@ -24,3 +24,4 @@ steps:
   text: pLDDT 是局部置信度，pTM/ipTM 是全局/界面置信度；不要用预测结构直接推断功能。
 runtime: long
 notes: 需要 colabfold_batch、模型权重与足够内存；没有 GPU 也可以 CPU 运行但较慢。
+cloud_targets: []

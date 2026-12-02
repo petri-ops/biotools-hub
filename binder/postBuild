@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Binder builds the repo; install the package from the checkout.
+python -m pip install --no-cache-dir -e .

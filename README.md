@@ -166,7 +166,31 @@ python scripts/check_test_data_policy.py
 
 数据集设计、云源策略与镜像方案见 [docs/DATA.md](docs/DATA.md)；测试规则见 [docs/TESTING.md](docs/TESTING.md)。
 
-### 1.6 开源协作
+### 1.6 云端学习与本地部署
+
+同一份练习单同时支持云端和本地：
+
+```bash
+# 生成 Colab/Binder notebook
+biotools practice notebooks
+
+# 本地 CLI（大数据/私有数据）
+biotools practice run fastp
+
+# 本地 Docker（跨平台固定环境）
+docker compose build
+docker compose run --rm biotools practice run fastp
+```
+
+- **Binder**：免账号，云端 Linux，临时会话，约 1–2 GB RAM；
+- **Colab**：需要 Google 账号，资源更宽松但不保证；
+- **本地 CLI**：Linux/macOS 原生，Windows 用 Git Bash/WSL2；
+- **Docker Compose**：Win/Mac/Linux 通用，数据只读挂载；
+- **SSH/SLURM**：大数据与生产分析。
+
+详细选型、资源限制与数据挂载见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+
+### 1.7 开源协作
 
 - 仓库：`https://github.com/petri-ops/biotools-hub`
 - 许可证：MIT

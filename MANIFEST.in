@@ -11,6 +11,11 @@ include LICENSE
 include docs/SPEC.md
 include docs/SURVEY.md
 include docs/DATA.md
+include docs/DEPLOYMENT.md
 include docs/TESTING.md
+include Dockerfile
+include docker-compose.yml
+recursive-include binder *
+recursive-include practice/notebooks *.ipynb
 include examples/biotools.yaml
 include portal.yaml

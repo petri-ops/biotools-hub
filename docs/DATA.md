@@ -149,6 +149,8 @@ inputs:
 - 13 个工具练习包：fastqc、fastp、seqkit、cutadapt、minimap2、quast、megahit、prokka、samtools、featurecounts、scanpy、mmseqs2、colabfold
 - 覆盖 50 个真实可运行工具中的 13 个（`demo_qc` 不计）
 - 已用真实 E. coli 数据实际跑通 `seqkit`（`num_seqs > 0`, `sum_len > 0`）
+- 云端 notebook：12 个（colabfold 标记为 local/HPC；scanpy 仅 Colab）
+- 本地部署：CLI、Docker Compose、Dev Container、SSH/SLURM
 
 ```bash
 biotools practice coverage
@@ -182,6 +184,8 @@ biotools practice show fastp
 biotools practice prepare fastp
 biotools practice run fastp
 biotools practice run seqkit --dry-run
+biotools practice notebooks          # 生成 Colab/Binder notebook
+biotools practice coverage
 ```
 
 缓存位置：`.cache/datasets/<dataset-id>/`；工作区：`practice_runs/<tool>/`。

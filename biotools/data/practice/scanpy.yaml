@@ -28,3 +28,5 @@ steps:
   text: 查看 UMAP、marker 表和 QC JSON；检查线粒体比例与聚类数。
 runtime: medium
 notes: 不包含 doublet/批次整合；这是学习流程，不是完整分析 SOP。
+cloud_targets:
+- colab

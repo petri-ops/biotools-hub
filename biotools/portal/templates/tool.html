@@ -151,6 +151,15 @@
         {% for dataset_id in tool.practice.datasets %}<a class="chip" href="{{ root }}datasets/{{ dataset_id }}/">{{ dataset_id }}</a>{% endfor %}
         {% for metric in tool.practice.expect.metrics.keys() %}<span class="chip">{{ metric }}</span>{% endfor %}
       </div>
+      <div class="cloud-actions">
+        {% if 'binder' in tool.practice.cloud_targets %}
+        <a class="btn" href="https://mybinder.org/v2/gh/{{ repo_slug }}/main?labpath=practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">在 Binder 运行</a>
+        {% endif %}
+        {% if 'colab' in tool.practice.cloud_targets %}
+        <a class="btn btn-primary" href="https://colab.research.google.com/github/{{ repo_slug }}/blob/main/practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">在 Colab 打开</a>
+        {% endif %}
+        <span class="muted small">云端 Linux；Binder 免账号但临时，Colab 需 Google 账号</span>
+      </div>
       <div class="practice-commands">
         <div class="copy-line">
           <span class="code-title">准备数据</span>

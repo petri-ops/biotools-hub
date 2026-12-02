@@ -1,0 +1,13 @@
+services:
+  biotools:
+    build:
+      context: .
+      args:
+        # 在这里加你常用的工具；默认只装一套轻量 QC/统计工具
+        BIOTOOLS_TOOLS: "fastp seqkit samtools subread"
+    image: biotools-hub:local
+    volumes:
+      - ./data:/data:ro
+      - ./runs:/runs
+    working_dir: /runs
+    entrypoint: ["biotools"]

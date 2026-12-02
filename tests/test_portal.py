@@ -33,6 +33,16 @@ def test_portal_build(settings, tmp_path: Path):
     assert "tool-data" in tool_page
     assert "真实数据练习" in tool_page
     assert "biotools practice run fastp" in tool_page
+    assert "mybinder.org" in tool_page
+    assert "colab.research.google.com" in tool_page
+
+    scanpy_page = (out / "tools" / "scanpy" / "index.html").read_text(encoding="utf-8")
+    assert "colab.research.google.com" in scanpy_page
+    assert "mybinder.org" not in scanpy_page
+
+    colabfold_page = (out / "tools" / "colabfold" / "index.html").read_text(encoding="utf-8")
+    assert "mybinder.org" not in colabfold_page
+    assert "colab.research.google.com" not in colabfold_page
 
     api = json.loads((out / "api" / "tools.json").read_text(encoding="utf-8"))
     assert len(api["tools"]) >= 350

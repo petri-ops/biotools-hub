@@ -938,12 +938,28 @@ def practice_list(ctx: click.Context, as_json: bool) -> None:
             item.tool,
             item.dataset,
             item.runtime,
+            ",".join(item.cloud_targets) or "local-only",
             ", ".join(item.expect.metrics.keys()) or "-",
             item.title,
         ]
         for item in sorted(practices.values(), key=lambda x: x.tool)
     ]
-    _print_table(["工具", "数据集", "耗时", "预期指标", "练习"], rows)
+    _print_table(["工具", "数据集", "耗时", "云端", "预期指标", "练习"], rows)
+
+
+@practice.command("notebooks")
+@click.option("--out", type=click.Path(file_okay=False), default="practice/notebooks", show_default=True)
+@click.option("--tool", "tool_id", default=None, help="只生成一个工具")
+@click.pass_context
+@guard
+def practice_notebooks(ctx: click.Context, out: str, tool_id: str | None) -> None:
+    """生成 Colab/Binder notebook（云端 Linux，不占本地资源）。"""
+    from .notebooks.generator import generate_notebooks
+
+    written = generate_notebooks(_settings(ctx), out, tool_id=tool_id)
+    click.echo(f"notebooks written: {len(written)}")
+    for path in written:
+        click.echo(f"  {path}")
 
 
 @practice.command("coverage")
@@ -995,6 +1011,7 @@ def practice_show(ctx: click.Context, tool_id: str, as_json: bool) -> None:
     click.echo(f"{item.title} ({item.tool})")
     click.echo(item.description)
     click.echo(f"dataset: {item.dataset} · runtime: {item.runtime}")
+    click.echo(f"cloud:   {', '.join(item.cloud_targets) or 'local/HPC only'}")
     for slot in item.inputs:
         dataset_id = slot.dataset or item.dataset
         click.echo(f"  input {slot.name}: [{dataset_id}] {slot.path} ({slot.type})")
