@@ -4,12 +4,6 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
-  function shellQuote(value) {
-    const text = String(value);
-    if (/^[A-Za-z0-9_@%+=:,./-]+$/.test(text)) return text;
-    return "'" + text.replace(/'/g, "'\\''") + "'";
-  }
-
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
@@ -196,46 +190,4 @@
     apply();
   }
 
-  // Command builder
-  const dataElement = document.getElementById("tool-data");
-  if (dataElement) {
-    let data;
-    try {
-      data = JSON.parse(dataElement.textContent);
-    } catch (err) {
-      data = null;
-    }
-    if (data && data.spec) {
-      const output = document.querySelector("#command-output code");
-      const rebuild = () => {
-        const parts = ["biotools", "run", data.id];
-        $$("[data-input]").forEach((field) => {
-          const value = (field.value || "").trim();
-          if (value) parts.push("-i", `${field.getAttribute("data-input")}=${value}`);
-        });
-        $$("[data-param]").forEach((field) => {
-          const name = field.getAttribute("data-param");
-          const type = field.getAttribute("data-param-type");
-          if (type === "bool") {
-            const value = field.checked;
-            const initial = field.defaultChecked;
-            if (value !== initial) parts.push("-p", `${name}=${value}`);
-            return;
-          }
-          const value = (field.value || "").trim();
-          const initial = (field.getAttribute("data-default") || "").trim();
-          if (value && value !== initial) parts.push("-p", `${name}=${value}`);
-        });
-        output.textContent = parts.map(shellQuote).join(" ");
-      };
-      $$("[data-input], [data-param]").forEach((field) => {
-        field.addEventListener("input", rebuild);
-        field.addEventListener("change", rebuild);
-      });
-      const button = document.getElementById("build-command");
-      if (button) button.addEventListener("click", rebuild);
-      const hasInput = $$("[data-input]").some((field) => (field.value || "").trim());
-      if (hasInput) rebuild();
-    }
-  }
 })();

@@ -32,8 +32,11 @@ def test_portal_build(settings, tmp_path: Path):
     tool_page = (out / "tools" / "fastp" / "index.html").read_text(encoding="utf-8")
     assert "fastp" in tool_page
     assert "Q30" in tool_page
-    assert "input-r1" in tool_page
-    assert "tool-data" in tool_page
+    assert "command-stack" in tool_page
+    assert "真实数据一键运行" in tool_page
+    assert "用自己的数据" in tool_page
+    assert "biotools run fastp" in tool_page
+    assert "build-command" not in tool_page
     assert "真实数据练习" in tool_page
     assert "biotools practice run fastp" in tool_page
     assert "mybinder.org" in tool_page

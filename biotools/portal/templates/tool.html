@@ -33,49 +33,39 @@
       <div class="block-head">
         <span class="block-num">01</span>
         <div>
-          <h2>生成运行命令</h2>
-          <p class="muted">填写输入后复制命令，在本机/服务器运行。本站不执行分析。</p>
+          <h2>运行命令</h2>
+          <p class="muted">复制命令到本机/服务器执行。本站静态展示，不执行分析。</p>
         </div>
       </div>
-      <div class="run-grid">
-        <div class="run-form">
-          {% for input in tool.spec.inputs %}
-          <label class="field">
-            <span>{{ input.name }}{% if input.required %} *{% endif %}</span>
-            <input id="input-{{ input.name }}" data-input="{{ input.name }}" placeholder="{{ input.format or 'path' }}" autocomplete="off">
-            <small>{{ input.description or input.format or '' }}</small>
-          </label>
-          {% endfor %}
-          <details class="advanced">
-            <summary>高级参数（{{ tool.spec.params|length }} 个，默认即可）</summary>
-            <div class="param-grid">
-              {% for param in tool.spec.params %}
-              <label class="field">
-                <span>{{ param.name }}</span>
-                {% if param.type == 'bool' %}
-                <input id="param-{{ param.name }}" data-param="{{ param.name }}" data-param-type="bool" type="checkbox" {% if param.default %}checked{% endif %}>
-                {% elif param.choices %}
-                <select id="param-{{ param.name }}" data-param="{{ param.name }}">
-                  {% for choice in param.choices %}<option value="{{ choice }}" {% if param.default == choice %}selected{% endif %}>{{ choice }}</option>{% endfor %}
-                </select>
-                {% else %}
-                <input id="param-{{ param.name }}" data-param="{{ param.name }}" data-param-type="{{ param.type | string | replace('ParamType.', '') | lower }}" data-default="{{ param.default if param.default is not none else '' }}" value="{{ param.default if param.default is not none else '' }}" autocomplete="off">
-                {% endif %}
-                <small>{{ param.description or '使用默认值即可' }}</small>
-              </label>
-              {% endfor %}
-            </div>
-          </details>
-          <button class="btn btn-primary" id="build-command" type="button">生成命令</button>
-        </div>
-        <div class="run-output">
-          <div class="copy-line">
-            <span class="code-title">可复制命令</span>
-            <button class="btn btn-small" type="button" data-copy-target="command-output">复制</button>
+      <div class="command-stack">
+        {% if tool.practice %}
+        <div class="command-item">
+          <div class="command-item-head">
+            <strong>真实数据一键运行</strong>
+            <span class="badge badge-run">推荐</span>
           </div>
-          <pre id="command-output" class="code"><code>{{ tool.example_command }}</code></pre>
-          <p class="muted small">先用 <code>--dry-run</code> 确认路径与参数；需要解读报告时加 <code>--llm</code>。</p>
-          <script type="application/json" id="tool-data">{{ tool_json | safe }}</script>
+          <div class="copy-line">
+            <code>{{ tool.practice.run_command }}</code>
+            <button class="btn btn-small" type="button" data-copy-text="{{ tool.practice.run_command }}">复制</button>
+          </div>
+          <p class="muted small">
+            使用公开真实数据集 <code>{{ tool.practice.dataset }}</code>，自动下载校验、运行并检查指标。
+            无数据可先 <code>biotools practice prepare {{ tool.id }}</code>。
+          </p>
+        </div>
+        {% endif %}
+        <div class="command-item">
+          <div class="command-item-head">
+            <strong>用自己的数据</strong>
+            <span class="muted small">按需修改输入路径</span>
+          </div>
+          <div class="copy-line">
+            <code>{{ tool.example_command }}</code>
+            <button class="btn btn-small" type="button" data-copy-text="{{ tool.example_command }}">复制</button>
+          </div>
+          <p class="muted small">
+            <code>&lt;...&gt;</code> 是占位符，请替换为真实路径。先用 <code>--dry-run</code> 确认命令与路径，再正式运行。
+          </p>
         </div>
       </div>
     </section>

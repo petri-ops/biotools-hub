@@ -267,6 +267,15 @@ table { width: 100%; border-collapse: collapse; }
 .chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
 .chip-list .chip { font-size: 12px; line-height: 1.5; }
 
+/* Command stack */
+.command-stack { display: flex; flex-direction: column; gap: 12px; }
+.command-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.command-item-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.command-item-head strong { font-size: 14px; }
+.command-item .copy-line code { flex: 1; white-space: pre-wrap; word-break: break-all; background: transparent; padding: 0; }
+.command-item .copy-line { align-items: flex-start; gap: 10px; }
+.command-item p { margin: 8px 0 0; }
+
 /* Report snapshot card + right-side drawer */
 .report-card { border-color: #cfe0f6; background: linear-gradient(180deg, #f5f9ff, #fff); }
 .report-snapshot { margin: 6px 0 8px; font-size: 12.5px; color: #475467; line-height: 1.5; }
