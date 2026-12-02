@@ -996,7 +996,8 @@ def practice_show(ctx: click.Context, tool_id: str, as_json: bool) -> None:
     click.echo(item.description)
     click.echo(f"dataset: {item.dataset} · runtime: {item.runtime}")
     for slot in item.inputs:
-        click.echo(f"  input {slot.name}: {slot.path} ({slot.type})")
+        dataset_id = slot.dataset or item.dataset
+        click.echo(f"  input {slot.name}: [{dataset_id}] {slot.path} ({slot.type})")
     for key, value in item.params.items():
         click.echo(f"  param {key}: {value}")
     for key, expression in item.expect.metrics.items():

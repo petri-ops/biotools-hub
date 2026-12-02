@@ -29,3 +29,10 @@ def test_practice_registry(settings):
         assert practice.dataset in datasets
         assert practice.inputs
         assert practice.expect.metrics or practice.expect.status == "any"
+
+
+def test_multi_dataset_practice(settings):
+    practices = load_practices(settings)
+    minimap2 = practices["minimap2"]
+    used = {slot.dataset or minimap2.dataset for slot in minimap2.inputs}
+    assert used == {"fasta-ecoli-reference", "fastq-pe-ecoli"}

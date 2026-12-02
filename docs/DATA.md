@@ -121,6 +121,20 @@ runtime: short
 notes: ...
 ```
 
+### 多数据集练习
+
+`dataset` 是默认数据集；每个 input 可以用 `dataset` 覆盖，支持两个及以上数据集：
+
+```yaml
+tool: minimap2
+dataset: fasta-ecoli-reference       # 默认
+inputs:
+  - {name: reference, path: ecoli_ref.fna, type: file}
+  - {name: reads, path: R1.fastq.gz, type: file, dataset: fastq-pe-ecoli}
+```
+
+`biotools practice prepare minimap2` 会同时下载/校验两个数据集，把两个输入复制到同一 workspace，并生成完整命令。这样比顶层 `datasets: [A, B]` 更明确，尤其适合“多个 FASTQ + 参考 + GTF/VCF”的工具。
+
 `biotools practice run` 会：
 
 1. 下载并校验数据。
