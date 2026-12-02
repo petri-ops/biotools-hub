@@ -402,7 +402,7 @@ def build_portal(
                 stats,
                 root="../../../",
                 page="tool_report",
-                title=f"{tool['name']} 报告与解读 · {config.site_name}",
+                title=f"{tool['name']} 报告 · {config.site_name}",
                 description=tool.get("summary") or config.description,
             )
             report_context.update(common_nav, tool=tool, minimal=True)

@@ -41,7 +41,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert "biotools practice run fastp" in tool_page
     assert "mybinder.org" in tool_page
     assert "colab.research.google.com" in tool_page
-    assert "查看完整报告与解读" in tool_page
+    assert "打开完整报告" in tool_page
     assert "../../tools/fastp/report/" in tool_page
     assert 'class="tool-nav"' in tool_page
     assert 'class="tool-report"' in tool_page
@@ -62,14 +62,15 @@ def test_portal_build(settings, tmp_path: Path):
     assert 'id="install"' not in tool_page
 
     report_page = (out / "tools" / "fastp" / "report" / "index.html").read_text(encoding="utf-8")
-    assert "fastp · 报告与解读" in report_page
+    assert "fastp · 报告" in report_page
     assert "一体化 FASTQ 质控与修剪工具" in report_page
     assert "k-mer" in report_page
     assert "运行后填充" in report_page
     assert "解读规则" in report_page
-    assert "核心指标与含义" in report_page
     assert 'class="topbar"' not in report_page
-    assert "返回 fastp 工具页" in report_page
+    assert "report-doc" in report_page
+    assert "Layer 1" not in report_page
+    assert "报告章节" not in report_page
 
     home_page = (out / "index.html").read_text(encoding="utf-8")
     assert "一条命令启动本地运行环境" in home_page
@@ -85,9 +86,9 @@ def test_portal_build(settings, tmp_path: Path):
 
     seqkit_page = (out / "tools" / "seqkit" / "index.html").read_text(encoding="utf-8")
     assert 'class="report-panel"' in seqkit_page
-    assert "查看完整报告与解读" in seqkit_page
+    assert "打开完整报告" in seqkit_page
     seqkit_report = (out / "tools" / "seqkit" / "report" / "index.html").read_text(encoding="utf-8")
-    assert "已有真实运行实例" in seqkit_report
+    assert "查看该工具的真实运行报告" in seqkit_report
     assert "../../../reports/seqkit/report.html" in seqkit_report
 
     api = json.loads((out / "api" / "tools.json").read_text(encoding="utf-8"))
