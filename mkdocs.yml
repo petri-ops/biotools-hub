@@ -1,0 +1,60 @@
+site_name: biotools-hub
+site_description: 生信工具全景目录、统一封装运行时与真实数据练习
+site_url: https://petri-ops.github.io/biotools-hub/
+repo_url: https://github.com/petri-ops/biotools-hub
+edit_uri: edit/main/
+
+docs_dir: .mkdocs-src
+site_dir: site-mkdocs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - scripts/mkdocs_gen.py
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - 首页: index.md
+  - 工具目录:
+      - 全部工具: catalog.md
+      - 可运行工具: runnable.md
+  - 练习数据: datasets.md
+  - 文档:
+      - 文档首页: docs/index.md
+      - 封装规范: docs/spec.md
+      - 数据规范: docs/data.md
+      - 部署方式: docs/deployment.md
+      - 真实数据测试: docs/testing.md
+      - 贡献指南: docs/contributing.md

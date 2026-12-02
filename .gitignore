@@ -15,6 +15,8 @@ survey/out/
 .venv-install/
 
 site/
+site-mkdocs/
+.mkdocs-src/
 survey/test_out/
 
 practice_runs/

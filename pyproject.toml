@@ -27,6 +27,12 @@ Issues = "https://github.com/petri-ops/biotools-hub/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1.2"]
+docs = [
+  "mkdocs>=1.6",
+  "mkdocs-material>=9.5",
+  "mkdocs-gen-files>=0.5",
+  "pymdown-extensions>=10",
+]
 
 [project.scripts]
 biotools = "biotools.cli:main"
