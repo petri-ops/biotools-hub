@@ -4,7 +4,7 @@ ARG BIOTOOLS_TOOLS="fastp seqkit samtools subread"
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends bash curl ca-certificates git \
+    && apt-get install -y --no-install-recommends bash curl ca-certificates git bzip2 \
     && rm -rf /var/lib/apt/lists/*
 
 # micromamba for pinned conda/bioconda tools
