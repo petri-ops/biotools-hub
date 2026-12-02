@@ -20,7 +20,6 @@ def test_portal_build(settings, tmp_path: Path):
     assert (out / "docs" / "spec" / "index.html").is_file()
     assert (out / "datasets" / "index.html").is_file()
     assert (out / "datasets" / "fastq-pe-ecoli" / "index.html").is_file()
-    assert (out / "reports" / "index.html").is_file()
     assert (out / "reports" / "seqkit" / "report.html").is_file()
     assert (out / "api" / "reports.json").is_file()
     assert (out / "api" / "tools.json").is_file()

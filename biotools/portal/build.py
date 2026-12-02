@@ -426,20 +426,7 @@ def build_portal(
             context,
         )
 
-    # Published real-run example reports
-    reports_context = _base_context(
-        config,
-        stats,
-        root="../",
-        page="reports",
-        title=f"真实运行实例报告 · {config.site_name}",
-    )
-    reports_context.update(
-        common_nav, reports=[reports[key] for key in sorted(reports)]
-    )
-    _write_html(
-        env, "reports_index.html", out / "reports" / "index.html", reports_context
-    )
+    # Copy published reports next to the tool pages that link to them.
     for tool_id in sorted(reports):
         source = settings.reports_dir / tool_id
         target = out / "reports" / tool_id
@@ -576,7 +563,6 @@ def build_portal(
             f"{base}/matrix/",
             f"{base}/docs/",
             f"{base}/datasets/",
-            f"{base}/reports/",
         ]
         urls.extend(f"{base}/tools/{tool['id']}/" for tool in tools)
         urls.extend(f"{base}/datasets/{dataset_id}/" for dataset_id in dataset_views)

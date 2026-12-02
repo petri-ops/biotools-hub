@@ -101,7 +101,7 @@ biotools run fastp -i r1=/scratch/R1.fq.gz -i r2=/scratch/R2.fq.gz --backend slu
 
 ## 7. 发布真实运行实例报告
 
-门户的「实例报告」页展示**真实跑通**的报告，而不是模板或模拟结果。流程：
+工具页的「已有真实运行实例」入口指向**真实跑通**的报告，而不是模板或模拟结果。报告按工具存放在 `biotools/data/reports/<tool>/`，门户构建时复制到 `site/reports/<tool>/`，只从对应工具页链接过去。流程：
 
 ```bash
 # 1. 本地安装工具（二进制放在 .local/bin，已 gitignore）
