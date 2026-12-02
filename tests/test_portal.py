@@ -75,7 +75,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert "k-mer" in report_page
     assert "运行后填充" in report_page
     assert "解读规则" in report_page
-    assert 'class="topbar"' not in report_page
+    assert 'class="topbar"' in report_page
     assert "report-doc" in report_page
     assert "Layer 1" not in report_page
     assert "报告章节" not in report_page
