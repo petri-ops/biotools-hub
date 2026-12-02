@@ -95,6 +95,31 @@ runs/&lt;run_id&gt;/report.html</code></pre>
 <section class="container section">
   <div class="section-head">
     <div>
+      <span class="eyebrow">Local deployment</span>
+      <h2>一条命令启动本地运行环境</h2>
+      <p class="muted">镜像已发布到 GHCR，无需 Conda/Docker 构建即可复现；数据只读挂载，输出写到本地 <code>runs/</code>。</p>
+    </div>
+    <a class="text-link" href="{{ root }}docs/deployment/">查看部署文档 →</a>
+  </div>
+  <div class="code-block">
+    <div class="copy-line">
+      <span class="code-title">Docker</span>
+      <button class="btn btn-small" type="button" data-copy-text="docker run --rm -v $PWD/data:/data:ro -v $PWD/runs:/runs {{ ghcr_image }} practice run seqkit">复制</button>
+    </div>
+    <pre class="code"><code>docker run --rm \
+  -v $PWD/data:/data:ro \
+  -v $PWD/runs:/runs \
+  {{ ghcr_image }} \
+  practice run seqkit</code></pre>
+    <p class="muted small">
+      镜像内置 <code>fastp seqkit samtools subread</code>；其他工具见对应工具页的 Docker 标签或自行构建镜像。
+    </p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
       <span class="eyebrow">设计原则</span>
       <h2>轻量、独立、可解释</h2>
     </div>

@@ -45,6 +45,25 @@ biotools run fastp \
 
 适合：跨平台、环境固定、数据挂载。
 
+**方式 A：直接拉取已发布镜像（推荐）**
+
+镜像由 CI 自动发布到 GHCR：`ghcr.io/petri-ops/biotools-hub:latest`，默认内置
+`fastp seqkit samtools subread`。
+
+```bash
+docker pull ghcr.io/petri-ops/biotools-hub:latest
+docker run --rm \
+  -v $PWD/data:/data:ro \
+  -v $PWD/runs:/runs \
+  ghcr.io/petri-ops/biotools-hub:latest \
+  practice run seqkit
+```
+
+Windows PowerShell 把 `$PWD` 换成 `${PWD}` 对应的绝对路径，例如
+`-v D:/myproject/data:/data:ro`。
+
+**方式 B：本地 compose 构建（自定义工具集）**
+
 ```bash
 docker compose build
 docker compose run --rm biotools run fastp \
@@ -55,8 +74,9 @@ docker compose run --rm biotools run fastp \
 - `./data` 以只读方式挂载到 `/data`；
 - `./runs` 挂载到 `/runs`（容器工作目录，输出写这里）；
 - 默认镜像包含 `fastp seqkit samtools subread`，通过 `BIOTOOLS_TOOLS` 构建参数增加工具；
-- Windows/macOS 需要 Docker Desktop，Linux 用 Docker Engine。
+- Windows/macOS 需要 Docker Desktop，Linux 用 Docker Engine；Windows 也可在 WSL2 里直接使用 Linux Docker。
 - `.github/workflows/docker.yml` 在每次 push/PR 上构建镜像并跑 `doctor` / `spec validate` / `catalog stats` 烟雾测试，确保 Dockerfile 不会悄悄失效。
+- `.github/workflows/ghcr.yml` 在 main 分支 push、版本 tag 和 Release 时自动构建并推送镜像到 GHCR。
 
 ## 4. SSH / SLURM（HPC 生产）
 

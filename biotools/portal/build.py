@@ -65,6 +65,7 @@ INSTALL_LABELS = [
     ("container", "Container"),
     ("url", "官方下载"),
 ]
+GHCR_IMAGE = "ghcr.io/petri-ops/biotools-hub:latest"
 
 
 @dataclass
@@ -121,6 +122,10 @@ def _tool_view(
         if install.get(key)
     ]
     spec_data = spec.model_dump(by_alias=True, exclude_none=True) if spec else None
+    docker_run = (
+        f"docker run --rm -v $PWD/data:/data:ro -v $PWD/runs:/runs "
+        f"{GHCR_IMAGE} run {tool.id}"
+    )
     search_text = " ".join(
         [
             tool.id,
@@ -140,6 +145,8 @@ def _tool_view(
         "maturity_label": MATURITY_LABELS.get(tool.maturity, tool.maturity),
         "review_label": REVIEW_LABELS.get(tool.review_status, tool.review_status),
         "install_items": install_items,
+        "docker_run": docker_run,
+        "ghcr_image": GHCR_IMAGE,
         "spec": spec_data,
         "example_command": _example_command(tool, spec),
         "search_text": search_text,
@@ -340,6 +347,7 @@ def build_portal(
         recent_tools=tools[:9],
         practice_tools=[tool for tool in tools if tool.get("practice")][:6],
         datasets=list(dataset_views.values())[:6],
+        ghcr_image=GHCR_IMAGE,
     )
     _write_html(env, "index.html", out / "index.html", context)
 

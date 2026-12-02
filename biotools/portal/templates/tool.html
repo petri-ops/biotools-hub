@@ -158,15 +158,27 @@
 {% endif %}
 
 <section class="container section">
-  {% if tool.install_items %}
-  <div class="section-head"><h2>安装</h2><span class="muted">选择一种方式</span></div>
+  <div class="section-head"><h2>安装与部署</h2><span class="muted">选择一种方式</span></div>
   <div class="install-tabs">
+    <button class="tab" type="button" data-install-tab="install-docker">Docker</button>
     {% for item in tool.install_items %}
     <button class="tab" type="button" data-install-tab="install-{{ item.key }}">{{ item.label }}</button>
     {% endfor %}
   </div>
+  <div class="install-panel" data-install-panel="install-docker" {% if tool.install_items %}hidden{% endif %}>
+    <div class="copy-line">
+      <code>{{ tool.docker_run }}</code>
+      <button class="btn btn-small" type="button" data-copy-text="{{ tool.docker_run }}">复制</button>
+    </div>
+    <p class="muted small">
+      镜像 <code>{{ tool.ghcr_image }}</code> 包含轻量 QC/统计工具；默认工具集：
+      <code>fastp seqkit samtools subread</code>。其他工具请以本地/Conda 安装为主，
+      或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
+    </p>
+  </div>
+  {% if tool.install_items %}
   {% for item in tool.install_items %}
-  <div class="install-panel" data-install-panel="install-{{ item.key }}" {% if not loop.first %}hidden{% endif %}>
+  <div class="install-panel" data-install-panel="install-{{ item.key }}" hidden>
     <div class="copy-line">
       <code>{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% elif item.key == 'container' %}{{ item.value }}{% else %}{{ item.value }}{% endif %}</code>
       <button class="btn btn-small" type="button" data-copy-text="{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% else %}{{ item.value }}{% endif %}">复制</button>

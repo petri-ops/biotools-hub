@@ -43,6 +43,12 @@ def test_portal_build(settings, tmp_path: Path):
     assert "运行后会看到什么（报告预览）" in tool_page
     assert "运行后填充" in tool_page
     assert "结果层 · 规则解读" in tool_page
+    assert "ghcr.io/petri-ops/biotools-hub:latest" in tool_page
+    assert "docker run --rm" in tool_page
+
+    home_page = (out / "index.html").read_text(encoding="utf-8")
+    assert "一条命令启动本地运行环境" in home_page
+    assert "ghcr.io/petri-ops/biotools-hub:latest" in home_page
 
     scanpy_page = (out / "tools" / "scanpy" / "index.html").read_text(encoding="utf-8")
     assert "colab.research.google.com" in scanpy_page
