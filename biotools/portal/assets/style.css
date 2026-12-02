@@ -37,33 +37,20 @@ a:hover { text-decoration: underline; }
 .muted { color: var(--muted); }
 .small { font-size: 12.5px; }
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(246, 248, 251, .9);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-}
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; letter-spacing: -.01em; }
-.brand:hover { text-decoration: none; }
 .brand-mark {
-  width: 34px; height: 34px; border-radius: 10px;
+  width: 30px; height: 30px; border-radius: 9px;
   display: inline-grid; place-items: center;
   background: linear-gradient(135deg, #0d2b4e, #1565c0);
-  color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em;
 }
-.nav { display: flex; gap: 22px; align-items: center; font-size: 14px; flex-wrap: wrap; }
-.nav a { color: #344054; }
-.nav a:hover { color: var(--accent); text-decoration: none; }
 
 .site-main { min-height: 65vh; }
 
 /* Global left sidebar */
-.site-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 65vh; }
-.site-sidebar { border-right: 1px solid var(--line); background: #fbfcfe; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; }
-body.minimal-page .site-sidebar { top: 0; height: 100vh; }
+.site-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.site-sidebar { border-right: 1px solid var(--line); background: #fbfcfe; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.site-main .container { width: 100%; max-width: 1400px; margin: 0; padding: 0 30px; }
+.sidebar-foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
 .sidebar-inner { padding: 18px 14px 32px; }
 .sidebar-brand { display: flex; align-items: center; gap: 8px; font-weight: 750; color: var(--ink); margin-bottom: 16px; }
 .sidebar-brand:hover { text-decoration: none; }
