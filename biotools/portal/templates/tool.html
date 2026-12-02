@@ -33,8 +33,8 @@
       <div class="block-head">
         <span class="block-num">01</span>
         <div>
-          <h2>运行命令</h2>
-          <p class="muted">复制命令到本机/服务器执行。本站静态展示，不执行分析。</p>
+          <h2>运行与安装</h2>
+          <p class="muted">复制命令到本机/服务器执行；安装方式按需展开。本站静态展示，不执行分析。</p>
         </div>
       </div>
       <div class="command-stack">
@@ -68,6 +68,40 @@
           </p>
         </div>
       </div>
+
+      <details class="install-details">
+        <summary>安装方式（Docker / Conda / pip…）</summary>
+        <div class="install-tabs">
+          <button class="tab" type="button" data-install-tab="install-docker">Docker</button>
+          {% for item in tool.install_items %}
+          <button class="tab" type="button" data-install-tab="install-{{ item.key }}">{{ item.label }}</button>
+          {% endfor %}
+        </div>
+        <div class="install-panel" data-install-panel="install-docker" {% if tool.install_items %}hidden{% endif %}>
+          <div class="copy-line">
+            <code>{{ tool.docker_run }}</code>
+            <button class="btn btn-small" type="button" data-copy-text="{{ tool.docker_run }}">复制</button>
+          </div>
+          <p class="muted small">
+            镜像 <code>{{ tool.ghcr_image }}</code> 是瘦核心：CLI + 演示工具 seqkit。
+            {% if tool.spec and tool.spec.execution.container %}
+            <br>本工具 spec 声明了容器镜像 <code>{{ tool.spec.execution.container }}</code>：在宿主机安装 CLI 后执行 <code>biotools practice run {{ tool.id }}</code> 会自动拉起该工具容器。
+            {% else %}
+            <br>本工具暂无精确匹配的 biocontainers 镜像，请用本地/Conda 安装，或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
+            {% endif %}
+          </p>
+        </div>
+        {% if tool.install_items %}
+        {% for item in tool.install_items %}
+        <div class="install-panel" data-install-panel="install-{{ item.key }}" hidden>
+          <div class="copy-line">
+            <code>{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% elif item.key == 'container' %}{{ item.value }}{% else %}{{ item.value }}{% endif %}</code>
+            <button class="btn btn-small" type="button" data-copy-text="{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% else %}{{ item.value }}{% endif %}">复制</button>
+          </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+      </details>
     </section>
     {% endif %}
 
@@ -139,47 +173,6 @@
     </section>
     {% endif %}
 
-    <section id="install" class="tool-block">
-      <div class="block-head">
-        <span class="block-num">03</span>
-        <div>
-          <h2>安装与部署</h2>
-          <p class="muted">按需选择；Docker 镜像为瘦核心，其他工具由 spec 自动调用。</p>
-        </div>
-      </div>
-      <div class="install-tabs">
-        <button class="tab" type="button" data-install-tab="install-docker">Docker</button>
-        {% for item in tool.install_items %}
-        <button class="tab" type="button" data-install-tab="install-{{ item.key }}">{{ item.label }}</button>
-        {% endfor %}
-      </div>
-      <div class="install-panel" data-install-panel="install-docker" {% if tool.install_items %}hidden{% endif %}>
-        <div class="copy-line">
-          <code>{{ tool.docker_run }}</code>
-          <button class="btn btn-small" type="button" data-copy-text="{{ tool.docker_run }}">复制</button>
-        </div>
-        <p class="muted small">
-          镜像 <code>{{ tool.ghcr_image }}</code> 是瘦核心：CLI + 演示工具 seqkit。
-          {% if tool.spec and tool.spec.execution.container %}
-          <br>本工具 spec 声明了容器镜像 <code>{{ tool.spec.execution.container }}</code>：在宿主机安装 CLI 后执行 <code>biotools practice run {{ tool.id }}</code> 会自动拉起该工具容器（上面的 docker run 命令本身不会自动拉它）。
-          {% else %}
-          <br>本工具暂无精确匹配的 biocontainers 镜像，请用本地/Conda 安装，或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
-          {% endif %}
-          高级用法（挂载 docker.sock 的 dod 变体）见 <a href="{{ root }}docs/deployment/">部署文档</a>。
-        </p>
-      </div>
-      {% if tool.install_items %}
-      {% for item in tool.install_items %}
-      <div class="install-panel" data-install-panel="install-{{ item.key }}" hidden>
-        <div class="copy-line">
-          <code>{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% elif item.key == 'container' %}{{ item.value }}{% else %}{{ item.value }}{% endif %}</code>
-          <button class="btn btn-small" type="button" data-copy-text="{% if item.key == 'bioconda' %}conda install -c bioconda {{ item.value }}{% elif item.key == 'conda' %}conda install {{ item.value }}{% elif item.key == 'pip' %}pip install {{ item.value }}{% elif item.key == 'cargo' %}cargo install {{ item.value }}{% elif item.key == 'npm' %}npm install {{ item.value }}{% else %}{{ item.value }}{% endif %}">复制</button>
-        </div>
-      </div>
-      {% endfor %}
-      {% endif %}
-    </section>
-
     {% if tool.spec %}
     <section id="spec" class="tool-block">
       <details class="spec-details">
@@ -241,10 +234,9 @@
     <div class="side-card toc-card">
       <div class="side-title">本页导航</div>
       <nav class="toc">
-        {% if tool.spec %}<a href="#run" class="toc-link">01 生成运行命令</a>{% endif %}
+        {% if tool.spec %}<a href="#run" class="toc-link">01 运行与安装</a>{% endif %}
         {% if tool.practice %}<a href="#practice" class="toc-link">02 真实数据练习</a>{% endif %}
-        <a href="#install" class="toc-link">03 安装与部署</a>
-        {% if tool.spec %}<a href="#spec" class="toc-link">04 封装定义</a>{% endif %}
+        {% if tool.spec %}<a href="#spec" class="toc-link">03 封装定义</a>{% endif %}
       </nav>
     </div>
     <div class="side-card">

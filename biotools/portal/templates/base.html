@@ -11,7 +11,8 @@
 {% if base_url %}<link rel="canonical" href="{{ base_url }}{{ root }}">{% endif %}
 <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
-<body data-page="{{ page }}">
+<body data-page="{{ page }}"{% if minimal %} class="minimal-page"{% endif %}>
+{% if not minimal %}
 <header class="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="{{ root }}">
@@ -27,11 +28,13 @@
     </nav>
   </div>
 </header>
+{% endif %}
 
 <main class="site-main">
 {% block content %}{% endblock %}
 </main>
 
+{% if not minimal %}
 <footer class="footer">
   <div class="container footer-inner">
       <div>
@@ -46,6 +49,7 @@
     </div>
   </div>
 </footer>
+{% endif %}
 <script src="{{ root }}assets/app.js"></script>
 {% block scripts %}{% endblock %}
 </body>

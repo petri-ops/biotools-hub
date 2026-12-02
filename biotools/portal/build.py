@@ -405,7 +405,7 @@ def build_portal(
                 title=f"{tool['name']} 报告与解读 · {config.site_name}",
                 description=tool.get("summary") or config.description,
             )
-            report_context.update(common_nav, tool=tool)
+            report_context.update(common_nav, tool=tool, minimal=True)
             _write_html(
                 env,
                 "tool_report.html",

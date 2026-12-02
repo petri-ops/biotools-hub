@@ -1,6 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="container page-head">
+<div class="report-topline">
+  <div class="container report-topline-inner">
+    <a href="{{ root }}tools/{{ tool.id }}/">← 返回 {{ tool.name }} 工具页</a>
+    <span class="muted small">静态报告 · 数据来自真实运行与 spec 定义</span>
+  </div>
+</div>
+<section class="container page-head report-page-head">
   <div>
     <div class="breadcrumb"><a href="{{ root }}catalog/">目录</a> / <a href="{{ root }}tools/{{ tool.id }}/">{{ tool.name }}</a> / 报告与解读</div>
     <h1>{{ tool.name }} · 报告与解读</h1>

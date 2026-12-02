@@ -47,7 +47,6 @@ def test_portal_build(settings, tmp_path: Path):
     assert "运行后会看到什么（报告预览）" not in tool_page
     assert "ghcr.io/petri-ops/biotools-hub:latest" in tool_page
     assert "docker run --rm" in tool_page
-    assert "不会自动拉它" in tool_page
     assert "封装定义（spec）" in tool_page
     assert "ParamType.INT" not in tool_page
     assert "<th>必填</th>" not in tool_page
@@ -55,7 +54,9 @@ def test_portal_build(settings, tmp_path: Path):
     assert 'class="container tool-layout"' in tool_page
     assert "toc-link" in tool_page
     assert 'id="run"' in tool_page
-    assert 'id="install"' in tool_page
+    assert "运行与安装" in tool_page
+    assert "安装方式（Docker / Conda / pip…）" in tool_page
+    assert 'id="install"' not in tool_page
 
     report_page = (out / "tools" / "fastp" / "report" / "index.html").read_text(encoding="utf-8")
     assert "fastp · 报告与解读" in report_page
@@ -64,6 +65,8 @@ def test_portal_build(settings, tmp_path: Path):
     assert "运行后填充" in report_page
     assert "解读规则" in report_page
     assert "核心指标与含义" in report_page
+    assert 'class="topbar"' not in report_page
+    assert "返回 fastp 工具页" in report_page
 
     home_page = (out / "index.html").read_text(encoding="utf-8")
     assert "一条命令启动本地运行环境" in home_page
