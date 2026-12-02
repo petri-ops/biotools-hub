@@ -1,0 +1,278 @@
+schema_version: "1.0"
+domain: specialized
+tools:
+  - id: mixcr
+    name: MiXCR
+    summary: 免疫组库 TCR/BCR 序列比对、克隆组装与多样性分析
+    omics: [immunomics]
+    stages: [quantification, singlecell_analysis, statistical_testing]
+    type: cli
+    lang: Java
+    license: Custom
+    home: https://github.com/milaboratory/mixcr
+    install: {url: https://github.com/milaboratory/mixcr/releases}
+    io: {in: [fastq, fasta], out: [clns, tsv, txt]}
+    tags: [tcr, bcr, repertoire, immunology]
+
+  - id: trust4
+    name: TRUST4
+    summary: 从 bulk/单细胞 RNA-seq 中快速组装 TCR/BCR 序列
+    omics: [immunomics, single_cell, transcriptomics]
+    stages: [singlecell_analysis, quantification]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/liulab-dfci/TRUST4
+    install: {url: https://github.com/liulab-dfci/TRUST4}
+    io: {in: [bam, fastq, fasta], out: [tsv, txt]}
+    tags: [tcr, bcr, repertoire, rna-seq]
+
+  - id: scirpy
+    name: scirpy
+    summary: 单细胞 TCR/BCR 数据整合、克隆型定义与克隆型网络分析
+    omics: [immunomics, single_cell]
+    stages: [singlecell_analysis, network_analysis, integration]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://scirpy.scverse.org/
+    repo: https://github.com/scverse/scirpy
+    install: {pip: scirpy}
+    io: {in: [h5ad, csv, tsv], out: [h5ad, csv, png]}
+    tags: [tcr, bcr, clonotype, scverse]
+
+  - id: immcantation
+    name: Immcantation
+    summary: B 细胞受体/抗体序列分析套件，覆盖克隆、系统发育与突变
+    omics: [immunomics]
+    stages: [singlecell_analysis, phylogenetic_analysis, integration]
+    type: workflow
+    lang: R/Python
+    license: GPL-3.0
+    home: https://immcantation.readthedocs.io/
+    install: {url: https://immcantation.readthedocs.io/}
+    io: {in: [fasta, fastq, csv], out: [tsv, rds, png]}
+    tags: [bcr, antibody, clonal-lineage]
+
+  - id: immunarch
+    name: immunarch
+    summary: R 免疫组库数据分析与可视化，支持多样本比较
+    omics: [immunomics]
+    stages: [singlecell_analysis, statistical_testing, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://immunarch.com/
+    repo: https://github.com/immunomind/immunarch
+    install: {conda: r-immunarch}
+    io: {in: [tsv, csv], out: [rds, csv, png, pdf]}
+    tags: [repertoire, immunology, visualization]
+
+  - id: screpertoire
+    name: scRepertoire
+    summary: 单细胞 TCR/BCR 与表达数据整合分析
+    omics: [immunomics, single_cell]
+    stages: [singlecell_analysis, integration, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/scRepertoire/
+    install: {conda: bioconductor-screpertoire}
+    io: {in: [rds, h5ad, csv], out: [rds, csv, png]}
+    tags: [tcr, bcr, single-cell, bioconductor]
+
+  - id: hlahd
+    name: HLA-HD
+    summary: 从 WGS/WES/RNA-seq 中进行高精度 HLA 分型
+    omics: [immunomics, clinical_genomics]
+    stages: [variant_calling, interpretation]
+    type: cli
+    lang: Perl
+    license: Custom
+    home: https://www.genome.med.kyoto-u.ac.jp/HLA-HD/
+    install: {url: https://www.genome.med.kyoto-u.ac.jp/HLA-HD/}
+    io: {in: [fastq, bam, fasta], out: [txt, tsv]}
+    tags: [hla, typing, transplantation]
+
+  - id: optitype
+    name: OptiType
+    summary: 基于整数规划的 HLA I 类分型，适合 WES/RNA-seq
+    omics: [immunomics, clinical_genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/FRED-2/OptiType
+    install: {bioconda: optitype, pip: optitype}
+    io: {in: [fastq, bam], out: [tsv, txt]}
+    tags: [hla, typing, ngs]
+
+  - id: arcashla
+    name: arcasHLA
+    summary: 从 RNA-seq 中快速进行 HLA 分型与丰度估计
+    omics: [immunomics, clinical_genomics]
+    stages: [variant_calling, quantification]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/RabadanLab/arcasHLA
+    install: {pip: arcashla, bioconda: arcashla}
+    io: {in: [fastq, bam], out: [tsv, json]}
+    tags: [hla, rna-seq, typing]
+
+  - id: netmhcpan
+    name: NetMHCpan
+    summary: 基于神经网络的 MHC I 类肽段结合与呈递预测
+    omics: [immunomics]
+    stages: [variant_annotation, ml_modeling, interpretation]
+    type: cli
+    lang: C++
+    license: Custom
+    home: https://services.healthtech.dtu.dk/service.php?NetMHCpan-4.1
+    install: {url: "https://services.healthtech.dtu.dk/service.php?NetMHCpan-4.1"}
+    io: {in: [fasta, csv], out: [txt, tsv]}
+    tags: [mhc, epitope, prediction]
+
+  - id: mhcflurry
+    name: MHCflurry
+    summary: 开源 MHC I 类肽段结合亲和力与呈递预测
+    omics: [immunomics]
+    stages: [variant_annotation, ml_modeling]
+    type: library
+    lang: Python
+    license: Apache-2.0
+    home: https://github.com/openvax/mhcflurry
+    install: {pip: mhcflurry}
+    io: {in: [fasta, csv], out: [csv, txt]}
+    tags: [mhc, epitope, deep-learning]
+
+  - id: pvacseq
+    name: pVACseq
+    summary: 从肿瘤变异与 HLA 分型预测新抗原并排序
+    omics: [immunomics, clinical_genomics]
+    stages: [variant_annotation, interpretation, ml_modeling]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/griffithlab/pVACtools
+    install: {pip: pvactools, bioconda: pvactools}
+    io: {in: [vcf, fasta, hla], out: [tsv, fasta, html]}
+    tags: [neoantigen, cancer, vaccine]
+
+  - id: immunedeconv
+    name: immunedeconv
+    summary: 从 bulk 转录组估计免疫细胞浸润的统一 R 接口
+    omics: [immunomics, transcriptomics]
+    stages: [integration, interpretation, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/omnideconv/immunedeconv
+    install: {conda: r-immunedeconv}
+    io: {in: [csv, tsv, rds], out: [csv, rds, png]}
+    tags: [immune-infiltration, deconvolution, bulk]
+
+  - id: pharmcat
+    name: PharmCAT
+    summary: 药物基因组学临床分型与用药建议报告工具
+    omics: [pharmacogenomics, clinical_genomics]
+    stages: [variant_annotation, interpretation, reporting]
+    type: cli
+    lang: Java
+    license: MPL-2.0
+    home: https://pharmcat.org/
+    repo: https://github.com/PharmGKB/PharmCAT
+    install: {url: https://pharmcat.org/}
+    io: {in: [vcf, fasta], out: [json, html, tsv]}
+    tags: [pgx, cpic, clinical, prescription]
+
+  - id: aldy
+    name: Aldy
+    summary: 药物代谢基因的等位基因分型与表型推断
+    omics: [pharmacogenomics]
+    stages: [variant_annotation, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/0xTCG/aldy
+    install: {pip: aldy}
+    io: {in: [bam, vcf, fastq], out: [tsv, json]}
+    tags: [pgx, star-allele, phenotype]
+
+  - id: pypgx
+    name: PyPGx
+    summary: 药物基因组星号等位基因分型、表型与报告生成
+    omics: [pharmacogenomics, clinical_genomics]
+    stages: [variant_annotation, interpretation, reporting]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/sbslee/pypgx
+    install: {pip: pypgx}
+    io: {in: [vcf, bam, fasta], out: [tsv, json, html]}
+    tags: [pgx, star-allele, clinical]
+
+  - id: pharmgkb
+    name: PharmGKB
+    summary: 药物-基因-变异证据与临床指南资源
+    omics: [pharmacogenomics, clinical_genomics]
+    stages: [data_resource, interpretation]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.pharmgkb.org/
+    install: {url: https://www.pharmgkb.org/downloads}
+    io: {in: [query, gene, drug], out: [tsv, json, png]}
+    platforms: [web]
+    tags: [database, pgx, drug, guideline]
+
+  - id: tassel
+    name: TASSEL
+    summary: 作物/动物 GWAS、连锁不平衡与基因组预测工具
+    omics: [agricultural_genomics, population_genomics]
+    stages: [gwas_analysis, ml_modeling, study_design]
+    type: cli
+    lang: Java
+    license: Custom
+    home: https://tassel.bitbucket.io/
+    install: {url: https://tassel.bitbucket.io/}
+    io: {in: [vcf, hapmap, phenotype], out: [tsv, txt, png]}
+    tags: [gwas, breeding, genomic-prediction]
+
+  - id: rrblup
+    name: rrBLUP
+    summary: 岭回归 BLUP 基因组预测与 GWAS 的 R 工具包
+    omics: [agricultural_genomics, population_genomics]
+    stages: [gwas_analysis, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://cran.r-project.org/package=rrBLUP
+    install: {conda: r-rrblup}
+    io: {in: [csv, matrix, vcf], out: [rds, csv, png]}
+    tags: [genomic-prediction, breeding, ridge-regression]
+
+  - id: sommer
+    name: sommer
+    summary: 混合模型与基因组预测框架，适合动植物育种数据
+    omics: [agricultural_genomics, population_genomics]
+    stages: [gwas_analysis, ml_modeling, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://cran.r-project.org/package=sommer
+    install: {conda: r-sommer}
+    io: {in: [csv, matrix], out: [rds, csv, png]}
+    tags: [mixed-model, breeding, genomic-prediction]
+
+  - id: breedr
+    name: breedR
+    summary: 动植物育种试验设计与空间/遗传效应混合模型分析
+    omics: [agricultural_genomics]
+    stages: [study_design, statistical_testing, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    install: {conda: r-breedr}
+    io: {in: [csv, rds], out: [rds, csv, png]}
+    tags: [breeding, mixed-model, field-trial]

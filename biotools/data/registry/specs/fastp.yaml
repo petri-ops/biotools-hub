@@ -1,0 +1,99 @@
+schema_version: "1.0"
+id: fastp
+name: fastp
+version: "0.23.4"
+summary: 一体化 FASTQ 质控、接头修剪、质量过滤与 HTML/JSON 报告
+homepage: https://github.com/OpenGene/fastp
+license: MIT
+omics: [genomics, transcriptomics, epigenomics, metagenomics]
+stages: [qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      fastp -i {inputs.r1} -I {inputs.r2} -o {outputs.r1} -O {outputs.r2}
+      --json {outputs.json} --html {outputs.html} {flags};
+    else
+      fastp -i {inputs.r1} -o {outputs.r1}
+      --json {outputs.json} --html {outputs.html} {flags};
+    fi
+inputs:
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "--thread", description: 线程数}
+  - {name: qualified_quality_phred, type: int, default: 15, flag: "--qualified_quality_phred", description: 合格碱基质量阈值}
+  - {name: length_required, type: int, default: 36, flag: "--length_required", description: 最短保留读长}
+  - {name: detect_adapter_for_pe, type: bool, default: false, flag: "--detect_adapter_for_pe", description: 双端自动检测接头}
+  - {name: trim_poly_g, type: bool, default: false, flag: "--trim_poly_g", description: 去除 poly-G}
+outputs:
+  - {name: r1, type: file, path: "{sample}.clean.R1.fastq.gz"}
+  - {name: r2, type: file, path: "{sample}.clean.R2.fastq.gz"}
+  - {name: json, type: file, path: "{sample}.fastp.json"}
+  - {name: html, type: file, path: "{sample}.fastp.html"}
+results:
+  - {id: json, path: "{sample}.fastp.json", format: json, description: fastp 运行与过滤指标, primary: true}
+  - {id: html, path: "{sample}.fastp.html", format: html, description: fastp HTML 报告}
+  - {id: r1, path: "{sample}.clean.R1.fastq.gz", format: fastq}
+metrics:
+  - id: before_reads
+    label: 过滤前 reads
+    type: int
+    source: {kind: json, file: json, path: summary.before_filtering.total_reads}
+  - id: after_reads
+    label: 过滤后 reads
+    type: int
+    source: {kind: json, file: json, path: summary.after_filtering.total_reads}
+  - id: q30_before
+    label: 过滤前 Q30
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: summary.before_filtering.q30_rate}
+    reference: ">= 80%"
+  - id: q30_after
+    label: 过滤后 Q30
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: summary.after_filtering.q30_rate}
+    reference: ">= 80%"
+  - id: gc_after
+    label: 过滤后 GC
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: summary.after_filtering.gc_content}
+  - id: duplication_rate
+    label: 重复率
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: duplication.rate}
+    reference: "< 50%"
+interpretation:
+  rules:
+    - id: low_q30
+      when: q30_after < 80
+      level: warning
+      title: 过滤后 Q30 偏低
+      message: 过滤后 Q30 为 {q30_after}%，低于 80% 的经验阈值。
+      suggestion: 检查建库质量与测序批次；必要时提高质量过滤阈值或重新测序。
+    - id: read_loss
+      when: after_reads < before_reads * 0.8
+      level: warning
+      title: 过滤损失偏高
+      message: 过滤后保留 {after_reads} / {before_reads} 条 reads，保留率低于 80%。
+      suggestion: 复核接头序列、质量阈值和最短长度设置，避免过度修剪。
+    - id: high_duplication
+      when: duplication_rate > 50
+      level: warning
+      title: 序列重复率偏高
+      message: 估计重复率为 {duplication_rate}%。
+      suggestion: 评估文库复杂度、PCR 循环数与测序饱和度；低复杂度样本需谨慎解释。
+    - id: low_depth
+      when: after_reads < 1000000
+      level: warning
+      title: 有效数据量偏低
+      message: 过滤后仅 {after_reads} 条 reads。
+      suggestion: 确认目标分析所需深度；低深度会影响变异检测与定量精度。
+  disclaimer: fastp 指标用于建库与测序质控，阈值需按物种、文库类型与目标深度调整。
+report:
+  include_previews: false

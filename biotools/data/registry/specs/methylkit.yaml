@@ -1,0 +1,74 @@
+schema_version: "1.0"
+id: methylkit
+name: methylKit
+version: "1.30"
+summary: Bisulfite-seq 差异甲基化分析，输出差异表、样本甲基化与汇总
+homepage: https://bioconductor.org/packages/methylKit/
+license: GPL-3.0
+omics: [epigenomics]
+stages: [epigenomic_analysis, differential_analysis, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: methylkit.R
+  script_lang: R
+inputs:
+  - {name: cytosine_reports, type: files, format: txt, required: true, description: "每个样本一个 6 列 cytosine report：chr,start,end,strand,coverage,methylation_fraction"}
+params:
+  - {name: sample_ids, type: string, required: true, description: 逗号分隔的样本 ID}
+  - {name: treatment, type: string, required: true, description: 逗号分隔的 0/1 分组}
+  - {name: context, type: enum, choices: [CpG, CHG, CHH], default: CpG}
+  - {name: min_coverage, type: int, default: 10}
+  - {name: difference, type: float, default: 25, description: 最小甲基化差异百分比}
+  - {name: qvalue, type: float, default: 0.01}
+  - {name: threads, type: int, default: 1}
+outputs:
+  - {name: diff, type: file, path: "methylkit_diff.csv"}
+  - {name: per_sample, type: file, path: "methylkit_per_sample.csv"}
+  - {name: summary, type: file, path: "methylkit_summary.json"}
+results:
+  - {id: diff, path: "methylkit_diff.csv", format: csv, description: 差异甲基化位点, primary: true, preview: true}
+  - {id: per_sample, path: "methylkit_per_sample.csv", format: csv, description: 样本甲基化矩阵}
+  - {id: summary, path: "methylkit_summary.json", format: json, description: 差异甲基化汇总}
+metrics:
+  - id: contexts
+    label: 联合覆盖的胞嘧啶数
+    type: int
+    source: {kind: json, file: summary, path: contexts}
+    reference: ">= 1,000"
+  - id: significant
+    label: 显著差异位点数
+    type: int
+    source: {kind: json, file: summary, path: significant}
+  - id: hyper
+    label: 高甲基化位点数
+    type: int
+    source: {kind: json, file: summary, path: hyper}
+  - id: hypo
+    label: 低甲基化位点数
+    type: int
+    source: {kind: json, file: summary, path: hypo}
+interpretation:
+  rules:
+    - id: few_contexts
+      when: contexts < 1000
+      level: warning
+      title: 联合覆盖位点偏少
+      message: 仅 {contexts} 个胞嘧啶在样本间有足够覆盖。
+      suggestion: 检查测序深度、min_coverage、参考版本与样本间一致性。
+    - id: no_sig
+      when: significant < 1
+      level: info
+      title: 未发现显著差异甲基化
+      message: 在给定差异与 q 值阈值下没有显著位点。
+      suggestion: 检查分组、样本量、覆盖度与阈值；差异甲基化通常需要足够深度。
+    - id: imbalance
+      when: hyper > hypo * 10 and hyper > 100
+      level: info
+      title: 高/低甲基化方向不平衡
+      message: 高甲基化 {hyper} 个，低甲基化 {hypo} 个。
+      suggestion: 评估参考组选择、bisulfite 转化与区域注释是否影响方向性。
+  disclaimer: methylKit 结果依赖输入格式、覆盖度与分组；差异甲基化不等于功能调控。
+report:
+  include_previews: true
+  preview_rows: 8

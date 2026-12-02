@@ -1,0 +1,3 @@
+sample,r1,r2
+S1,reads/S1_R1.fastq.gz,reads/S1_R2.fastq.gz
+S2,reads/S2_R1.fastq.gz,reads/S2_R2.fastq.gz

@@ -1,0 +1,73 @@
+schema_version: "1.0"
+id: bismark
+name: Bismark
+version: "0.24.2"
+summary: Bisulfite-seq 比对与 DNA 甲基化 calling，输出 BAM 与甲基化报告
+homepage: https://github.com/FelixKrueger/Bismark
+license: GPL-3.0
+omics: [epigenomics]
+stages: [alignment_assembly, epigenomic_analysis, quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      bismark --genome {inputs.genome_dir} -1 {inputs.r1} -2 {inputs.r2}
+      -p {params.threads} --basename {sample} -o {outdir} {flags};
+    else
+      bismark --genome {inputs.genome_dir} {inputs.r1}
+      -p {params.threads} --basename {sample} -o {outdir} {flags};
+    fi
+inputs:
+  - {name: genome_dir, type: dir, required: true, description: Bismark 预处理的基因组目录}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "-p", exclude_from_flags: true}
+  - {name: non_directional, type: bool, default: false, flag: "--non_directional"}
+  - {name: pbat, type: bool, default: false, flag: "--pbat"}
+  - {name: score_min, type: string, default: null, flag: "--score_min"}
+outputs:
+  - {name: bam, type: file, path: "{sample}_bismark_bt2*.bam", glob: true}
+  - {name: report, type: file, path: "{sample}_bismark_bt2*_report.txt", glob: true}
+results:
+  - {id: bam, path: "{sample}_bismark_bt2*.bam", format: bam, description: 甲基化比对 BAM, primary: true}
+  - {id: report, path: "{sample}_bismark_bt2*_report.txt", format: txt, description: Bismark 比对与甲基化报告}
+metrics:
+  - id: total_reads
+    label: 总 reads
+    type: int
+    source: {kind: regex, file: report, pattern: 'Total number of reads:\s+([\d,]+)', group: 1}
+    reference: ">= 1,000,000"
+  - id: mapping_efficiency
+    label: 比对效率
+    type: percent
+    source: {kind: regex, file: report, pattern: 'Mapping efficiency:\s+([\d.]+)%', group: 1}
+    reference: ">= 50%"
+  - id: cpg_methylation
+    label: CpG 甲基化比例
+    type: percent
+    source: {kind: regex, file: report, pattern: 'C methylated in CpG context:\s+([\d.]+)%', group: 1}
+interpretation:
+  rules:
+    - id: low_mapping
+      when: mapping_efficiency < 50
+      level: warning
+      title: Bisulfite 比对效率偏低
+      message: 比对效率为 {mapping_efficiency}%。
+      suggestion: 检查基因组版本、bisulfite 类型（定向/非定向）、接头与测序质量。
+    - id: low_depth
+      when: total_reads < 1000000
+      level: warning
+      title: 测序深度偏低
+      message: 总 reads 为 {total_reads}。
+      suggestion: WGBS/RRBS 的覆盖度需求不同；低深度会影响差异甲基化检测。
+    - id: extreme_methylation
+      when: cpg_methylation > 95
+      level: info
+      title: CpG 甲基化比例极高
+      message: CpG 甲基化比例为 {cpg_methylation}%。
+      suggestion: 检查 bisulfite 转化效率与样本类型；极高甲基化可见于某些组织，也可能是转化不足。
+  disclaimer: Bismark 报告只覆盖比对与全局甲基化；差异甲基化需 methylKit/DMRseq 等下游分析。
+report:
+  include_previews: false

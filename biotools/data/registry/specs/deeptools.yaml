@@ -1,0 +1,55 @@
+schema_version: "1.0"
+id: deeptools
+name: deepTools bamCoverage
+version: "3.5.5"
+summary: 从 BAM 生成标准化覆盖度轨道（BigWig），用于 ChIP/ATAC/RNA 可视化
+homepage: https://deeptools.readthedocs.io/
+license: GPL-3.0
+omics: [epigenomics, transcriptomics]
+stages: [epigenomic_analysis, visualization, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    bamCoverage -b {inputs.bam} -o {outputs.bw} -p {params.threads}
+    --normalizeUsing {params.normalize} --binSize {params.bin_size} {flags}
+inputs:
+  - {name: bam, type: file, format: bam, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "-p", exclude_from_flags: true}
+  - {name: normalize, type: enum, choices: [RPKM, CPM, BPM, SPMR], default: RPKM, flag: "--normalizeUsing", exclude_from_flags: true}
+  - {name: bin_size, type: int, default: 50, flag: "--binSize", exclude_from_flags: true}
+  - {name: extend_reads, type: int, default: null, flag: "--extendReads"}
+  - {name: ignore_duplicates, type: bool, default: true, flag: "--ignoreDuplicates"}
+outputs:
+  - {name: bw, type: file, path: "{sample}.bw"}
+results:
+  - {id: bw, path: "{sample}.bw", format: bigwig, description: 标准化覆盖度轨道, primary: true}
+metrics:
+  - id: tracks
+    label: 生成的轨道数
+    type: int
+    source: {kind: files, file: "*.bw", aggregate: count}
+    reference: ">= 1"
+  - id: track_size
+    label: 轨道文件大小
+    type: int
+    unit: bytes
+    source: {kind: files, file: "*.bw", aggregate: sum}
+interpretation:
+  rules:
+    - id: no_track
+      when: tracks < 1
+      level: critical
+      title: 未生成覆盖度轨道
+      message: 输出目录中没有 BigWig 文件。
+      suggestion: 检查 BAM 索引、染色体命名、binSize 与输出路径权限。
+    - id: tiny_track
+      when: track_size < 1000
+      level: warning
+      title: 轨道文件异常小
+      message: BigWig 文件仅 {track_size} bytes。
+      suggestion: 检查 BAM 是否为空、比对率与参考染色体是否匹配。
+  disclaimer: 覆盖度轨道用于可视化；标准化方法（RPKM/CPM/BPM/SPMR）不可混用比较。
+report:
+  include_previews: false

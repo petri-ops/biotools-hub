@@ -1,0 +1,72 @@
+schema_version: "1.0"
+id: cutadapt
+name: Cutadapt
+version: "4.8"
+summary: 去除测序接头、引物与低质量末端，支持双端与多类别接头
+homepage: https://cutadapt.readthedocs.io/
+license: MIT
+omics: [genomics, transcriptomics, epigenomics, microbiomics]
+stages: [qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      cutadapt -j {params.threads} -a {params.adapter} -q {params.quality_cutoff}
+      -m {params.minimum_length} -o {outputs.r1} -p {outputs.r2}
+      --json {outputs.json} {flags} {inputs.r1} {inputs.r2};
+    else
+      cutadapt -j {params.threads} -a {params.adapter} -q {params.quality_cutoff}
+      -m {params.minimum_length} -o {outputs.r1}
+      --json {outputs.json} {flags} {inputs.r1};
+    fi
+inputs:
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "-j", exclude_from_flags: true}
+  - {name: adapter, type: string, default: AGATCGGAAGAGC, flag: "-a", exclude_from_flags: true}
+  - {name: quality_cutoff, type: int, default: 20, flag: "-q", exclude_from_flags: true}
+  - {name: minimum_length, type: int, default: 36, flag: "-m", exclude_from_flags: true}
+  - {name: discard_untrimmed, type: bool, default: false, flag: "--discard-untrimmed"}
+  - {name: pair_filter, type: string, default: null, flag: "--pair-filter"}
+outputs:
+  - {name: r1, type: file, path: "{sample}.trim.R1.fastq.gz"}
+  - {name: r2, type: file, path: "{sample}.trim.R2.fastq.gz"}
+  - {name: json, type: file, path: "{sample}.cutadapt.json"}
+results:
+  - {id: json, path: "{sample}.cutadapt.json", format: json, description: Cutadapt 过滤统计, primary: true}
+metrics:
+  - id: input_reads
+    label: 输入 reads
+    type: int
+    source: {kind: json, file: json, path: read_counts.input}
+  - id: output_reads
+    label: 输出 reads
+    type: int
+    source: {kind: json, file: json, path: read_counts.output}
+  - id: filtered_reads
+    label: 被过滤 reads
+    type: int
+    source: {kind: json, file: json, path: read_counts.filtered}
+  - id: too_short
+    label: 过短 reads
+    type: int
+    source: {kind: json, file: json, path: read_counts.too_short}
+interpretation:
+  rules:
+    - id: high_loss
+      when: output_reads < input_reads * 0.8
+      level: warning
+      title: 修剪损失偏高
+      message: 输出 {output_reads} / 输入 {input_reads} 条 reads，保留率低于 80%。
+      suggestion: 检查接头序列、质量阈值和最短长度是否过严。
+    - id: many_too_short
+      when: too_short > input_reads * 0.3
+      level: warning
+      title: 过短 reads 比例偏高
+      message: 过短 reads 为 {too_short}，超过输入的 30%。
+      suggestion: 评估文库片段大小与测序读长；过短读长会限制比对唯一性。
+  disclaimer: Cutadapt 统计依赖接头序列与过滤参数；请在报告中保留实际参数以便复核。
+report:
+  include_previews: false

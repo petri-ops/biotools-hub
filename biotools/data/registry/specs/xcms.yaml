@@ -1,0 +1,77 @@
+schema_version: "1.0"
+id: xcms
+name: XCMS
+version: "4.2"
+summary: LC-MS 非靶向代谢组峰检测、对齐、分组与特征表导出
+homepage: https://bioconductor.org/packages/xcms/
+license: GPL-3.0
+omics: [metabolomics, lipidomics]
+stages: [metabolomics_analysis, quantification, differential_analysis]
+tool_type: library
+execution:
+  mode: script
+  script_file: xcms.R
+  script_lang: R
+inputs:
+  - {name: mzml_dir, type: dir, required: true, description: mzML/mzXML 文件目录}
+params:
+  - {name: ppm, type: float, default: 10}
+  - {name: peak_width_min, type: float, default: 10}
+  - {name: peak_width_max, type: float, default: 60}
+  - {name: snthresh, type: float, default: 10}
+  - {name: min_fraction, type: float, default: 0.5}
+  - {name: bw, type: float, default: 2}
+  - {name: threads, type: int, default: 1}
+outputs:
+  - {name: features, type: file, path: "xcms_features.csv"}
+  - {name: summary, type: file, path: "xcms_summary.json"}
+  - {name: bpc, type: file, path: "xcms_bpc.png"}
+results:
+  - {id: features, path: "xcms_features.csv", format: csv, description: 特征强度表, primary: true, preview: true}
+  - {id: summary, path: "xcms_summary.json", format: json, description: XCMS 汇总}
+  - {id: bpc, path: "xcms_bpc.png", format: png, description: 基峰色谱图}
+metrics:
+  - id: samples
+    label: 样本数
+    type: int
+    source: {kind: json, file: summary, path: samples}
+    reference: ">= 2"
+  - id: features
+    label: 特征数
+    type: int
+    source: {kind: json, file: summary, path: features}
+    reference: ">= 100"
+  - id: missing_rate
+    label: 缺失值比例
+    type: percent
+    scale: 100
+    source: {kind: json, file: summary, path: missing_rate}
+    reference: "< 50%"
+  - id: median_intensity
+    label: 中位强度
+    type: float
+    source: {kind: json, file: summary, path: median_intensity}
+interpretation:
+  rules:
+    - id: few_samples
+      when: samples < 2
+      level: warning
+      title: 样本数过少
+      message: 仅 {samples} 个样本。
+      suggestion: 非靶向代谢组至少需要技术重复与生物学重复；单样本无法评估变异。
+    - id: few_features
+      when: features < 100
+      level: warning
+      title: 特征数偏少
+      message: 仅检测到 {features} 个特征。
+      suggestion: 检查峰检测参数、m/z 范围、样本浓度与仪器灵敏度。
+    - id: high_missing
+      when: missing_rate > 50
+      level: warning
+      title: 缺失值比例偏高
+      message: 特征矩阵缺失率为 {missing_rate}%。
+      suggestion: 检查样本制备、离子化抑制与峰对齐参数；高缺失会偏倚统计。
+  disclaimer: XCMS 特征表是探索性结果；代谢物注释需 MS/MS、标准品与数据库匹配。
+report:
+  include_previews: true
+  preview_rows: 8

@@ -1,0 +1,106 @@
+schema_version: "1.0"
+domain: crispr_screens
+tools:
+  - id: mageck
+    name: MAGeCK
+    summary: CRISPR 敲除/激活筛选的 sgRNA 计数、基因排序与必需性分析
+    omics: [crispr_screens, genomics]
+    stages: [differential_analysis, functional_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://sourceforge.net/projects/mageck/
+    repo: https://github.com/liulab-dfci/MAGeCK
+    install: {bioconda: mageck, pip: mageck}
+    io: {in: [count_table, fastq], out: [txt, tsv, pdf]}
+    tags: [crispr, sgrna, essentiality]
+    wrapper: {status: runnable, spec: specs/mageck.yaml}
+
+  - id: mageck-vispr
+    name: MAGeCK-VISPR
+    summary: MAGeCK 的可视化与质控流程，生成筛选分析报告
+    omics: [crispr_screens]
+    stages: [qc_preprocessing, reporting]
+    type: workflow
+    lang: Python
+    license: BSD-3-Clause
+    home: https://bitbucket.org/liulab/mageck-vispr
+    install: {bioconda: mageck-vispr, pip: mageck-vispr}
+    io: {in: [count_table, yaml], out: [html, txt]}
+    tags: [crispr, qc, report]
+
+  - id: bagel2
+    name: BAGEL2
+    summary: 基于贝叶斯模型的 CRISPR 筛选基因必需性评分
+    omics: [crispr_screens]
+    stages: [differential_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/hart-lab/bagel
+    install: {bioconda: bagel2, pip: bagel2}
+    io: {in: [count_table], out: [txt, tsv]}
+    tags: [crispr, essentiality, bayesian]
+
+  - id: jacks
+    name: JACKS
+    summary: 从 CRISPR 筛选中推断 sgRNA 敲除效率与基因效应
+    omics: [crispr_screens]
+    stages: [differential_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/felicityallen/JACKS
+    install: {pip: jacks}
+    io: {in: [count_table], out: [txt, tsv]}
+    tags: [crispr, knockout-efficiency, bayesian]
+
+  - id: crispra
+    name: CRISPRa
+    summary: CRISPR 激活筛选分析流程，支持 sgRNA 计数与靶基因排序
+    omics: [crispr_screens]
+    stages: [differential_analysis]
+    type: workflow
+    lang: R
+    license: MIT
+    io: {in: [count_table], out: [txt, rds]}
+    tags: [crispra, activation, screen]
+
+  - id: chronos
+    name: Chronos
+    summary: 基于细胞群体动态模型的 CRISPR 筛选基因必需性推断
+    omics: [crispr_screens]
+    stages: [differential_analysis, ml_modeling]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/broadinstitute/chronos
+    install: {pip: chronos}
+    io: {in: [count_table], out: [txt, tsv]}
+    tags: [crispr, essentiality, modeling]
+    maturity: emerging
+
+  - id: drugz
+    name: drugZ
+    summary: 基于 CRISPR 筛选的基因-药物协同/拮抗效应分析
+    omics: [crispr_screens, pharmacogenomics]
+    stages: [differential_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/hart-lab/drugz
+    install: {bioconda: drugz, pip: drugz}
+    io: {in: [count_table], out: [txt, tsv]}
+    tags: [crispr, drug, synergy]
+
+  - id: flashfry
+    name: FlashFry
+    summary: 高效 sgRNA 设计、脱靶评估与文库构建
+    omics: [crispr_screens]
+    stages: [study_design]
+    type: cli
+    lang: Java
+    license: MIT
+    install: {bioconda: flashfry}
+    io: {in: [fasta, vcf], out: [tsv, txt]}
+    tags: [sgrna-design, off-target, library]

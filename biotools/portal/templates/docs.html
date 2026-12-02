@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container docs-layout">
+  <aside class="docs-nav">
+    <div class="side-title">文档</div>
+    <a href="{{ root }}docs/">全部文档</a>
+    {% for item in docs_pages %}
+    <a href="{{ root }}docs/{{ item.slug }}/" class="{% if item.slug == doc.slug %}active{% endif %}">{{ item.title }}</a>
+    {% endfor %}
+    <div class="side-title side-title-gap">参与</div>
+    <a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="{{ root }}docs/contributing/">贡献指南</a>
+  </aside>
+  <article class="docs-content">
+    <div class="breadcrumb"><a href="{{ root }}docs/">文档</a> / {{ doc.title }}</div>
+    <div class="markdown-body">{{ doc.html | safe }}</div>
+    <p class="muted small">源文件：<a href="{{ repo_url }}/blob/main/{{ doc.path }}" target="_blank" rel="noopener">{{ doc.path }}</a></p>
+  </article>
+</section>
+{% endblock %}

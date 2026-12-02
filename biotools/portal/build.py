@@ -1,0 +1,438 @@
+"""Static portal generator (no Node required)."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import markdown
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from ..core.config import Settings
+from ..core.models import CatalogTool, ToolSpec
+from ..core.util import atomic_write, dump_json, iso_now, load_yaml
+from ..registry.loader import load_catalog, load_specs, load_taxonomy
+
+PORTAL_DIR = Path(__file__).resolve().parent
+TEMPLATE_DIR = PORTAL_DIR / "templates"
+ASSET_DIR = PORTAL_DIR / "assets"
+DOCS = [
+    ("spec", "封装规范", "docs/SPEC.md"),
+    ("survey", "DeepSeek 调研", "docs/SURVEY.md"),
+    ("testing", "真实数据测试", "docs/TESTING.md"),
+    ("contributing", "贡献指南", "CONTRIBUTING.md"),
+    ("security", "安全策略", "SECURITY.md"),
+    ("changelog", "更新日志", "CHANGELOG.md"),
+]
+TYPE_LABELS = {
+    "cli": "CLI",
+    "library": "Library",
+    "workflow": "Workflow",
+    "web": "Web",
+    "resource": "Resource",
+}
+WRAPPER_LABELS = {
+    "runnable": "可运行",
+    "spec": "规范",
+    "planned": "计划中",
+    "catalog_only": "仅目录",
+}
+MATURITY_LABELS = {
+    "emerging": "新兴",
+    "established": "成熟",
+    "legacy": "遗留",
+    "unknown": "未知",
+}
+REVIEW_LABELS = {
+    "curated": "人工整理",
+    "needs_review": "待复核",
+    "llm_draft": "LLM 草案",
+}
+INSTALL_LABELS = [
+    ("bioconda", "Bioconda"),
+    ("conda", "Conda"),
+    ("pip", "pip"),
+    ("cargo", "cargo"),
+    ("npm", "npm"),
+    ("container", "Container"),
+    ("url", "官方下载"),
+]
+
+
+@dataclass
+class PortalConfig:
+    site_name: str = "biotools-hub"
+    description: str = "生信工具全景目录、统一封装、执行与解读报告"
+    repo_url: str = "https://github.com/petri-ops/biotools-hub"
+    base_url: str = ""
+    lang: str = "zh-CN"
+
+
+def load_portal_config(path: str | Path | None = None) -> PortalConfig:
+    config = PortalConfig()
+    candidate = Path(path) if path else Path.cwd() / "portal.yaml"
+    if candidate.is_file():
+        raw = load_yaml(candidate)
+        for field in ("site_name", "description", "repo_url", "base_url", "lang"):
+            if raw.get(field):
+                setattr(config, field, str(raw[field]))
+    return config
+
+
+def _json_for_html(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
+
+
+def _example_command(tool: CatalogTool, spec: ToolSpec | None) -> str | None:
+    if spec is None:
+        return f"biotools catalog show {tool.id}"
+    parts = ["biotools", "run", tool.id]
+    for slot in spec.inputs:
+        placeholder = f"<{slot.format or 'path'}>"
+        if slot.type == "files":
+            placeholder = f"<{slot.format or 'path'},...>"
+        parts.extend(["-i", f"{slot.name}={placeholder}"])
+    for param in spec.params:
+        if param.name == "threads" and param.default is not None:
+            parts.extend(["-p", f"threads={param.default}"])
+            break
+    return " ".join(parts)
+
+
+def _tool_view(
+    tool: CatalogTool,
+    spec: ToolSpec | None,
+    omics_labels: dict[str, str],
+    stage_labels: dict[str, str],
+) -> dict[str, Any]:
+    raw = tool.model_dump(by_alias=True, exclude_none=True)
+    install = raw.get("install") or {}
+    install_items = [
+        {"key": key, "label": label, "value": str(install[key])}
+        for key, label in INSTALL_LABELS
+        if install.get(key)
+    ]
+    spec_data = spec.model_dump(by_alias=True, exclude_none=True) if spec else None
+    search_text = " ".join(
+        [
+            tool.id,
+            tool.name,
+            tool.summary,
+            " ".join(tool.aliases),
+            " ".join(tool.tags),
+            " ".join(tool.omics),
+            " ".join(tool.stages),
+            tool.language or "",
+        ]
+    ).lower()
+    return {
+        **raw,
+        "type_label": TYPE_LABELS.get(tool.tool_type, tool.tool_type),
+        "wrapper_label": WRAPPER_LABELS.get(tool.wrapper.status, tool.wrapper.status),
+        "maturity_label": MATURITY_LABELS.get(tool.maturity, tool.maturity),
+        "review_label": REVIEW_LABELS.get(tool.review_status, tool.review_status),
+        "install_items": install_items,
+        "spec": spec_data,
+        "example_command": _example_command(tool, spec),
+        "search_text": search_text,
+        "omics_display": [omics_labels.get(item, item) for item in tool.omics],
+        "stages_display": [stage_labels.get(item, item) for item in tool.stages],
+        "has_spec": spec is not None,
+        "metrics_count": len(spec.metrics) if spec else 0,
+        "rules_count": len(spec.interpretation.rules) if spec else 0,
+    }
+
+
+def _render_markdown(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    return markdown.markdown(
+        text,
+        extensions=["tables", "fenced_code", "toc", "sane_lists"],
+        output_format="html5",
+    )
+
+
+def _base_context(
+    config: PortalConfig,
+    stats: dict[str, Any],
+    *,
+    root: str,
+    page: str,
+    title: str,
+    description: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "site_name": config.site_name,
+        "description": description or config.description,
+        "repo_url": config.repo_url,
+        "base_url": config.base_url.rstrip("/"),
+        "lang": config.lang,
+        "root": root,
+        "page": page,
+        "title": title,
+        "stats": stats,
+        "generated_at": iso_now(),
+    }
+
+
+def _write_html(
+    env: Environment,
+    template: str,
+    path: Path,
+    context: dict[str, Any],
+) -> None:
+    atomic_write(path, env.get_template(template).render(**context))
+
+
+def build_portal(
+    settings: Settings,
+    out_dir: str | Path = "site",
+    config: PortalConfig | None = None,
+) -> Path:
+    taxonomy = load_taxonomy(settings)
+    catalog_obj = load_catalog(settings, taxonomy)
+    specs = load_specs(settings, catalog_obj)
+    config = config or load_portal_config()
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    stats = catalog_obj.stats()
+    stats["omics_dimensions"] = len(taxonomy.omics)
+    stats["stage_dimensions"] = len(taxonomy.stages)
+    stats["runnable"] = stats["by_wrapper"].get("runnable", 0)
+    omics_items = [item.model_dump() for item in sorted(taxonomy.omics, key=lambda x: x.order)]
+    stage_items = [item.model_dump() for item in sorted(taxonomy.stages, key=lambda x: x.order)]
+    omics_labels = {item["id"]: item["label"] for item in omics_items}
+    stage_labels = {item["id"]: item["label"] for item in stage_items}
+    tools = [
+        _tool_view(tool, specs.get(tool.id), omics_labels, stage_labels)
+        for tool in sorted(catalog_obj.tools.values(), key=lambda t: t.name.lower())
+    ]
+
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATE_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    env.filters["json_html"] = _json_for_html
+
+    # Assets
+    assets_out = out / "assets"
+    assets_out.mkdir(parents=True, exist_ok=True)
+    for asset in ASSET_DIR.glob("*"):
+        if asset.is_file():
+            shutil.copy2(asset, assets_out / asset.name)
+
+    docs_pages = []
+    for slug, title, rel_path in DOCS:
+        source = Path.cwd() / rel_path
+        if not source.is_file():
+            continue
+        docs_pages.append(
+            {
+                "slug": slug,
+                "title": title,
+                "html": _render_markdown(source),
+                "path": rel_path,
+            }
+        )
+
+    common_nav = {
+        "omics": omics_items,
+        "stages": stage_items,
+        "docs_pages": docs_pages,
+    }
+
+    # Home
+    featured = [tool for tool in tools if tool["has_spec"]][:12]
+    context = _base_context(
+        config, stats, root="", page="home", title=config.site_name
+    )
+    context.update(common_nav, featured=featured, recent_tools=tools[:9])
+    _write_html(env, "index.html", out / "index.html", context)
+
+    # Catalog
+    context = _base_context(
+        config,
+        stats,
+        root="../",
+        page="catalog",
+        title=f"工具目录 · {config.site_name}",
+    )
+    context.update(
+        common_nav,
+        tools=tools,
+        total=len(tools),
+    )
+    _write_html(env, "catalog.html", out / "catalog" / "index.html", context)
+
+    # Tool pages
+    for tool in tools:
+        context = _base_context(
+            config,
+            stats,
+            root="../../",
+            page="tool",
+            title=f"{tool['name']} · {config.site_name}",
+            description=tool.get("summary") or config.description,
+        )
+        context.update(
+            common_nav,
+            tool=tool,
+            tool_json=_json_for_html(
+                {
+                    "id": tool["id"],
+                    "name": tool["name"],
+                    "spec": tool["spec"],
+                    "wrapper": tool.get("wrapper", {}),
+                }
+            ),
+            omics_labels=[omics_labels.get(item, item) for item in tool.get("omics", [])],
+            stage_labels=[stage_labels.get(item, item) for item in tool.get("stages", [])],
+        )
+        _write_html(
+            env,
+            "tool.html",
+            out / "tools" / tool["id"] / "index.html",
+            context,
+        )
+
+    # Matrix
+    matrix = catalog_obj.coverage_matrix()
+    max_value = max(
+        (value for row in matrix.values() for value in row.values()), default=1
+    )
+    matrix_rows = []
+    for omics in sorted(taxonomy.omics, key=lambda x: x.order):
+        cells = []
+        for stage in sorted(taxonomy.stages, key=lambda x: x.order):
+            count = matrix[omics.id][stage.id]
+            cells.append(
+                {
+                    "stage": stage.id,
+                    "label": stage.label,
+                    "count": count,
+                    "alpha": round(0.06 + 0.6 * (count / max_value), 3) if count else 0.02,
+                }
+            )
+        matrix_rows.append(
+            {
+                "omics": omics.id,
+                "label": omics.label,
+                "total": sum(cell["count"] for cell in cells),
+                "cells": cells,
+            }
+        )
+    context = _base_context(
+        config,
+        stats,
+        root="../",
+        page="matrix",
+        title=f"组学 × 阶段覆盖矩阵 · {config.site_name}",
+    )
+    context.update(
+        common_nav,
+        matrix_rows=matrix_rows,
+        stage_labels=stage_items,
+        max_value=max_value,
+    )
+    _write_html(env, "matrix.html", out / "matrix" / "index.html", context)
+
+    # Docs
+    docs_index_context = _base_context(
+        config, stats, root="../", page="docs", title=f"文档 · {config.site_name}"
+    )
+    docs_index_context.update(common_nav, docs=docs_pages)
+    _write_html(env, "docs_index.html", out / "docs" / "index.html", docs_index_context)
+    for doc in docs_pages:
+        context = _base_context(
+            config,
+            stats,
+            root="../../",
+            page="docs",
+            title=f"{doc['title']} · {config.site_name}",
+        )
+        context.update(common_nav, doc=doc)
+        _write_html(
+            env,
+            "docs.html",
+            out / "docs" / doc["slug"] / "index.html",
+            context,
+        )
+
+    # API
+    api_dir = out / "api" / "tools"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write(
+        out / "api" / "tools.json",
+        dump_json(
+            {
+                "schema_version": "1.0",
+                "generated_at": iso_now(),
+                "stats": stats,
+                "tools": tools,
+            }
+        ),
+    )
+    for tool in tools:
+        atomic_write(api_dir / f"{tool['id']}.json", dump_json(tool))
+
+    # Search index
+    search_index = [
+        {
+            "id": tool["id"],
+            "name": tool["name"],
+            "summary": tool.get("summary", ""),
+            "omics": tool.get("omics", []),
+            "stages": tool.get("stages", []),
+            "type": tool.get("type"),
+            "wrapper": (tool.get("wrapper") or {}).get("status"),
+            "tags": tool.get("tags", []),
+        }
+        for tool in tools
+    ]
+    atomic_write(out / "search-index.json", dump_json(search_index))
+
+    # Sitemap / robots
+    base = config.base_url.rstrip("/")
+    if base:
+        urls = [f"{base}/", f"{base}/catalog/", f"{base}/matrix/", f"{base}/docs/"]
+        urls.extend(f"{base}/tools/{tool['id']}/" for tool in tools)
+        urls.extend(f"{base}/docs/{doc['slug']}/" for doc in docs_pages)
+        sitemap = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ]
+        sitemap.extend(f"  <url><loc>{url}</loc></url>" for url in urls)
+        sitemap.append("</urlset>")
+        atomic_write(out / "sitemap.xml", "\n".join(sitemap) + "\n")
+        atomic_write(
+            out / "robots.txt",
+            f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n",
+        )
+
+    # 404 and nojekyll
+    context = _base_context(
+        config, stats, root="", page="404", title=f"404 · {config.site_name}"
+    )
+    context.update(common_nav)
+    _write_html(env, "404.html", out / "404.html", context)
+    atomic_write(out / ".nojekyll", "")
+
+    return out
+
+
+def build_portal_from_config(
+    settings: Settings,
+    out_dir: str | Path = "site",
+    **overrides: Any,
+) -> Path:
+    config = load_portal_config()
+    for key, value in overrides.items():
+        if value:
+            setattr(config, key, value)
+    return build_portal(settings, out_dir, config)

@@ -1,0 +1,61 @@
+schema_version: "1.0"
+id: hifiasm
+name: Hifiasm
+version: "0.20.0"
+summary: HiFi 读长单倍型解析组装，输出 GFA 与转换后的 FASTA
+homepage: https://github.com/chhylp123/hifiasm
+license: MIT
+omics: [genomics]
+stages: [alignment_assembly]
+tool_type: cli
+execution:
+  mode: command
+  command: hifiasm -o {outdir}/{sample} -t {params.threads} {flags} {inputs.reads}
+  post_commands:
+    - awk '/^S/{{print ">"$2;print $3}}' {outputs.gfa} > {outputs.fasta}
+    - grep -c '^>' {outputs.fasta} > {outdir}/contig_count.txt
+    - awk '/^>/{{if(n>0)s+=l;n++;l=0;next}}{{l+=length($0)}}END{{if(n>0)s+=l;print s}}' {outputs.fasta} > {outdir}/assembly_size.txt
+inputs:
+  - {name: reads, type: file, format: fastq, required: true, description: PacBio HiFi reads}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: min_overlap, type: int, default: null, flag: "-m"}
+  - {name: purge_level, type: int, default: 3, flag: "-l", description: 重复序列 purge 级别 0-3}
+outputs:
+  - {name: gfa, type: file, path: "{sample}.bp.p_ctg.gfa"}
+  - {name: fasta, type: file, path: "{sample}.bp.p_ctg.fasta"}
+  - {name: count, type: file, path: "contig_count.txt"}
+  - {name: size, type: file, path: "assembly_size.txt"}
+results:
+  - {id: fasta, path: "{sample}.bp.p_ctg.fasta", format: fasta, description: 主组装 FASTA, primary: true}
+  - {id: gfa, path: "{sample}.bp.p_ctg.gfa", format: gfa, description: 组装图}
+  - {id: count, path: "contig_count.txt", format: txt, description: contig 数}
+  - {id: size, path: "assembly_size.txt", format: txt, description: 组装总长度}
+metrics:
+  - id: contigs
+    label: contig 数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 10"
+  - id: assembly_size
+    label: 组装总长度
+    type: int
+    unit: bp
+    source: {kind: regex, file: size, pattern: '^(\d+)$', group: 1}
+interpretation:
+  rules:
+    - id: few_contigs
+      when: contigs < 10
+      level: warning
+      title: contig 数偏少
+      message: 仅得到 {contigs} 条 contig。
+      suggestion: 检查 HiFi 覆盖度、读长与组装参数；高杂合/高重复基因组可能需要分型或更多数据。
+    - id: small_assembly
+      when: assembly_size < 1000000
+      level: warning
+      title: 组装总长度偏小
+      message: 组装总长度为 {assembly_size} bp。
+      suggestion: 与预期基因组大小比较，检查污染与组装日志。
+  disclaimer: GFA 转 FASTA 只保留 segment 序列，不展开图结构；定相组装需结合 Hi-C/trio 数据。
+report:
+  include_previews: false

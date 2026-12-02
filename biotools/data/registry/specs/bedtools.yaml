@@ -1,0 +1,49 @@
+schema_version: "1.0"
+id: bedtools
+name: BEDTools
+version: "2.31.1"
+summary: 基因组区间交集、合并与覆盖统计；本封装运行 intersect
+homepage: https://bedtools.readthedocs.io/
+license: MIT
+omics: [genomics, epigenomics, transcriptomics]
+stages: [alignment_assembly, epigenomic_analysis, variant_annotation]
+tool_type: cli
+execution:
+  mode: command
+  command: bedtools intersect -a {inputs.a} -b {inputs.b} {flags} > {outdir}/intersect.tsv
+inputs:
+  - {name: a, type: file, format: bed, required: true}
+  - {name: b, type: file, format: bed, required: true}
+params:
+  - {name: wa, type: bool, default: true, flag: "-wa", description: 保留 A 区间}
+  - {name: wb, type: bool, default: true, flag: "-wb", description: 保留 B 区间}
+  - {name: fraction, type: float, default: null, flag: "-f", description: 最小重叠比例}
+  - {name: sorted, type: bool, default: false, flag: "-sorted"}
+outputs:
+  - {name: intersect, type: file, path: "intersect.tsv"}
+results:
+  - {id: intersect, path: "intersect.tsv", format: tsv, description: 交集区间表, primary: true, preview: true}
+metrics:
+  - id: hits
+    label: 交集记录数
+    type: int
+    source: {kind: table, file: intersect, aggregate: count}
+    reference: ">= 1"
+interpretation:
+  rules:
+    - id: no_hits
+      when: hits < 1
+      level: warning
+      title: 未发现交集
+      message: A 与 B 区间没有交集记录。
+      suggestion: 检查染色体命名（chr1 vs 1）、坐标体系（0-based/1-based）与排序状态。
+    - id: few_hits
+      when: hits < 100
+      level: info
+      title: 交集记录较少
+      message: 仅 {hits} 条交集记录。
+      suggestion: 结合预期的 peak/区间数量判断是否正常；少量交集可能是生物学信号，也可能是格式问题。
+  disclaimer: 区间交集结果高度依赖染色体命名与坐标体系；跨来源 BED 文件必须先统一。
+report:
+  include_previews: true
+  preview_rows: 8

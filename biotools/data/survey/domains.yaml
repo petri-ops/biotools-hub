@@ -1,0 +1,128 @@
+schema_version: "1.0"
+domains:
+  - id: qc_preprocessing
+    label: 质控与预处理
+    omics: [genomics, transcriptomics, epigenomics, metagenomics]
+    stages: [qc_preprocessing, benchmarking]
+    focus: 原始读长 QC、接头/质量修剪、污染与宿主去除、长读长过滤、批次质控
+    seed_tools: [fastqc, fastp, multiqc, nanoplot, seqkit, cutadapt, trimmomatic, bbduk, fastq_screen, kneaddata, sortmerna]
+  - id: genomics_variants
+    label: 基因组变异检测与注释
+    omics: [genomics, clinical_genomics, population_genomics]
+    stages: [alignment_assembly, variant_calling, variant_annotation, cnv_sv_analysis]
+    focus: 短读/长读比对、germline/somatic SNV-indel、CNV/SV/STR、功能注释与临床分级
+    seed_tools: [bwa, bwa-mem2, minimap2, samtools, bcftools, gatk, deepvariant, strelka2, cnvkit, delly, manta, sniffles, vep, snpeff, annovar, intervar]
+  - id: genomics_assembly
+    label: 基因组组装与质量评估
+    omics: [genomics]
+    stages: [alignment_assembly, benchmarking]
+    focus: 短读/长读组装、HiFi/Hi-C 定相、polishing、scaffolding、组装完整性评估、泛基因组图
+    seed_tools: [spades, megahit, flye, hifiasm, canu, raven, pilon, racon, medaka, quast, busco, compleasm, merqury, minigraph-cactus, pggb]
+  - id: gwas_population
+    label: GWAS 与群体遗传
+    omics: [population_genomics, genomics]
+    stages: [gwas_analysis, qc_preprocessing, data_acquisition]
+    focus: 基因型质控、关联检验、混合模型、精细定位、共定位、孟德尔随机化、PRS、群体结构
+    seed_tools: [plink, plink2, regenie, bolt-lmm, gcta, ldsc, magma, finemap, susier, coloc, twosamplemr, prsice2, ldpred2, admixture, shapeit5]
+  - id: crispr_screens
+    label: CRISPR 筛选
+    omics: [crispr_screens, genomics]
+    stages: [study_design, differential_analysis, functional_analysis]
+    focus: sgRNA 文库设计、计数、必需性/药物协同分析、组合筛选与质量控制
+    seed_tools: [mageck, mageck-vispr, bagel2, jacks, chronos, drugz, flashfry]
+  - id: transcriptomics
+    label: 转录组与差异表达
+    omics: [transcriptomics, epitranscriptomics]
+    stages: [alignment_assembly, quantification, differential_analysis, functional_analysis]
+    focus: RNA-seq 比对/定量、isoform、可变剪接、融合基因、RNA 编辑、差异表达与富集
+    seed_tools: [star, hisat2, salmon, kallisto, featurecounts, rsem, deseq2, edger, limma, stringtie, flair, isoquant, bambu, rmats, star-fusion, arriba, clusterprofiler, gseapy]
+  - id: singlecell
+    label: 单细胞组学
+    omics: [single_cell, transcriptomics]
+    stages: [quantification, singlecell_analysis, integration]
+    focus: 10x/BD 定量、QC 与双细胞、整合去批次、聚类注释、轨迹/速率、克隆与 CNV
+    seed_tools: [cellranger, starsolo, alevin-fry, kb-python, scanpy, seurat, harmony, scvi-tools, celltypist, singler, doubletfinder, scdblfinder, soupx, monocle3, scvelo, cellrank, infercnv, copykat]
+  - id: spatial
+    label: 空间组学
+    omics: [spatial, imaging, single_cell]
+    stages: [quantification, spatial_analysis, integration]
+    focus: Visium/Xenium 等平台、空间去卷积、邻域/共定位、空间域、细胞分割与可视化
+    seed_tools: [spaceranger, xeniumranger, squidpy, giotto-tools, cell2location, stardist, cellpose, bayesspace, spatialde, spacexr, cellcharter]
+  - id: epigenomics
+    label: 表观组学
+    omics: [epigenomics, single_cell]
+    stages: [alignment_assembly, epigenomic_analysis, differential_analysis]
+    focus: WGBS/芯片甲基化、ATAC/ChIP peak、motif、Hi-C/3D 基因组、单细胞表观组
+    seed_tools: [bismark, bwameth, methylkit, dmrseq, minfi, sesame, macs3, genrich, archr, signac, chipseeker, deeptools, homer, juicer, pairtools, cooler, cooltools]
+  - id: proteomics
+    label: 蛋白质组学
+    omics: [proteomics, interactomics]
+    stages: [proteomics_analysis, quantification, differential_analysis]
+    focus: DDA/DIA 搜索、定量、PTM、FDR、蛋白互作与结构蛋白质组
+    seed_tools: [maxquant, msfragger, fragpipe, comet, percolator, openms, pyopenms, dia-nn, skyline, msconvert]
+  - id: metabolomics
+    label: 代谢组与脂质组
+    omics: [metabolomics, lipidomics]
+    stages: [metabolomics_analysis, quantification, differential_analysis, functional_analysis]
+    focus: LC-MS/GC-MS 峰检测对齐、注释、统计、通路与脂质组分析
+    seed_tools: [xcms, mzmine3, msdial, metaboanalyst, metfrag, sirius, lipidr, matchms, pyteomics]
+  - id: microbiome_metagenomics
+    label: 微生物组与宏基因组
+    omics: [metagenomics, microbiomics]
+    stages: [qc_preprocessing, alignment_assembly, microbiome_analysis, functional_analysis]
+    focus: 物种/功能分类、组装 binning、MAG 质控、耐药/毒力、扩增子与群落统计
+    seed_tools: [kraken2, bracken, metaphlan, humann, megahit, metabat2, checkm2, gtdb-tk, prokka, bakta, amrfinderplus, qiime2, dada2, phyloseq, lefse, ancombc2, picrust2]
+  - id: multiomics_integration
+    label: 多组学整合与网络
+    omics: [multiomics, systems_biology]
+    stages: [integration, network_analysis, ml_modeling]
+    focus: 多组学因子/联合聚类/相似性网络、共表达、PPI、通路与跨组学特征选择
+    seed_tools: [mixomics, mofa2, iclusterplus, snf, wgcna, networkx, igraph, cytoscape, stringdb, reactomepa]
+  - id: statistics_ml
+    label: 统计建模与机器学习
+    omics: [multiomics, clinical_genomics]
+    stages: [statistical_testing, ml_modeling, benchmarking]
+    focus: 差异/生存/混合模型、多重校正、分类回归、特征选择、可解释性与验证
+    seed_tools: [scikit-learn, xgboost, lightgbm, shap, lifelines, survival, statsmodels, glmnet, caret, tidymodels]
+  - id: visualization_workflow
+    label: 可视化、报告与流程
+    omics: [multiomics]
+    stages: [visualization, reporting, workflow_orchestration, reproducibility]
+    focus: 出版级图表、交互仪表盘、报告系统、工作流引擎、容器与环境锁定
+    seed_tools: [ggplot2, matplotlib, seaborn, plotly, complexheatmap, pheatmap, circlize, igv, nextflow, nf-core, snakemake, cwl, wdl, docker, singularity, conda, mamba, pixi, quarto, jupyter]
+  - id: immunomics
+    label: 免疫组学
+    omics: [immunomics, clinical_genomics]
+    stages: [singlecell_analysis, variant_calling, variant_annotation, interpretation]
+    focus: TCR/BCR 组库、HLA 分型、新抗原预测、免疫浸润与克隆分析
+    seed_tools: [mixcr, trust4, scirpy, immcantation, immunarch, screpertoire, hlahd, optitype, arcashla, netmhcpan, mhcflurry, pvacseq, immunedeconv]
+  - id: pharmacogenomics
+    label: 药物基因组学
+    omics: [pharmacogenomics, clinical_genomics]
+    stages: [variant_annotation, interpretation, reporting]
+    focus: 星号等位基因、表型推断、CPIC 指南、用药建议与临床报告
+    seed_tools: [pharmcat, aldy, pypgx, pharmgkb]
+  - id: agricultural_genomics
+    label: 农业基因组学
+    omics: [agricultural_genomics, population_genomics]
+    stages: [study_design, gwas_analysis, ml_modeling, statistical_testing]
+    focus: 作物/畜禽 GWAS、基因组预测、育种值、试验设计与泛基因组
+    seed_tools: [tassel, rrblup, sommer, breedr]
+  - id: structural_biology
+    label: 结构生物学
+    omics: [structural_biology, proteomics]
+    stages: [structure_analysis, ml_modeling]
+    focus: 结构预测、结构比对、分子对接、分子动力学、蛋白设计与药物发现
+    seed_tools: [colabfold, foldseek, alphafold3, esmfold, pymol, autodock-vina, gnina, gromacs, openmm, rdkit, deepchem]
+  - id: phylogenomics
+    label: 系统发育与比较基因组
+    omics: [phylogenomics, microbiomics]
+    stages: [alignment_assembly, phylogenetic_analysis, integration]
+    focus: 多序列比对、树推断、分歧时间、泛基因组、直系同源与选择压力
+    seed_tools: [mafft, iqtree2, fasttree, raxml-ng, trimal, orthofinder, panaroo, roary, treetime, beast2, hyphy]
+  - id: databases_resources
+    label: 数据库与参考资源
+    omics: [multiomics, genomics, transcriptomics, proteomics, metabolomics]
+    stages: [data_resource, data_acquisition, variant_annotation]
+    focus: 序列/变异/表达/结构/通路/药物/微生物参考数据库与 API
+    seed_tools: [ncbi, ena, geo, gdc, cbioportal, ensembl, ucsc, refseq, gtex, hca, cellxgene, pride, metabolights, mgnify, gtdb, kegg, go, reactome, string, pdb, alphafold_db, clinvar, gnomad, dbsnp, cosmic]

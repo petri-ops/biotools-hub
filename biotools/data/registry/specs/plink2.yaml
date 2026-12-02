@@ -1,0 +1,66 @@
+schema_version: "1.0"
+id: plink2
+name: PLINK 2.0
+version: "2.00a5"
+summary: 大规模 GWAS 关联分析，输出 GLM 结果与质控日志
+homepage: https://www.cog-genomics.org/plink/2.0/
+license: GPL-3.0
+omics: [population_genomics, genomics]
+stages: [gwas_analysis, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: plink2 --bfile {inputs.bfile} --glm allow-no-covars --out {outdir}/gwas --threads {params.threads} {flags}
+inputs:
+  - {name: bfile, type: string, required: true, description: PLINK bed/bim/fam 前缀（不含扩展名）}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: pheno, type: string, default: null, flag: "--pheno", description: 表型文件}
+  - {name: covar, type: string, default: null, flag: "--covar", description: 协变量文件}
+  - {name: maf, type: float, default: 0.01, flag: "--maf"}
+  - {name: geno, type: float, default: 0.1, flag: "--geno"}
+  - {name: hwe, type: float, default: 1e-6, flag: "--hwe"}
+outputs:
+  - {name: gwas, type: file, path: "gwas.PHENO1.glm.*", glob: true}
+  - {name: log, type: file, path: "gwas.log"}
+results:
+  - {id: gwas, path: "gwas.PHENO1.glm.*", format: tsv, description: GLM 关联结果, primary: true, preview: true}
+  - {id: log, path: "gwas.log", format: log, description: PLINK2 日志}
+metrics:
+  - id: tested
+    label: 检验变异数
+    type: int
+    source: {kind: table, file: gwas, aggregate: count}
+    reference: ">= 10,000"
+  - id: significant
+    label: 全基因组显著变异数
+    type: int
+    source: {kind: table, file: gwas, where: "P < 5e-8", aggregate: count}
+  - id: min_p
+    label: 最小 p 值
+    type: float
+    source: {kind: table, file: gwas, column: P, aggregate: min}
+interpretation:
+  rules:
+    - id: few_tested
+      when: tested < 10000
+      level: warning
+      title: 检验变异数偏少
+      message: 仅 {tested} 个变异参与关联检验。
+      suggestion: 检查基因型质控、MAF/缺失率阈值与样本量。
+    - id: no_significant
+      when: significant < 1
+      level: info
+      title: 未发现全基因组显著信号
+      message: 没有变异达到 p < 5e-8；最小 p 值为 {min_p}。
+      suggestion: 检查样本量/功效、表型定义、群体分层与校正；阴性结果也有信息。
+    - id: many_significant
+      when: significant > 10000
+      level: warning
+      title: 显著变异数量异常多
+      message: "{significant} 个变异达到全基因组显著。"
+      suggestion: 检查表型泄漏、群体分层、家系结构与基因型质量控制。
+  disclaimer: GWAS 关联不等于因果；需独立队列验证、精细定位与功能实验。
+report:
+  include_previews: true
+  preview_rows: 8

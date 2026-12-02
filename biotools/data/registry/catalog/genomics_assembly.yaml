@@ -1,0 +1,335 @@
+schema_version: "1.0"
+domain: genomics_assembly
+tools:
+  - id: flye
+    name: Flye
+    summary: 长读长 de novo 组装器，支持 Nanopore/PacBio/HiFi 与元组装
+    omics: [genomics, metagenomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python/C++
+    license: BSD-3-Clause
+    home: https://github.com/fenderglass/Flye
+    install: {bioconda: flye, container: quay.io/biocontainers/flye}
+    io: {in: [fastq, fasta], out: [fasta, gfa, txt]}
+    tags: [assembly, long-read, metagenome]
+    wrapper: {status: runnable, spec: specs/flye.yaml}
+
+  - id: hifiasm
+    name: Hifiasm
+    summary: 基于 HiFi 读长的高质量单倍型解析组装器，支持 Hi-C 定相
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/chhylp123/hifiasm
+    install: {bioconda: hifiasm, container: quay.io/biocontainers/hifiasm}
+    io: {in: [fastq, fasta], out: [fasta, gfa, txt]}
+    tags: [assembly, hifi, haplotype]
+    wrapper: {status: runnable, spec: specs/hifiasm.yaml}
+
+  - id: canu
+    name: Canu
+    summary: 长读长组装器，适合高噪声 Nanopore/PacBio 数据
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Java/C++
+    license: GPL-3.0
+    home: https://github.com/marbl/canu
+    install: {bioconda: canu}
+    io: {in: [fastq, fasta], out: [fasta, gfa, txt]}
+    tags: [assembly, long-read]
+
+  - id: raven
+    name: Raven
+    summary: 快速长读长组装器，以低内存与高 contiguity 为特点
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/lbcb-sci/raven
+    install: {bioconda: raven-assembler}
+    io: {in: [fastq, fasta], out: [fasta, gfa]}
+    tags: [assembly, long-read]
+    maturity: emerging
+
+  - id: wtdbg2
+    name: wtdbg2
+    summary: 基于模糊布鲁因图的快速长读长组装器
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C
+    license: GPL-3.0
+    home: https://github.com/ruanjue/wtdbg2
+    install: {bioconda: wtdbg}
+    io: {in: [fastq, fasta], out: [fasta, gfa]}
+    tags: [assembly, long-read]
+
+  - id: nextdenovo
+    name: NextDenovo
+    summary: 面向 Nanopore/PacBio 的纠错与组装流程
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/Nextomics/NextDenovo
+    install: {bioconda: nextdenovo}
+    io: {in: [fastq, fasta], out: [fasta, txt]}
+    tags: [assembly, long-read, polishing]
+
+  - id: spades
+    name: SPAdes
+    summary: 短读长 de novo 组装器，含 isolate、meta、rna 等多种模式
+    omics: [genomics, metagenomics, transcriptomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++/Python
+    license: GPL-2.0
+    home: https://github.com/ablab/spades
+    install: {bioconda: spades}
+    io: {in: [fastq], out: [fasta, gfa, txt]}
+    tags: [assembly, short-read, metagenome]
+
+  - id: pilon
+    name: Pilon
+    summary: 利用短读长对组装进行纠错与 gap 填补
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Java
+    license: GPL-2.0
+    home: https://github.com/broadinstitute/pilon
+    install: {bioconda: pilon}
+    io: {in: [fasta, bam], out: [fasta, txt, vcf]}
+    tags: [polishing, assembly]
+
+  - id: racon
+    name: Racon
+    summary: 利用长读长对组装进行快速共识纠错
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/lbcb-sci/racon
+    install: {bioconda: racon}
+    io: {in: [fasta, sam, paf], out: [fasta]}
+    tags: [polishing, long-read]
+
+  - id: medaka
+    name: Medaka
+    summary: Nanopore 组装/共识序列的神经网络 polishing 工具
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/nanoporetech/medaka
+    install: {bioconda: medaka, pip: medaka}
+    io: {in: [fasta, bam], out: [fasta, txt]}
+    tags: [polishing, nanopore, neural-network]
+
+  - id: quast
+    name: QUAST
+    summary: 基因组组装质量评估，统计 contig/N50/错配等指标
+    omics: [genomics, metagenomics]
+    stages: [benchmarking, qc_preprocessing]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/ablab/quast
+    install: {bioconda: quast, pip: quast}
+    io: {in: [fasta, gfa, bam], out: [tsv, html, pdf]}
+    tags: [assembly-qc, n50, benchmarking]
+    wrapper: {status: runnable, spec: specs/quast.yaml}
+
+  - id: busco
+    name: BUSCO
+    summary: 基于保守单拷贝直系同源基因评估组装/注释完整性
+    omics: [genomics, transcriptomics]
+    stages: [benchmarking, qc_preprocessing]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://busco.ezlab.org/
+    repo: https://github.com/metashot/busco
+    install: {bioconda: busco}
+    io: {in: [fasta, protein], out: [txt, json, tsv]}
+    tags: [completeness, assembly-qc, annotation-qc]
+    wrapper: {status: runnable, spec: specs/busco.yaml}
+
+  - id: compleasm
+    name: compleasm
+    summary: 快速 BUSCO 兼容的组装完整性评估工具
+    omics: [genomics]
+    stages: [benchmarking]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/huangnengCSU/compleasm
+    install: {bioconda: compleasm, pip: compleasm}
+    io: {in: [fasta], out: [txt, tsv]}
+    tags: [completeness, assembly-qc]
+    maturity: emerging
+
+  - id: merqury
+    name: Merqury
+    summary: 基于 k-mer 的组装质量、QV 与 completeness 评估
+    omics: [genomics]
+    stages: [benchmarking]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/marbl/merqury
+    install: {bioconda: merqury}
+    io: {in: [fasta, meryl], out: [tsv, png, html]}
+    tags: [kmer, assembly-qc, qv]
+
+  - id: yak
+    name: Yak
+    summary: 基于 k-mer 的组装质量评估与 QV 估计
+    omics: [genomics]
+    stages: [benchmarking]
+    type: cli
+    lang: C
+    license: MIT
+    home: https://github.com/lh3/yak
+    install: {bioconda: yak}
+    io: {in: [fasta, fastq], out: [txt, tsv]}
+    tags: [kmer, qv, assembly-qc]
+
+  - id: genomescope2
+    name: GenomeScope 2.0
+    summary: 从 k-mer 分布估计基因组大小、杂合度与重复比例
+    omics: [genomics]
+    stages: [study_design, benchmarking]
+    type: cli
+    lang: R
+    license: Apache-2.0
+    home: https://github.com/tbenavi1/genomescope2.0
+    install: {bioconda: genomescope2}
+    io: {in: [txt], out: [png, txt, html]}
+    tags: [genome-size, kmer, heterozygosity]
+
+  - id: jellyfish
+    name: Jellyfish
+    summary: 快速 k-mer 计数与统计，用于基因组特征与组装评估
+    omics: [genomics]
+    stages: [qc_preprocessing, benchmarking]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/gmarcais/Jellyfish
+    install: {bioconda: jellyfish}
+    io: {in: [fastq, fasta], out: [txt, binary]}
+    tags: [kmer, counting]
+
+  - id: kmc
+    name: KMC
+    summary: 高性能 k-mer 计数工具，适合大规模基因组与宏基因组
+    omics: [genomics, metagenomics]
+    stages: [qc_preprocessing, benchmarking]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/refresh-bio/KMC
+    install: {bioconda: kmc}
+    io: {in: [fastq, fasta], out: [txt, binary]}
+    tags: [kmer, counting, large-scale]
+
+  - id: minigraph-cactus
+    name: Minigraph-Cactus
+    summary: 构建变异图/泛基因组，支持从单倍型组装到 pangenome 图
+    omics: [genomics, population_genomics]
+    stages: [alignment_assembly, integration]
+    type: workflow
+    lang: Python
+    license: MIT
+    home: https://github.com/ComparativeGenomicsToolkit/cactus
+    install: {bioconda: minigraph-cactus, container: quay.io/comparative-genomics-toolkit/cactus}
+    io: {in: [fasta, seqfile], out: [gfa, vcf, hal]}
+    tags: [pangenome, graph, cactus]
+
+  - id: pggb
+    name: PGGb
+    summary: 基于 pangenome graph 的多样本序列图构建流程
+    omics: [genomics, population_genomics]
+    stages: [alignment_assembly, integration]
+    type: workflow
+    lang: Python
+    license: MIT
+    home: https://github.com/pangenome/pggb
+    install: {bioconda: pggb, container: quay.io/biocontainers/pggb}
+    io: {in: [fasta], out: [gfa, vcf]}
+    tags: [pangenome, graph, wfmash]
+
+  - id: odgi
+    name: ODGI
+    summary: 泛基因组图的高效表示、操作、统计与可视化
+    omics: [genomics, population_genomics]
+    stages: [alignment_assembly, visualization]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/pangenome/odgi
+    install: {bioconda: odgi}
+    io: {in: [gfa, og], out: [gfa, og, png, tsv]}
+    tags: [pangenome, graph, visualization]
+
+  - id: bandage
+    name: Bandage
+    summary: 组装图可视化与 GFA 交互浏览工具
+    omics: [genomics, metagenomics]
+    stages: [visualization]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/rrwick/Bandage
+    install: {bioconda: bandage}
+    io: {in: [gfa, fasta], out: [png, svg]}
+    platforms: [linux, macos, windows]
+    tags: [assembly-graph, visualization]
+
+  - id: ragtag
+    name: RagTag
+    summary: 基于参考序列的 contig 定向、排序与 scaffolding
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/malonge/RagTag
+    install: {bioconda: ragtag, pip: ragtag}
+    io: {in: [fasta, bam, paf], out: [fasta, agp]}
+    tags: [scaffolding, assembly]
+
+  - id: links
+    name: LINKS
+    summary: 利用长读长或配对读长进行基因组 scaffolding
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Perl
+    license: GPL-3.0
+    home: https://github.com/warrenlr/LINKS
+    install: {bioconda: links}
+    io: {in: [fasta, fastq], out: [fasta, agp]}
+    tags: [scaffolding, assembly]
+
+  - id: salsa
+    name: SALSA
+    summary: 基于 Hi-C 的 scaffold 纠错与染色体级组装
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/marbl/SALSA
+    install: {bioconda: salsa}
+    io: {in: [fasta, bam], out: [fasta, agp]}
+    tags: [scaffolding, hic, chromosome]

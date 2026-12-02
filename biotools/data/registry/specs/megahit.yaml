@@ -1,0 +1,64 @@
+schema_version: "1.0"
+id: megahit
+name: MEGAHIT
+version: "1.2.9"
+summary: 快速低内存的宏基因组 de novo 组装，输出 contigs 与统计
+homepage: https://github.com/voutcn/megahit
+license: GPL-3.0
+omics: [metagenomics]
+stages: [alignment_assembly]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      megahit -1 {inputs.r1} -2 {inputs.r2} -o {outdir}/megahit -t {params.threads} {flags};
+    else
+      megahit -r {inputs.r1} -o {outdir}/megahit -t {params.threads} {flags};
+    fi
+  post_commands:
+    - grep -c '^>' {outputs.contigs} > {outdir}/contig_count.txt
+    - awk '/^>/{{if(n>0)s+=l;n++;l=0;next}}{{l+=length($0)}}END{{if(n>0)s+=l;print s}}' {outputs.contigs} > {outdir}/assembly_size.txt
+inputs:
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: preset, type: enum, choices: [meta, meta-sensitive, meta-large], default: meta, flag: "--preset"}
+  - {name: min_contig_len, type: int, default: 200, flag: "--min-contig-len"}
+outputs:
+  - {name: contigs, type: file, path: "megahit/final.contigs.fa"}
+  - {name: count, type: file, path: "contig_count.txt"}
+  - {name: size, type: file, path: "assembly_size.txt"}
+results:
+  - {id: contigs, path: "megahit/final.contigs.fa", format: fasta, description: 组装 contigs, primary: true}
+  - {id: count, path: "contig_count.txt", format: txt, description: contig 数}
+  - {id: size, path: "assembly_size.txt", format: txt, description: 组装总长度}
+metrics:
+  - id: contigs
+    label: contig 数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 1,000"
+  - id: assembly_size
+    label: 组装总长度
+    type: int
+    unit: bp
+    source: {kind: regex, file: size, pattern: '^(\d+)$', group: 1}
+interpretation:
+  rules:
+    - id: few_contigs
+      when: contigs < 1000
+      level: warning
+      title: contig 数偏少
+      message: 仅生成 {contigs} 条 contig。
+      suggestion: 检查测序深度、宿主去除、k-mer 设置与样本复杂度。
+    - id: small_assembly
+      when: assembly_size < 1000000
+      level: warning
+      title: 组装总长度偏小
+      message: 组装总长度为 {assembly_size} bp。
+      suggestion: 评估群落复杂度、数据量与组装参数；低 biomass 样本可能组装不足。
+  disclaimer: 宏基因组组装受群落复杂度、覆盖不均与近缘菌株影响；contigs 不是完整基因组。
+report:
+  include_previews: false

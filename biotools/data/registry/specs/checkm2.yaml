@@ -1,0 +1,63 @@
+schema_version: "1.0"
+id: checkm2
+name: CheckM2
+version: "1.0.2"
+summary: 基于机器学习的 MAG 完整度与污染度评估
+homepage: https://github.com/chklovski/CheckM2
+license: GPL-3.0
+omics: [metagenomics]
+stages: [benchmarking, microbiome_analysis]
+tool_type: cli
+execution:
+  mode: command
+  command: checkm2 predict --input {inputs.bins_dir} --output-directory {outdir} --threads {params.threads} {flags}
+inputs:
+  - {name: bins_dir, type: dir, required: true, description: MAG fasta 目录}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: database_path, type: string, default: null, flag: "--database_path"}
+  - {name: low_mem, type: bool, default: false, flag: "--lowmem"}
+outputs:
+  - {name: report, type: file, path: "quality_report.tsv"}
+results:
+  - {id: report, path: "quality_report.tsv", format: tsv, description: MAG 质量报告, primary: true, preview: true}
+metrics:
+  - id: bins
+    label: 评估 bin 数
+    type: int
+    source: {kind: table, file: report, aggregate: count}
+    reference: ">= 1"
+  - id: mean_completeness
+    label: 平均完整度
+    type: percent
+    source: {kind: table, file: report, column: Completeness, aggregate: mean}
+    reference: ">= 70%"
+  - id: mean_contamination
+    label: 平均污染度
+    type: percent
+    source: {kind: table, file: report, column: Contamination, aggregate: mean}
+    reference: "< 10%"
+interpretation:
+  rules:
+    - id: no_bins
+      when: bins < 1
+      level: critical
+      title: 未评估到 MAG
+      message: quality_report 中没有 bin 记录。
+      suggestion: 检查 bins 目录、fasta 扩展名与 CheckM2 数据库路径。
+    - id: low_completeness
+      when: mean_completeness < 70
+      level: warning
+      title: 平均完整度偏低
+      message: 平均完整度为 {mean_completeness}%。
+      suggestion: 改进组装/binning、降低污染、增加测序深度；低完整度 MAG 不适合下游系统发育。
+    - id: high_contamination
+      when: mean_contamination > 10
+      level: warning
+      title: 平均污染度偏高
+      message: 平均污染度为 {mean_contamination}%。
+      suggestion: 重新 binning、去污染或拆分嵌合 bin。
+  disclaimer: CheckM2 完整度/污染度是模型预测；MIMAG 分级还需 rRNA、tRNA 与菌株一致性。
+report:
+  include_previews: true
+  preview_rows: 10

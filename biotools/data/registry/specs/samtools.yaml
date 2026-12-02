@@ -1,0 +1,67 @@
+schema_version: "1.0"
+id: samtools
+name: SAMtools
+version: "1.21"
+summary: BAM/CRAM 工具集；本封装运行 flagstat 生成比对层面质控指标
+homepage: https://www.htslib.org/
+license: MIT
+omics: [genomics, transcriptomics, epigenomics, metagenomics]
+stages: [alignment_assembly, qc_preprocessing, benchmarking]
+tool_type: cli
+execution:
+  mode: command
+  command: samtools flagstat -@ {params.threads} {inputs.bam} > {outdir}/flagstat.txt
+inputs:
+  - {name: bam, type: file, format: bam, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-@", exclude_from_flags: true}
+outputs:
+  - {name: flagstat, type: file, path: "flagstat.txt"}
+results:
+  - {id: flagstat, path: "flagstat.txt", format: txt, description: flagstat 统计, primary: true}
+metrics:
+  - id: total_reads
+    label: 总 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) in total', group: 1}
+    reference: ">= 1,000,000"
+  - id: mapped_reads
+    label: 已比对 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) mapped', group: 1}
+  - id: mapping_rate
+    label: 比对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) mapped \(([\d.]+)%', group: 3}
+    reference: ">= 90%"
+  - id: properly_paired_rate
+    label: 正确配对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) properly paired \(([\d.]+)%', group: 3}
+  - id: duplicates
+    label: 重复 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) duplicates', group: 1}
+interpretation:
+  rules:
+    - id: low_mapping
+      when: mapping_rate < 90
+      level: warning
+      title: 比对率偏低
+      message: 比对率为 {mapping_rate}%。
+      suggestion: 检查参考版本、污染、接头与测序质量。
+    - id: low_paired
+      when: properly_paired_rate < 80
+      level: warning
+      title: 正确配对率偏低
+      message: 正确配对率为 {properly_paired_rate}%。
+      suggestion: 评估建库片段大小与双端读长。
+    - id: high_duplicates
+      when: duplicates > total_reads * 0.5
+      level: warning
+      title: 重复率偏高
+      message: 重复 reads {duplicates}，超过总量 50%。
+      suggestion: 评估文库复杂度与 PCR 循环数。
+  disclaimer: flagstat 是比对层面汇总，不评估覆盖均一性、插入片段分布或变异质量。
+report:
+  include_previews: false

@@ -1,0 +1,96 @@
+schema_version: "1.0"
+id: scanpy
+name: Scanpy
+version: "1.10"
+summary: Python 单细胞分析：QC、归一化、HVG、PCA、整合、聚类、UMAP 与 marker
+homepage: https://scanpy.readthedocs.io/
+license: BSD-3-Clause
+omics: [single_cell, transcriptomics, spatial]
+stages: [singlecell_analysis, integration, differential_analysis, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: scanpy.py
+  script_lang: python
+inputs:
+  - {name: input, type: string, required: true, description: h5ad/h5/csv，或 10x mtx 目录}
+params:
+  - {name: batch_key, type: string, default: null, description: 批次列名，用于 Harmony 整合}
+  - {name: min_genes, type: int, default: 200}
+  - {name: min_cells, type: int, default: 3}
+  - {name: max_pct_mito, type: float, default: 20.0}
+  - {name: n_top_genes, type: int, default: 2000}
+  - {name: n_neighbors, type: int, default: 15}
+  - {name: resolution, type: float, default: 1.0}
+  - {name: n_pcs, type: int, default: 30}
+outputs:
+  - {name: processed, type: file, path: "scanpy_processed.h5ad"}
+  - {name: umap, type: file, path: "scanpy_umap.png"}
+  - {name: clusters, type: file, path: "scanpy_clusters.csv"}
+  - {name: markers, type: file, path: "scanpy_markers.csv"}
+  - {name: qc, type: file, path: "scanpy_qc.json"}
+results:
+  - {id: processed, path: "scanpy_processed.h5ad", format: h5ad, description: 处理后 AnnData, primary: true}
+  - {id: umap, path: "scanpy_umap.png", format: png, description: UMAP 聚类图}
+  - {id: clusters, path: "scanpy_clusters.csv", format: csv, description: 细胞聚类标签}
+  - {id: markers, path: "scanpy_markers.csv", format: csv, description: 各簇 marker 基因, preview: true}
+  - {id: qc, path: "scanpy_qc.json", format: json, description: QC 与聚类汇总}
+metrics:
+  - id: cells
+    label: 细胞数
+    type: int
+    source: {kind: json, file: qc, path: cells}
+    reference: ">= 500"
+  - id: genes
+    label: 基因数
+    type: int
+    source: {kind: json, file: qc, path: genes}
+  - id: median_genes
+    label: 每细胞中位基因数
+    type: float
+    source: {kind: json, file: qc, path: median_genes}
+    reference: ">= 200"
+  - id: median_counts
+    label: 每细胞中位 UMI
+    type: float
+    source: {kind: json, file: qc, path: median_counts}
+  - id: median_pct_mito
+    label: 中位线粒体比例
+    type: percent
+    source: {kind: json, file: qc, path: median_pct_mito}
+    reference: "< 20%"
+  - id: clusters
+    label: 聚类数
+    type: int
+    source: {kind: json, file: qc, path: clusters}
+    reference: ">= 2"
+interpretation:
+  rules:
+    - id: few_cells
+      when: cells < 500
+      level: warning
+      title: 细胞数偏少
+      message: 质控后仅 {cells} 个细胞。
+      suggestion: 检查空液滴判定、双细胞过滤与 min_genes 阈值；低细胞数限制聚类稳定性。
+    - id: low_genes
+      when: median_genes < 200
+      level: warning
+      title: 每细胞基因数偏低
+      message: 每细胞中位基因数为 {median_genes}。
+      suggestion: 评估 RNA 质量、测序深度与细胞类型；低复杂度细胞可能正常偏低。
+    - id: high_mito
+      when: median_pct_mito > 20
+      level: warning
+      title: 线粒体比例偏高
+      message: 中位线粒体比例为 {median_pct_mito}%。
+      suggestion: 检查细胞活性、解离应激与核糖体/线粒体过滤阈值。
+    - id: few_clusters
+      when: clusters < 2
+      level: warning
+      title: 聚类数过少
+      message: 仅得到 {clusters} 个聚类。
+      suggestion: 检查分辨率、HVG 数量、批次效应与样本细胞类型组成。
+  disclaimer: 单细胞聚类与 marker 是探索性结果；细胞类型注释需参考图谱、marker 与实验验证。
+report:
+  include_previews: true
+  preview_rows: 8

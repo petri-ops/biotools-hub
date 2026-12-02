@@ -1,0 +1,106 @@
+schema_version: "1.0"
+id: cellranger
+name: Cell Ranger
+version: "8.0"
+summary: 10x Genomics 单细胞 RNA-seq 比对、计数与质控流程
+homepage: https://www.10xgenomics.com/support/software/cell-ranger
+license: Custom
+omics: [single_cell, transcriptomics]
+stages: [quantification, qc_preprocessing, reporting]
+tool_type: workflow
+execution:
+  mode: command
+  command: >-
+    cellranger count --id={outdir}/cellranger --transcriptome={inputs.transcriptome}
+    --fastqs={inputs.fastqs} --sample={params.sample_name}
+    --localcores={params.threads} --localmem={params.mem} {flags}
+inputs:
+  - {name: fastqs, type: dir, required: true, description: 含 FASTQ 的目录}
+  - {name: transcriptome, type: dir, required: true, description: 10x 转录组参考目录}
+params:
+  - {name: sample_name, type: string, required: true, description: 与 FASTQ 文件名匹配的样本名}
+  - {name: threads, type: int, default: 16, flag: "--localcores", exclude_from_flags: true}
+  - {name: mem, type: int, default: 32, flag: "--localmem", exclude_from_flags: true, description: 内存 GB}
+  - {name: include_introns, type: bool, default: true, flag: "--include-introns"}
+  - {name: chemistry, type: string, default: null, flag: "--chemistry"}
+outputs:
+  - {name: metrics, type: file, path: "cellranger/outs/metrics_summary.csv"}
+  - {name: web, type: file, path: "cellranger/outs/web_summary.html"}
+  - {name: matrix, type: file, path: "cellranger/outs/filtered_feature_bc_matrix.h5"}
+  - {name: bam, type: file, path: "cellranger/outs/possorted_genome_bam.bam"}
+results:
+  - {id: metrics, path: "cellranger/outs/metrics_summary.csv", format: csv, description: Cell Ranger 指标汇总, primary: true, preview: true}
+  - {id: web, path: "cellranger/outs/web_summary.html", format: html, description: 交互式报告}
+  - {id: matrix, path: "cellranger/outs/filtered_feature_bc_matrix.h5", format: h5, description: 过滤后表达矩阵}
+  - {id: bam, path: "cellranger/outs/possorted_genome_bam.bam", format: bam, description: 排序 BAM}
+metrics:
+  - id: cells
+    label: 估计细胞数
+    type: int
+    source: {kind: tsv, file: metrics, column: "Estimated Number of Cells", row: 0, delimiter: ","}
+    reference: ">= 500"
+  - id: mean_reads
+    label: 每细胞平均 reads
+    type: int
+    source: {kind: tsv, file: metrics, column: "Mean Reads per Cell", row: 0, delimiter: ","}
+    reference: ">= 10,000"
+  - id: median_genes
+    label: 每细胞中位基因数
+    type: int
+    source: {kind: tsv, file: metrics, column: "Median Genes per Cell", row: 0, delimiter: ","}
+    reference: ">= 500"
+  - id: valid_barcodes
+    label: 有效 barcode 比例
+    type: percent
+    source: {kind: tsv, file: metrics, column: "Valid Barcodes", row: 0, delimiter: ","}
+    reference: ">= 75%"
+  - id: saturation
+    label: 测序饱和度
+    type: percent
+    source: {kind: tsv, file: metrics, column: "Sequencing Saturation", row: 0, delimiter: ","}
+  - id: q30_rna
+    label: RNA read Q30
+    type: percent
+    source: {kind: tsv, file: metrics, column: "Q30 Bases in RNA Read", row: 0, delimiter: ","}
+    reference: ">= 80%"
+  - id: fraction_reads_in_cells
+    label: 落在细胞内的 reads 比例
+    type: percent
+    source: {kind: tsv, file: metrics, column: "Fraction Reads in Cells", row: 0, delimiter: ","}
+    reference: ">= 70%"
+interpretation:
+  rules:
+    - id: few_cells
+      when: cells < 500
+      level: warning
+      title: 估计细胞数偏少
+      message: 仅估计 {cells} 个细胞。
+      suggestion: 检查上样量、组织解离、barcode 与空液滴判定。
+    - id: low_reads
+      when: mean_reads < 10000
+      level: warning
+      title: 每细胞 reads 偏低
+      message: 每细胞平均 {mean_reads} reads。
+      suggestion: 确认目标细胞数与测序深度；低深度影响稀有细胞类型与 marker 检测。
+    - id: low_genes
+      when: median_genes < 500
+      level: warning
+      title: 每细胞中位基因数偏低
+      message: 每细胞中位基因数 {median_genes}。
+      suggestion: 检查 RNA 完整性、细胞活性与参考版本。
+    - id: low_fraction_cells
+      when: fraction_reads_in_cells < 70
+      level: warning
+      title: 细胞内 reads 比例偏低
+      message: 仅 {fraction_reads_in_cells}% 的 reads 落在细胞内。
+      suggestion: 评估背景 RNA、细胞浓度与空液滴比例。
+    - id: low_saturation
+      when: saturation < 50
+      level: info
+      title: 测序饱和度偏低
+      message: 测序饱和度为 {saturation}%。
+      suggestion: 若关注低表达基因或稀有细胞，可考虑增加测序深度。
+  disclaimer: Cell Ranger 指标依赖 10x 化学版本与参考；细胞数估计不是绝对细胞计数。
+report:
+  include_previews: true
+  preview_rows: 5

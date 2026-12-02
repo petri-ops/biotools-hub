@@ -1,0 +1,339 @@
+schema_version: "1.0"
+domain: transcriptomics
+tools:
+  - id: star
+    name: STAR
+    summary: 高精度 RNA-seq 剪接比对器，支持单细胞 STARsolo 模式
+    omics: [transcriptomics, single_cell]
+    stages: [alignment_assembly, quantification]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/alexdobin/STAR
+    install: {bioconda: star, container: quay.io/biocontainers/star}
+    io: {in: [fastq, fasta, gtf], out: [bam, sam, txt]}
+    tags: [rna-seq, splice, alignment, starsolo]
+    wrapper: {status: runnable, spec: specs/star.yaml}
+
+  - id: hisat2
+    name: HISAT2
+    summary: 基于图索引的 RNA-seq 剪接比对器，内存占用低
+    omics: [transcriptomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://daehwankimlab.github.io/hisat2/
+    install: {bioconda: hisat2}
+    io: {in: [fastq, fasta, gtf], out: [sam, bam, txt]}
+    tags: [rna-seq, splice, alignment]
+    wrapper: {status: runnable, spec: specs/hisat2.yaml}
+
+  - id: salmon
+    name: Salmon
+    summary: 基于选择性比对的转录本定量，快速且支持 GC/序列偏差校正
+    omics: [transcriptomics, single_cell]
+    stages: [quantification]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://combine-lab.github.io/salmon/
+    repo: https://github.com/COMBINE-lab/salmon
+    install: {bioconda: salmon}
+    io: {in: [fastq, fasta, gtf], out: [sf, json, txt]}
+    tags: [rna-seq, quantification, transcript]
+    wrapper: {status: runnable, spec: specs/salmon.yaml}
+
+  - id: featurecounts
+    name: featureCounts
+    summary: Subread 中的高效 read-level 基因/外显子计数工具
+    omics: [transcriptomics, epigenomics]
+    stages: [quantification]
+    type: cli
+    lang: C
+    license: GPL-3.0
+    home: https://subread.sourceforge.net/
+    install: {bioconda: subread}
+    io: {in: [bam, sam, gtf], out: [txt, tsv]}
+    tags: [rna-seq, counting, subread]
+    wrapper: {status: runnable, spec: specs/featurecounts.yaml}
+
+  - id: kallisto
+    name: kallisto
+    summary: 基于伪比对的快速转录本定量工具
+    omics: [transcriptomics, single_cell]
+    stages: [quantification]
+    type: cli
+    lang: C++
+    license: BSD-2-Clause
+    home: https://pachterlab.github.io/kallisto/
+    repo: https://github.com/pachterlab/kallisto
+    install: {bioconda: kallisto}
+    io: {in: [fastq, fasta], out: [h5, tsv, json]}
+    tags: [rna-seq, quantification, pseudoalignment]
+
+  - id: rsem
+    name: RSEM
+    summary: 基于 EM 的转录本定量，兼容 bowtie/STAR 比对结果
+    omics: [transcriptomics]
+    stages: [quantification]
+    type: cli
+    lang: C++/R
+    license: GPL-3.0
+    home: https://deweylab.github.io/RSEM/
+    install: {bioconda: rsem}
+    io: {in: [fastq, bam, fasta], out: [tsv, txt]}
+    tags: [rna-seq, quantification, em]
+
+  - id: htseq
+    name: HTSeq
+    summary: 基于 Python 的比对结果计数与通用基因组数据分析
+    omics: [transcriptomics, genomics]
+    stages: [quantification]
+    type: library
+    lang: Python
+    license: GPL-3.0
+    home: https://htseq.readthedocs.io/
+    repo: https://github.com/htseq/htseq
+    install: {bioconda: htseq, pip: htseq}
+    io: {in: [bam, sam, gtf], out: [txt, tsv]}
+    tags: [rna-seq, counting]
+
+  - id: tximport
+    name: tximport
+    summary: 将 Salmon/kallisto/RSEM 转录本定量汇总为基因水平矩阵
+    omics: [transcriptomics]
+    stages: [quantification, differential_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/tximport/
+    install: {conda: bioconductor-tximport}
+    io: {in: [sf, h5, tsv, csv], out: [rds, csv]}
+    tags: [rna-seq, aggregation, bioconductor]
+
+  - id: deseq2
+    name: DESeq2
+    summary: 负二项广义线性模型的 RNA-seq 差异表达分析标准工具
+    omics: [transcriptomics, epigenomics, metagenomics]
+    stages: [differential_analysis, statistical_testing, visualization]
+    type: library
+    lang: R
+    license: LGPL-3.0
+    home: https://bioconductor.org/packages/DESeq2/
+    install: {conda: bioconductor-deseq2}
+    io: {in: [count_table, coldata], out: [csv, rds, png, pdf]}
+    tags: [differential-expression, rna-seq, bioconductor]
+    wrapper: {status: runnable, spec: specs/deseq2.yaml}
+
+  - id: edger
+    name: edgeR
+    summary: 基于负二项模型的差异表达与表达数据分析工具
+    omics: [transcriptomics, epigenomics, metagenomics]
+    stages: [differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-2.0
+    home: https://bioconductor.org/packages/edgeR/
+    install: {conda: bioconductor-edger}
+    io: {in: [count_table, coldata], out: [csv, rds, png, pdf]}
+    tags: [differential-expression, rna-seq, bioconductor]
+    wrapper: {status: runnable, spec: specs/edger.yaml}
+
+  - id: limma
+    name: limma
+    summary: 线性模型与经验贝叶斯框架，支持芯片、RNA-seq 与蛋白组差异分析
+    omics: [transcriptomics, proteomics, metabolomics]
+    stages: [differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-2.0
+    home: https://bioconductor.org/packages/limma/
+    install: {conda: bioconductor-limma}
+    io: {in: [matrix, coldata, idat], out: [csv, rds, png]}
+    tags: [differential-expression, linear-model, bioconductor]
+
+  - id: stringtie
+    name: StringTie
+    summary: 从 RNA-seq 比对结果组装与定量转录本，支持 merge 模式
+    omics: [transcriptomics]
+    stages: [alignment_assembly, quantification]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/gpertea/stringtie
+    install: {bioconda: stringtie}
+    io: {in: [bam, gtf], out: [gtf, txt]}
+    tags: [transcript-assembly, quantification, rna-seq]
+
+  - id: flair
+    name: FLAIR
+    summary: 长读长 RNA-seq 的 isoform 校正、注释与定量流程
+    omics: [transcriptomics]
+    stages: [alignment_assembly, quantification, variant_calling]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/BrooksLabUCSC/flair
+    install: {bioconda: flair}
+    io: {in: [fastq, bam, bed, gtf], out: [bed, tsv, txt]}
+    tags: [long-read, isoform, splicing]
+
+  - id: isoquant
+    name: IsoQuant
+    summary: 长读长 RNA-seq 的 isoform 发现、定量与差异分析
+    omics: [transcriptomics]
+    stages: [quantification, differential_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/ablab/IsoQuant
+    install: {bioconda: isoquant}
+    io: {in: [bam, fasta, gtf], out: [tsv, gtf, txt]}
+    tags: [long-read, isoform, quantification]
+
+  - id: bambu
+    name: Bambu
+    summary: 基于长读长的转录本发现与定量，含新颖 isoform 检测
+    omics: [transcriptomics]
+    stages: [quantification, differential_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/bambu/
+    install: {conda: bioconductor-bambu}
+    io: {in: [bam, gtf, fasta], out: [rds, csv, gtf]}
+    tags: [long-read, isoform, bioconductor]
+
+  - id: leafcutter
+    name: LeafCutter
+    summary: 基于剪接 junction 的差异剪接分析，支持 bulk 与单细胞
+    omics: [transcriptomics]
+    stages: [differential_analysis]
+    type: cli
+    lang: Python/R
+    license: MIT
+    home: https://github.com/davidaknowles/leafcutter
+    install: {bioconda: leafcutter}
+    io: {in: [bam, junction], out: [txt, tsv, pdf]}
+    tags: [splicing, differential-splicing]
+
+  - id: rmats
+    name: rMATS
+    summary: 多样本差异可变剪接分析，覆盖 SE/RI/A3SS/A5SS/MXE
+    omics: [transcriptomics]
+    stages: [differential_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/Xinglab/rmats-turbo
+    install: {bioconda: rmats}
+    io: {in: [bam, fasta, gtf], out: [txt, tsv, html]}
+    tags: [splicing, differential-splicing, rmats]
+
+  - id: star-fusion
+    name: STAR-Fusion
+    summary: 基于 STAR 比对的 RNA-seq 融合基因检测
+    omics: [transcriptomics, clinical_genomics]
+    stages: [cnv_sv_analysis, variant_calling]
+    type: cli
+    lang: Perl/Python
+    license: GPL-3.0
+    home: https://github.com/STAR-Fusion/STAR-Fusion
+    install: {bioconda: star-fusion}
+    io: {in: [fastq, bam, fasta, gtf], out: [tsv, txt, html]}
+    tags: [fusion, rna-seq, cancer]
+
+  - id: arriba
+    name: Arriba
+    summary: 快速准确的 RNA-seq 融合基因检测与可视化
+    omics: [transcriptomics, clinical_genomics]
+    stages: [cnv_sv_analysis, variant_calling]
+    type: cli
+    lang: C++/Python
+    license: MIT
+    home: https://github.com/suhrig/arriba
+    install: {bioconda: arriba}
+    io: {in: [bam, fasta, gtf], out: [tsv, pdf]}
+    tags: [fusion, rna-seq, cancer]
+
+  - id: reditools
+    name: REDItools
+    summary: RNA 编辑位点检测与注释，支持多种编辑类型
+    omics: [epitranscriptomics, transcriptomics]
+    stages: [variant_calling, variant_annotation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/BioinfoUNIBA/REDItools
+    install: {bioconda: reditools}
+    io: {in: [bam, fasta, gtf], out: [txt, tsv]}
+    tags: [rna-editing, epitranscriptome]
+
+  - id: sprint
+    name: SPRINT
+    summary: 从 RNA-seq 中检测 A-to-I RNA 编辑事件
+    omics: [epitranscriptomics, transcriptomics]
+    stages: [variant_calling]
+    type: cli
+    lang: Python
+    license: MIT
+    install: {bioconda: sprint}
+    io: {in: [bam, fasta], out: [txt, tsv]}
+    tags: [rna-editing, a-to-i]
+
+  - id: trinity
+    name: Trinity
+    summary: 无参考 RNA-seq de novo 转录本组装与定量流程
+    omics: [transcriptomics]
+    stages: [alignment_assembly, quantification]
+    type: workflow
+    lang: C++/Perl
+    license: BSD-3-Clause
+    home: https://github.com/trinityrnaseq/trinityrnaseq
+    install: {bioconda: trinity}
+    io: {in: [fastq], out: [fasta, gtf, txt]}
+    tags: [de-novo, transcript-assembly, rna-seq]
+
+  - id: oarfish
+    name: Oarfish
+    summary: 基于长读长的转录本定量，支持 Nanopore/PacBio
+    omics: [transcriptomics]
+    stages: [quantification]
+    type: cli
+    lang: Rust
+    license: MIT
+    home: https://github.com/COMBINE-lab/oarfish
+    install: {bioconda: oarfish, cargo: oarfish}
+    io: {in: [fastq, bam, gtf], out: [tsv, txt]}
+    tags: [long-read, quantification, isoform]
+    maturity: emerging
+
+  - id: clusterprofiler
+    name: clusterProfiler
+    summary: R 功能富集与通路分析框架，覆盖 GO/KEGG/Reactome/GSEA
+    omics: [transcriptomics, multiomics, systems_biology]
+    stages: [functional_analysis, statistical_testing, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/clusterProfiler/
+    install: {conda: bioconductor-clusterprofiler}
+    io: {in: [gene_list, csv, rds, gmt], out: [csv, rds, png, pdf]}
+    tags: [enrichment, go, kegg, gsea]
+    wrapper: {status: runnable, spec: specs/clusterprofiler.yaml}
+
+  - id: gseapy
+    name: GSEApy
+    summary: Python 基因集富集分析，支持 GSEA/Enrichr/GSVA 与本地 GMT
+    omics: [transcriptomics, multiomics]
+    stages: [functional_analysis, statistical_testing, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://gseapy.readthedocs.io/
+    repo: https://github.com/zqfang/GSEApy
+    install: {pip: gseapy, bioconda: gseapy}
+    io: {in: [gene_list, gmt, csv], out: [csv, txt, png, pdf]}
+    tags: [gsea, enrichment, gene-set]
+    wrapper: {status: runnable, spec: specs/gseapy.yaml}

@@ -1,0 +1,183 @@
+# {{ spec.name }} 分析报告
+
+> **Run ID** `{{ run.run_id }}` · **状态** {{ run.status | status_label }} · **质控结论** {{ grade | grade_label }}  
+> 工具 `{{ spec.id }}` v{{ spec.version }} · 后端 `{{ run.backend }}` · 样本 `{{ run.sample }}`  
+> 生成时间 {{ generated_at }} · 耗时 {{ "%.1f"|format(run.duration_sec or 0) }} 秒
+
+{% if run.tool.summary %}
+{{ run.tool.summary }}
+{% endif %}
+
+## 1. 结论摘要
+
+{% if run.status == "failed" %}
+**运行失败。** 工具未以预期退出码结束，指标可能不可用。请优先检查 `stderr.log`、输入路径、工具安装与参数。
+{% elif triggered %}
+共触发 **{{ triggered|length }}** 条解读规则，最高等级为 **{{ grade | grade_label }}**。
+{% for rule in triggered[:3] %}
+- **{{ rule.title }}**（{{ rule.level }}）：{{ rule.message }}
+{% endfor %}
+{% else %}
+未触发警告或严重规则。请结合核心指标、结果文件与 Downstream 分析综合判断。
+{% endif %}
+
+{% if llm and llm.summary %}
+### LLM 辅助解读
+
+{{ llm.summary }}
+
+{% if llm.key_findings %}
+{% for finding in llm.key_findings %}
+- **{{ finding.finding }}**{% if finding.evidence %}（证据：{{ finding.evidence }}）{% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}
+
+## 2. 运行信息
+
+| 项目 | 内容 |
+|---|---|
+| 工具 | {{ spec.name }} (`{{ spec.id }}`) v{{ spec.version }} |
+| 运行 ID | `{{ run.run_id }}` |
+| 样本 | {{ run.sample }} |
+| 后端 | {{ run.backend }} |
+| 状态 | {{ run.status | status_label }} |
+| 开始时间 | {{ run.started_at }} |
+| 结束时间 | {{ run.finished_at }} |
+| 退出码 | {{ run.execution.exit_code if run.execution.exit_code is not none else "-" }} |
+| 输出目录 | `{{ run.outdir }}` |
+
+### 输入
+
+| 名称 | 路径 | 格式 | 大小 |
+|---|---|---|---|
+{% for item in run.inputs %}
+| {{ item.name }} | `{{ item.path }}` | {{ item.format or "-" }} | {{ item.size | human_size }} |
+{% endfor %}
+
+### 参数
+
+| 参数 | 值 |
+|---|---|
+{% for key, value in run.params.items() %}
+| `{{ key }}` | {{ value if value is not none else "-" }} |
+{% endfor %}
+
+## 3. 核心指标
+
+| 指标 | 数值 | 参考/阈值 | 说明 |
+|---|---|---|---|
+{% for metric in metrics %}
+| {{ metric.label }} (`{{ metric.id }}`) | **{{ metric.display }}** | {{ metric.reference or "-" }} | {% if metric.error %}未提取：{{ metric.error }}{% else %}{{ metric.unit or "-" }}{% endif %} |
+{% endfor %}
+
+## 4. 规则解读
+
+{% if triggered %}
+{% for rule in triggered %}
+### [{{ rule.level }}] {{ rule.title }}
+
+{{ rule.message }}
+
+{% if rule.suggestion %}
+**建议：** {{ rule.suggestion }}
+{% endif %}
+{% endfor %}
+{% else %}
+所有内置规则均未触发。规则阈值是领域常用经验值，不应替代人工审查。
+{% endif %}
+
+{% if rule_errors %}
+> 规则求值问题：{{ rule_errors | join("; ") }}
+{% endif %}
+
+## 5. 结果文件
+
+| 结果 | 文件 | 格式 | 大小 | 说明 |
+|---|---|---|---|---|
+{% for result in results %}
+| `{{ result.id }}` | {% if result.exists %}`{{ result.path }}`{% else %}未找到{% endif %} | {{ result.format }} | {{ result.size | human_size }} | {{ result.description }} |
+{% endfor %}
+
+## 6. 数据预览
+
+{% if previews %}
+{% for result_id, preview in previews.items() %}
+### `{{ result_id }}`
+
+{% if preview.note %}
+{{ preview.note }}
+{% elif preview.columns %}
+| {% for col in preview.columns %}{{ col }} | {% endfor %}
+|---{% for col in preview.columns %}|---{% endfor %}|
+{% for row in preview.rows %}
+| {% for col in preview.columns %}{{ row.get(col, "") | md }} | {% endfor %}
+{% endfor %}
+
+> 仅展示前 {{ preview.rows|length }} 行，完整结果见上方文件。
+{% else %}
+暂无可预览的数据行。
+{% endif %}
+{% endfor %}
+{% else %}
+本次运行未配置表格预览，或结果文件为空。
+{% endif %}
+
+## 7. LLM 辅助解读
+
+{% if llm %}
+{{ llm.summary }}
+
+{% if llm.key_findings %}
+**关键发现**
+
+{% for finding in llm.key_findings %}
+- {{ finding.finding }}{% if finding.evidence %}（证据：{{ finding.evidence }}）{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if llm.caveats %}
+**注意事项**
+
+{% for caveat in llm.caveats %}
+- {{ caveat }}
+{% endfor %}
+{% endif %}
+
+{% if llm.next_steps %}
+**建议下一步**
+
+{% for step in llm.next_steps %}
+- {{ step }}
+{% endfor %}
+{% endif %}
+
+> LLM 解读模型：`{{ llm.model or "unknown" }}`；仅基于本报告提供的指标与规则生成，可能遗漏未量化的因素。
+{% else %}
+未启用 LLM 辅助解读。可使用 `biotools report {{ run.run_id }} --llm` 在已配置 `DEEPSEEK_API_KEY` 的情况下重新生成。
+{% endif %}
+
+## 8. 复现方式
+
+```bash
+{{ run.reproduce }}
+```
+
+原始执行命令：
+
+```bash
+{{ run.command }}
+```
+
+{% if run.execution.stdout_path %}
+标准输出：`{{ run.execution.stdout_path }}`  
+标准错误：`{{ run.execution.stderr_path }}`
+{% endif %}
+
+## 9. 说明与限制
+
+{{ spec.interpretation.disclaimer }}
+
+- 指标由 `{{ spec.id }}` 的输出文件自动解析，若上游输入、参考版本或参数不同，阈值解释可能不适用。
+- 规则阈值是通用经验值，正式分析应参考工具官方文档、领域指南与项目 SOP。
+- 本报告是质量控制和结果概览，不替代统计审阅、实验验证或临床诊断。

@@ -1,0 +1,68 @@
+schema_version: "1.0"
+id: colabfold
+name: ColabFold
+version: "1.5.5"
+summary: 基于 AlphaFold2/ESMFold 的快速蛋白结构预测，输出 PDB 与置信度
+homepage: https://github.com/sokrypton/ColabFold
+license: MIT
+omics: [structural_biology, proteomics]
+stages: [structure_analysis, ml_modeling]
+tool_type: cli
+execution:
+  mode: command
+  command: colabfold_batch {inputs.fasta} {outdir} --num-recycle {params.num_recycle} --num-models {params.num_models} {flags}
+inputs:
+  - {name: fasta, type: file, format: fasta, required: true}
+params:
+  - {name: num_recycle, type: int, default: 3, flag: "--num-recycle", exclude_from_flags: true}
+  - {name: num_models, type: int, default: 1, flag: "--num-models", exclude_from_flags: true}
+  - {name: msa_mode, type: enum, choices: [mmseqs2_uniref_env, mmseqs2_uniref, single_sequence], default: mmseqs2_uniref_env, flag: "--msa-mode"}
+  - {name: use_templates, type: bool, default: false, flag: "--use-templates"}
+outputs:
+  - {name: scores, type: file, path: "*_scores.json", glob: true}
+  - {name: pdb, type: file, path: "*.pdb", glob: true}
+results:
+  - {id: scores, path: "*_scores.json", format: json, description: 结构置信度, primary: true}
+  - {id: pdb, path: "*.pdb", format: pdb, description: 预测结构}
+metrics:
+  - id: mean_plddt
+    label: 平均 pLDDT
+    type: float
+    source: {kind: custom, handler: mean_json_list, file: scores, path: plddt}
+    reference: ">= 70"
+  - id: ptm
+    label: pTM
+    type: float
+    source: {kind: json, file: scores, path: ptm}
+    reference: ">= 0.7"
+  - id: iptm
+    label: ipTM（复合物）
+    type: float
+    source: {kind: json, file: scores, path: iptm}
+  - id: mean_pae
+    label: 平均 PAE
+    type: float
+    source: {kind: custom, handler: mean_json_list, file: scores, path: pae}
+interpretation:
+  rules:
+    - id: low_plddt
+      when: mean_plddt < 70
+      level: warning
+      title: 结构置信度偏低
+      message: 平均 pLDDT 为 {mean_plddt}。
+      suggestion: 检查序列长度、MSA 深度、同源模板与重复/低复杂度区；低置信度区域不宜做精细解释。
+    - id: low_ptm
+      when: ptm < 0.7
+      level: info
+      title: pTM 偏低
+      message: pTM 为 {ptm}。
+      suggestion: 单链结构可参考 pLDDT；复合物界面需结合 ipTM 与实验验证。
+    - id: low_iptm
+      when: iptm < 0.6
+      level: warning
+      title: 复合物界面置信度偏低
+      message: ipTM 为 {iptm}。
+      suggestion: 界面预测不确定性高；不要仅凭预测结构推断相互作用。
+  disclaimer: 结构预测是模型输出，不是实验结构；功能与结合结论需实验验证。
+report:
+  include_previews: false

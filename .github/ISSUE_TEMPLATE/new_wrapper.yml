@@ -1,0 +1,53 @@
+name: New wrapper
+description: 提交一个可运行的 ToolSpec 封装
+title: "[wrapper] "
+labels: ["wrapper"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: 工具 ID
+      placeholder: "fastp"
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: spec 摘要
+      description: 输入、输出、关键指标、解读规则
+    validations:
+      required: true
+  - type: input
+    id: tested
+    attributes:
+      label: 实际测试版本
+      placeholder: "fastp 0.23.4, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 实际运行命令与结果
+      description: 贴 dry-run 或真实运行命令；真实数据测试请附 report/run.json 摘要
+    validations:
+      required: true
+  - type: textarea
+    id: realdata
+    attributes:
+      label: 真实公开测试数据
+      description: URL/accession、sha256、大小、license、provenance
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查清单
+      options:
+        - label: 未使用合成/随机数据
+          required: true
+        - label: 未提交原始测试数据
+          required: true
+        - label: spec 通过 `biotools spec validate <id>`
+          required: true
+        - label: 已知平台/数据库/license 限制已写入 README
+          required: true

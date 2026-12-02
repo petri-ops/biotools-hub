@@ -1,0 +1,48 @@
+name: Tool request
+description: 建议新增一个目录条目
+title: "[tool] "
+labels: ["tool-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 工具名称 / ID
+      placeholder: "例如 fastp / fastp"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官方主页或仓库
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: publication
+    attributes:
+      label: 论文 / DOI
+  - type: textarea
+    id: scope
+    attributes:
+      label: 适用组学与分析阶段
+      description: 请尽量使用 taxonomy 中的 ID
+      placeholder: "omics: transcriptomics; stages: qc_preprocessing"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得纳入
+      description: 与现有工具的区别、维护状态、生态采用情况
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: 安装方式
+      placeholder: "Bioconda / pip / conda / container / 官方下载"
+  - type: textarea
+    id: testdata
+    attributes:
+      label: 可用的真实公开小数据
+      description: 请给出 URL/accession、大小、license；不接受自造数据

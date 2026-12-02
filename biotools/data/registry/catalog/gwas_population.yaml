@@ -1,0 +1,237 @@
+schema_version: "1.0"
+domain: gwas_population
+tools:
+  - id: plink
+    name: PLINK 1.9
+    summary: 经典 GWAS/群体遗传数据格式转换、质控、关联与 IBD 分析
+    omics: [population_genomics, genomics]
+    stages: [gwas_analysis, qc_preprocessing, data_acquisition]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://www.cog-genomics.org/plink/
+    install: {bioconda: plink}
+    io: {in: [bed, bim, fam, vcf], out: [bed, bim, fam, assoc, log]}
+    tags: [gwas, qc, ld, population]
+
+  - id: plink2
+    name: PLINK 2.0
+    summary: PLINK 的现代实现，支持更复杂表型、GPU 与高效 GLM
+    omics: [population_genomics, genomics]
+    stages: [gwas_analysis, qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://www.cog-genomics.org/plink/2.0/
+    install: {bioconda: plink2}
+    io: {in: [pgen, pvar, psam, vcf, bed], out: [pgen, glm, log, tsv]}
+    tags: [gwas, glm, population]
+    wrapper: {status: runnable, spec: specs/plink2.yaml}
+
+  - id: regenie
+    name: Regenie
+    summary: 面向大规模队列的全基因组关联分析，支持稀有变异与基因型交互
+    omics: [population_genomics, genomics]
+    stages: [gwas_analysis]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/rgcgithub/regenie
+    install: {bioconda: regenie}
+    io: {in: [pgen, bed, bgen, phenotype], out: [tsv, log]}
+    tags: [gwas, whole-genome, rare-variant]
+    maturity: established
+
+  - id: bolt-lmm
+    name: BOLT-LMM
+    summary: 基于线性混合模型的高效 GWAS，适合大型队列
+    omics: [population_genomics]
+    stages: [gwas_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    io: {in: [bed, bim, fam, phenotype], out: [tsv, log]}
+    tags: [gwas, mixed-model, biobank]
+
+  - id: gcta
+    name: GCTA
+    summary: 复杂性状遗传力、GREML、选择信号与孟德尔随机化工具
+    omics: [population_genomics]
+    stages: [gwas_analysis, statistical_testing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://yanglab.westlake.edu.cn/software/gcta/
+    install: {bioconda: gcta}
+    io: {in: [bed, bim, fam, grm], out: [txt, tsv, log]}
+    tags: [heritability, greml, gwas]
+
+  - id: ldsc
+    name: LDSC
+    summary: LD 分数回归，用于遗传力/遗传相关性估计与 GWAS 校正
+    omics: [population_genomics]
+    stages: [gwas_analysis, statistical_testing]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/bulik/ldsc
+    install: {bioconda: ldsc, pip: ldsc}
+    io: {in: [sumstats, ldscore], out: [txt, log]}
+    tags: [ld-score, heritability, genetic-correlation]
+
+  - id: magma
+    name: MAGMA
+    summary: 基于 GWAS 汇总统计的基因/通路水平关联分析
+    omics: [population_genomics, multiomics]
+    stages: [gwas_analysis, functional_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://cncr.nl/research/magma/
+    install: {bioconda: magma}
+    io: {in: [sumstats, annot, gene_loc], out: [txt, tsv]}
+    tags: [gwas, gene-based, pathway]
+
+  - id: finemap
+    name: FINEMAP
+    summary: GWAS 区域精细定位，推断因果变异与可信集
+    omics: [population_genomics]
+    stages: [gwas_analysis, interpretation]
+    type: cli
+    lang: C
+    license: GPL-3.0
+    home: http://www.christianbenner.com/
+    install: {bioconda: finemap}
+    io: {in: [sumstats, ld, master], out: [txt, log]}
+    tags: [fine-mapping, credible-set, gwas]
+
+  - id: susier
+    name: susieR
+    summary: 贝叶斯精细定位与可信集构建，支持多信号与功能注释
+    omics: [population_genomics, multiomics]
+    stages: [gwas_analysis, interpretation]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/stephenslab/susieR
+    install: {conda: r-susier}
+    io: {in: [sumstats, ld, rds], out: [rds, txt]}
+    tags: [fine-mapping, bayesian, credible-set]
+
+  - id: coloc
+    name: coloc
+    summary: 共定位分析，评估两个性状共享因果变异的后验概率
+    omics: [population_genomics, multiomics]
+    stages: [gwas_analysis, integration]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://chr1swallace.github.io/coloc/
+    install: {conda: r-coloc}
+    io: {in: [sumstats, rds], out: [rds, txt, png]}
+    tags: [colocalization, gwas, eqtl]
+
+  - id: twosamplemr
+    name: TwoSampleMR
+    summary: 两样本孟德尔随机化，推断暴露与结局的因果关系
+    omics: [population_genomics, multiomics]
+    stages: [gwas_analysis, integration, interpretation]
+    type: library
+    lang: R
+    license: MIT
+    home: https://mrcieu.github.io/TwoSampleMR/
+    install: {conda: r-twosamplemr}
+    io: {in: [sumstats, rds], out: [rds, txt, png]}
+    tags: [mendelian-randomization, causal-inference, gwas]
+
+  - id: prsice2
+    name: PRSice-2
+    summary: 多基因风险评分计算与阈值优化，支持表型关联评估
+    omics: [population_genomics, clinical_genomics]
+    stages: [gwas_analysis, ml_modeling]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://www.prsice.info/
+    install: {bioconda: prsice}
+    io: {in: [bed, sumstats, phenotype], out: [txt, png, log]}
+    tags: [prs, polygenic-score, prediction]
+
+  - id: ldpred2
+    name: LDpred2
+    summary: 基于贝叶斯 LD 校正的多基因评分，bigsnpr 生态组件
+    omics: [population_genomics]
+    stages: [gwas_analysis, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/privefl/bigsnpr
+    install: {conda: r-bigsnpr}
+    io: {in: [sumstats, bed, ld], out: [rds, txt]}
+    tags: [prs, bayesian, ld]
+
+  - id: bigsnpr
+    name: bigsnpr
+    summary: 大规模 SNP 数据的内存高效分析，含 PCA、PRS 与 GWAS 工具
+    omics: [population_genomics]
+    stages: [gwas_analysis, qc_preprocessing, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/privefl/bigsnpr
+    install: {conda: r-bigsnpr}
+    io: {in: [bed, rds, sumstats], out: [rds, txt, png]}
+    tags: [gwas, prs, big-data]
+
+  - id: admixture
+    name: ADMIXTURE
+    summary: 最大似然群体祖先成分估计与群体结构分析
+    omics: [population_genomics]
+    stages: [gwas_analysis, qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://dalexander.github.io/admixture/
+    install: {bioconda: admixture}
+    io: {in: [bed, bim, fam], out: [Q, P, log]}
+    tags: [population-structure, ancestry]
+
+  - id: vcftools
+    name: VCFtools
+    summary: VCF 质控、过滤、统计与格式转换的经典工具
+    omics: [population_genomics, genomics]
+    stages: [qc_preprocessing, gwas_analysis]
+    type: cli
+    lang: C++
+    license: LGPL-3.0
+    home: https://vcftools.github.io/
+    install: {bioconda: vcftools}
+    io: {in: [vcf, bcf], out: [vcf, txt, tsv]}
+    tags: [vcf, qc, population]
+
+  - id: shapeit5
+    name: SHAPEIT5
+    summary: 大规模全基因组单倍型定相与基因型填充流程
+    omics: [population_genomics, genomics]
+    stages: [qc_preprocessing, gwas_analysis]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/odelaneau/shapeit5
+    install: {bioconda: shapeit5}
+    io: {in: [vcf, bcf, bgen], out: [bcf, vcf, log]}
+    tags: [phasing, imputation, haplotype]
+    maturity: emerging
+
+  - id: glimpse
+    name: GLIMPSE
+    summary: 低覆盖 WGS 基因型填充与单倍型定相
+    omics: [population_genomics, clinical_genomics]
+    stages: [qc_preprocessing, gwas_analysis]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/odelaneau/GLIMPSE
+    install: {bioconda: glimpse-bio}
+    io: {in: [bam, vcf, bcf], out: [bcf, vcf, txt]}
+    tags: [imputation, low-coverage, phasing]

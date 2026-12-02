@@ -1,0 +1,82 @@
+schema_version: "1.0"
+id: nanoplot
+name: NanoPlot
+version: "1.42.0"
+summary: Oxford Nanopore/PacBio 长读长数据质控与可视化
+homepage: https://github.com/wdecoster/NanoPlot
+license: GPL-3.0
+omics: [genomics, transcriptomics]
+stages: [qc_preprocessing, visualization]
+tool_type: cli
+execution:
+  mode: command
+  command: NanoPlot --fastq {inputs.reads} -o {outdir} -t {params.threads} --prefix nanoplot {flags}
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+  - {name: max_length, type: int, default: null, flag: "--maxlength"}
+  - {name: min_length, type: int, default: null, flag: "--minlength"}
+  - {name: N50, type: bool, default: false, flag: "--N50", description: 在摘要中显示 N50}
+outputs:
+  - {name: stats, type: file, path: "*NanoStats.txt", glob: true}
+  - {name: html, type: file, path: "*.html", glob: true}
+results:
+  - {id: stats, path: "*NanoStats.txt", format: txt, description: 长读长汇总指标, primary: true}
+  - {id: html, path: "*.html", format: html, description: NanoPlot 可视化报告}
+metrics:
+  - id: reads
+    label: 读长数
+    type: int
+    source: {kind: regex, file: stats, pattern: 'Number of reads:\s+([\d,]+)', group: 1}
+    reference: ">= 10,000"
+  - id: mean_quality
+    label: 平均读长质量
+    type: float
+    source: {kind: regex, file: stats, pattern: 'Mean read quality:\s+([\d.]+)', group: 1}
+    reference: ">= 8"
+  - id: mean_length
+    label: 平均读长
+    type: float
+    unit: bp
+    source: {kind: regex, file: stats, pattern: 'Mean read length:\s+([\d,]+(?:\.\d+)?)', group: 1}
+  - id: n50
+    label: 读长 N50
+    type: int
+    unit: bp
+    source: {kind: regex, file: stats, pattern: 'Read length N50:\s+([\d,]+)', group: 1}
+    reference: ">= 1,000 bp"
+  - id: total_bases
+    label: 总碱基数
+    type: int
+    unit: bp
+    source: {kind: regex, file: stats, pattern: 'Total bases:\s+([\d,]+)', group: 1}
+interpretation:
+  rules:
+    - id: low_quality
+      when: mean_quality < 8
+      level: warning
+      title: 平均读长质量偏低
+      message: 平均读长质量仅 {mean_quality}，低于 8 的经验阈值。
+      suggestion: 检查测序批次与 basecalling 设置；低质量读长会降低组装与 SV 检测可靠性。
+    - id: low_n50
+      when: n50 < 1000
+      level: warning
+      title: 读长 N50 偏短
+      message: 读长 N50 为 {n50} bp。
+      suggestion: 评估文库片段化与测序时长；短读长不利于重复区与结构变异解析。
+    - id: low_reads
+      when: reads < 10000
+      level: warning
+      title: 读长数量偏少
+      message: 仅 {reads} 条读长。
+      suggestion: 确认目标覆盖度；低覆盖会影响组装连续性。
+    - id: low_bases
+      when: total_bases < 100000000
+      level: warning
+      title: 总碱基数偏低
+      message: 总碱基数约 {total_bases} bp。
+      suggestion: 结合基因组大小估算覆盖度，必要时补测。
+  disclaimer: Nanopore 质量分数与平台/化学版本强相关，阈值应随建库和 basecaller 版本调整。
+report:
+  include_previews: false

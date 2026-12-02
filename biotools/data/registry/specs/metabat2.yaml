@@ -1,0 +1,58 @@
+schema_version: "1.0"
+id: metabat2
+name: MetaBAT 2
+version: "2.17"
+summary: 基于覆盖度与四核苷酸频率的宏基因组 binning
+homepage: https://bitbucket.org/berkeleylab/metabat
+license: GPL-3.0
+omics: [metagenomics]
+stages: [microbiome_analysis, alignment_assembly]
+tool_type: cli
+execution:
+  mode: command
+  command: metabat2 -i {inputs.contigs} -a {inputs.depth} -o {outdir}/bin -m {params.min_contig_len} -t {params.threads} {flags}
+inputs:
+  - {name: contigs, type: file, format: fasta, required: true}
+  - {name: depth, type: file, format: txt, required: true, description: 由 jgi_summarize_bam_contig_depths 生成的深度文件}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: min_contig_len, type: int, default: 1500, flag: "-m", exclude_from_flags: true}
+  - {name: max_edges, type: int, default: null, flag: "--maxEdges"}
+outputs:
+  - {name: bins, type: file, path: "bin.*.fa", glob: true}
+results:
+  - {id: bins, path: "bin.*.fa", format: fasta, description: MAG bins, primary: true}
+metrics:
+  - id: bins
+    label: bin 数
+    type: int
+    source: {kind: files, file: "bin.*.fa", aggregate: count}
+    reference: ">= 1"
+  - id: bin_bases
+    label: bin 总碱基数
+    type: int
+    unit: bp
+    source: {kind: files, file: "bin.*.fa", aggregate: sum}
+interpretation:
+  rules:
+    - id: no_bins
+      when: bins < 1
+      level: critical
+      title: 未生成 bin
+      message: MetaBAT2 没有输出任何 bin。
+      suggestion: 检查 contig 长度、深度文件格式、覆盖度差异与 `-m` 阈值。
+    - id: few_bins
+      when: bins < 10
+      level: warning
+      title: bin 数偏少
+      message: 仅生成 {bins} 个 bin。
+      suggestion: 评估群落复杂度、组装质量与覆盖度矩阵；低复杂度样本可能 bin 数少。
+    - id: many_bins
+      when: bins > 1000
+      level: warning
+      title: bin 数异常偏多
+      message: 生成 {bins} 个 bin。
+      suggestion: 检查是否过度拆分、污染或覆盖度异常。
+  disclaimer: bin 数量不等于 MAG 质量；必须用 CheckM2/BUSCO 评估完整度与污染度。
+report:
+  include_previews: false

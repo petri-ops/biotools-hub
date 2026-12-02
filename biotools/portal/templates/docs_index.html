@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-head">
+  <div>
+    <span class="eyebrow">Docs</span>
+    <h1>文档</h1>
+    <p class="lede">封装规范、DeepSeek 调研、真实数据测试、贡献流程与安全策略。</p>
+  </div>
+</section>
+<section class="container section">
+  <div class="doc-grid">
+    {% for doc in docs %}
+    <a class="doc-card" href="{{ root }}docs/{{ doc.slug }}/">
+      <span class="eyebrow">{{ doc.slug }}</span>
+      <h2>{{ doc.title }}</h2>
+      <p class="muted">{{ doc.path }}</p>
+      <span class="text-link">阅读 →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

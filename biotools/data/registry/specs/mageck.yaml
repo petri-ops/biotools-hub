@@ -1,0 +1,65 @@
+schema_version: "1.0"
+id: mageck
+name: MAGeCK
+version: "0.5.9.5"
+summary: CRISPR 筛选 sgRNA 计数与基因排序，输出基因/sgRNA 汇总
+homepage: https://sourceforge.net/projects/mageck/
+license: BSD-3-Clause
+omics: [crispr_screens, genomics]
+stages: [differential_analysis, functional_analysis, interpretation]
+tool_type: cli
+execution:
+  mode: command
+  command: mageck test -k {inputs.counts} -t {params.treatment} -c {params.control} -n {sample} --output-dir {outdir} {flags}
+inputs:
+  - {name: counts, type: file, format: tsv, required: true, description: sgRNA 计数表}
+params:
+  - {name: treatment, type: string, required: true, description: 处理组样本列名（逗号分隔）}
+  - {name: control, type: string, required: true, description: 对照组样本列名（逗号分隔）}
+  - {name: norm_method, type: enum, choices: [median, mean, none], default: median, flag: "--norm-method"}
+  - {name: permutation_num, type: int, default: 1000, flag: "--permutation-num"}
+outputs:
+  - {name: gene_summary, type: file, path: "{sample}.gene_summary.txt"}
+  - {name: sgrna_summary, type: file, path: "{sample}.sgrna_summary.txt"}
+results:
+  - {id: gene_summary, path: "{sample}.gene_summary.txt", format: tsv, description: 基因水平结果, primary: true, preview: true}
+  - {id: sgrna_summary, path: "{sample}.sgrna_summary.txt", format: tsv, description: sgRNA 水平结果}
+metrics:
+  - id: genes
+    label: 检验基因数
+    type: int
+    source: {kind: table, file: gene_summary, aggregate: count}
+    reference: ">= 1,000"
+  - id: neg_fdr
+    label: 负向选择最小 FDR
+    type: float
+    source: {kind: table, file: gene_summary, column: "neg|fdr", aggregate: min}
+    reference: "< 0.05"
+  - id: pos_fdr
+    label: 正向选择最小 FDR
+    type: float
+    source: {kind: table, file: gene_summary, column: "pos|fdr", aggregate: min}
+interpretation:
+  rules:
+    - id: few_genes
+      when: genes < 1000
+      level: warning
+      title: 检验基因数偏少
+      message: 仅 {genes} 个基因参与检验。
+      suggestion: 检查 sgRNA 文库覆盖、计数表格式与样本列名。
+    - id: no_selection
+      when: neg_fdr > 0.05 and pos_fdr > 0.05
+      level: info
+      title: 未发现显著选择信号
+      message: 负向/正向选择最小 FDR 分别为 {neg_fdr} / {pos_fdr}。
+      suggestion: 检查筛选窗口、文库覆盖、生物学重复与对照设计；阴性结果需谨慎解释。
+    - id: strong_negative
+      when: neg_fdr < 0.01
+      level: info
+      title: 存在显著负向选择
+      message: 负向选择最小 FDR 为 {neg_fdr}。
+      suggestion: 结合 sgRNA 一致性、敲除效率与已知必需基因验证。
+  disclaimer: MAGeCK 结果依赖文库、覆盖度与实验设计；基因必需性需正交验证。
+report:
+  include_previews: true
+  preview_rows: 8

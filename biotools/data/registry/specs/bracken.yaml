@@ -1,0 +1,52 @@
+schema_version: "1.0"
+id: bracken
+name: Bracken
+version: "2.9"
+summary: 基于 Kraken 报告重估计物种/属水平丰度
+homepage: https://github.com/jenniferlu717/Bracken
+license: MIT
+omics: [metagenomics, microbiomics]
+stages: [microbiome_analysis, quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: bracken -d {inputs.db} -i {inputs.report} -o {outputs.abundance} -r {params.read_length} -l {params.level} {flags}
+inputs:
+  - {name: report, type: file, format: tsv, required: true, description: Kraken2 报告}
+  - {name: db, type: dir, required: true, description: Bracken 数据库目录}
+params:
+  - {name: read_length, type: int, required: true, description: 测序读长（如 150）}
+  - {name: level, type: enum, choices: [S, G, F, O, C, P], default: S, description: 分类层级}
+  - {name: threads, type: int, default: 4, flag: "-t"}
+outputs:
+  - {name: abundance, type: file, path: "{sample}.bracken.tsv"}
+results:
+  - {id: abundance, path: "{sample}.bracken.tsv", format: tsv, description: 重估计丰度表, primary: true, preview: true}
+metrics:
+  - id: taxa
+    label: 输出分类单元数
+    type: int
+    source: {kind: table, file: abundance, aggregate: count}
+    reference: ">= 1"
+  - id: top_taxon
+    label: 最丰富分类单元
+    type: string
+    source: {kind: tsv, file: abundance, column: name, row: 0}
+interpretation:
+  rules:
+    - id: no_taxa
+      when: taxa < 1
+      level: critical
+      title: 未估计出分类单元
+      message: Bracken 输出为空。
+      suggestion: 检查 Kraken2 报告、数据库版本、读长与分类层级是否匹配。
+    - id: few_taxa
+      when: taxa < 10
+      level: warning
+      title: 分类单元偏少
+      message: 仅输出 {taxa} 个分类单元，最丰富为 {top_taxon}。
+      suggestion: 检查测序深度、宿主去除与数据库覆盖度。
+  disclaimer: Bracken 丰度是基于 Kraken 分类的统计重估计，受数据库与读长影响。
+report:
+  include_previews: true
+  preview_rows: 8

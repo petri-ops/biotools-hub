@@ -1,0 +1,25 @@
+# 真实公开测试数据清单（模板）
+#
+# 复制到 tools/<id>/tests/real_data.yaml。
+# 只允许真实、公开、可追溯的数据；禁止合成/随机/手写数据。
+# execution:
+#   full          -> 需要下载数据并真实运行
+#   dry_run_only  -> 暂时没有可公开分发的真实数据，只做命令渲染
+
+tool: example-tool
+execution: dry_run_only
+datasets: {}
+# 示例（删除 dry_run_only 后填写）：
+# datasets:
+#   reads:
+#     url: https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR000/000/SRR000001/SRR000001_1.fastq.gz
+#     sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+#     size_bytes: 1234567
+#     license: "ENA terms / public domain"
+#     provenance: "ENA accession SRR000001"
+#     notes: "single-end small run"
+params:
+  threads: 2
+expect:
+  exit_code: 0
+  metrics: {}

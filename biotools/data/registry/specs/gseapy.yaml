@@ -1,0 +1,73 @@
+schema_version: "1.0"
+id: gseapy
+name: GSEApy
+version: "1.1.3"
+summary: 基因集富集分析（GSEA/Enrichr），输出富集表、汇总与条形图
+homepage: https://gseapy.readthedocs.io/
+license: BSD-3-Clause
+omics: [transcriptomics, multiomics]
+stages: [functional_analysis, statistical_testing, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: gseapy.py
+  script_lang: python
+inputs:
+  - {name: gene_list, type: file, format: txt/csv, required: true, description: 基因列表或带分数的排序表}
+  - {name: gmt, type: file, format: gmt, required: false, description: 本地基因集文件（prerank 必需）}
+params:
+  - {name: method, type: enum, choices: [enrichr, prerank], default: enrichr}
+  - {name: gene_sets, type: string, default: KEGG_2021_Human, description: Enrichr 基因集库名}
+  - {name: pvalue_cutoff, type: float, default: 0.05}
+  - {name: permutation_num, type: int, default: 1000}
+  - {name: threads, type: int, default: 4}
+  - {name: seed, type: int, default: 42}
+outputs:
+  - {name: results, type: file, path: "gseapy_results.csv"}
+  - {name: summary, type: file, path: "gseapy_summary.json"}
+  - {name: plot, type: file, path: "gseapy_dotplot.png"}
+results:
+  - {id: results, path: "gseapy_results.csv", format: csv, description: 富集结果表, primary: true, preview: true}
+  - {id: summary, path: "gseapy_summary.json", format: json, description: 富集汇总}
+  - {id: plot, path: "gseapy_dotplot.png", format: png, description: 富集条形图}
+metrics:
+  - id: terms
+    label: 富集条目数
+    type: int
+    source: {kind: json, file: summary, path: terms}
+  - id: significant_terms
+    label: 显著条目数
+    type: int
+    source: {kind: json, file: summary, path: significant_terms}
+  - id: min_padj
+    label: 最小校正 p 值
+    type: float
+    source: {kind: json, file: summary, path: min_padj}
+  - id: top_term
+    label: 最显著条目
+    type: string
+    source: {kind: json, file: summary, path: top_term}
+interpretation:
+  rules:
+    - id: no_terms
+      when: terms < 1
+      level: warning
+      title: 未获得富集条目
+      message: 基因集没有富集到任何条目。
+      suggestion: 检查基因 ID、物种、基因集库名与输入格式；Enrichr 模式需要网络连接。
+    - id: no_significant
+      when: significant_terms < 1 and terms >= 1
+      level: info
+      title: 有条目但均不显著
+      message: 富集到 {terms} 个条目，但均未达到校正阈值。
+      suggestion: 检查效应量与基因集覆盖度；放宽阈值仅用于探索。
+    - id: very_strong
+      when: min_padj < 1e-10
+      level: info
+      title: 富集信号很强
+      message: 最小校正 p 值为 {min_padj}，最显著条目为 {top_term}。
+      suggestion: 排除基因集选择偏倚与注释冗余；强富集仍需实验验证。
+  disclaimer: 富集分析依赖基因集版本、背景与 ID 映射；结果不能单独证明机制。
+report:
+  include_previews: true
+  preview_rows: 8

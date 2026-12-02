@@ -1,0 +1,5 @@
+site_name: biotools-hub
+description: 生信工具全景目录、统一封装、执行与解读报告
+repo_url: https://github.com/petri-ops/biotools-hub
+base_url: https://petri-ops.github.io/biotools-hub
+lang: zh-CN

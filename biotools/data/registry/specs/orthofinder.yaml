@@ -1,0 +1,52 @@
+schema_version: "1.0"
+id: orthofinder
+name: OrthoFinder
+version: "2.5.5"
+summary: 直系同源群推断、物种树构建与比较基因组分析
+homepage: https://github.com/davidemms/OrthoFinder
+license: GPL-3.0
+omics: [phylogenomics, genomics]
+stages: [phylogenetic_analysis, integration, functional_analysis]
+tool_type: cli
+execution:
+  mode: command
+  command: orthofinder -f {inputs.proteomes} -t {params.threads} -o {outdir} -S {params.search_program} -M {params.msa_program} {flags}
+inputs:
+  - {name: proteomes, type: dir, required: true, description: 每个物种一个蛋白 FASTA 的目录}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: search_program, type: enum, choices: [diamond, blast, mmseqs], default: diamond, flag: "-S", exclude_from_flags: true}
+  - {name: msa_program, type: enum, choices: [msa, dendroblast], default: msa, flag: "-M", exclude_from_flags: true}
+  - {name: orthogroups_only, type: bool, default: false, flag: "-og"}
+outputs:
+  - {name: orthogroups, type: file, path: "**/Orthogroups.tsv", glob: true}
+  - {name: single_copy, type: file, path: "**/Orthogroups_SingleCopyOrthologues.txt", glob: true}
+  - {name: species_tree, type: file, path: "**/Species_Tree/SpeciesTree_rooted*.txt", glob: true}
+results:
+  - {id: orthogroups, path: "**/Orthogroups.tsv", format: tsv, description: 直系同源群表, primary: true, preview: true}
+  - {id: single_copy, path: "**/Orthogroups_SingleCopyOrthologues.txt", format: txt, description: 单拷贝直系同源群}
+  - {id: species_tree, path: "**/Species_Tree/SpeciesTree_rooted*.txt", format: newick, description: 物种树}
+metrics:
+  - id: orthogroups
+    label: 直系同源群数
+    type: int
+    source: {kind: table, file: orthogroups, aggregate: count}
+    reference: ">= 100"
+interpretation:
+  rules:
+    - id: few_orthogroups
+      when: orthogroups < 100
+      level: warning
+      title: 直系同源群偏少
+      message: 仅推断出 {orthogroups} 个直系同源群。
+      suggestion: 检查物种数量、蛋白完整性、注释质量与搜索程序设置。
+    - id: many_orthogroups
+      when: orthogroups > 100000
+      level: info
+      title: 直系同源群数量较多
+      message: 推断出 {orthogroups} 个直系同源群。
+      suggestion: 结合物种数量与蛋白组大小判断；碎片化注释会增加同源群数量。
+  disclaimer: 直系同源推断依赖蛋白质量、物种采样与搜索参数；单拷贝基因集需进一步质控。
+report:
+  include_previews: true
+  preview_rows: 8

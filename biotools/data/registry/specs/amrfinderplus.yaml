@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: amrfinderplus
+name: AMRFinderPlus
+version: "4.0"
+summary: NCBI 抗微生物药物耐药基因与毒力因子注释
+homepage: https://github.com/ncbi/amr
+license: Public Domain
+omics: [metagenomics, clinical_genomics]
+stages: [functional_analysis, interpretation]
+tool_type: cli
+execution:
+  mode: command
+  command: amrfinder -p {inputs.proteins} -o {outputs.hits} --threads {params.threads} {flags}
+inputs:
+  - {name: proteins, type: file, format: fasta, required: true, description: 蛋白 FASTA}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: organism, type: string, default: null, flag: "--organism", description: 物种名以启用物种特异模型}
+  - {name: plus, type: bool, default: true, flag: "--plus", description: 包含额外数据库}
+outputs:
+  - {name: hits, type: file, path: "{sample}.amrfinder.tsv"}
+results:
+  - {id: hits, path: "{sample}.amrfinder.tsv", format: tsv, description: 耐药/毒力基因注释表, primary: true, preview: true}
+metrics:
+  - id: hits
+    label: 注释命中数
+    type: int
+    source: {kind: table, file: hits, aggregate: count}
+interpretation:
+  rules:
+    - id: no_hits
+      when: hits < 1
+      level: info
+      title: 未检出耐药/毒力基因
+      message: AMRFinderPlus 未返回注释命中。
+      suggestion: 确认蛋白序列完整、数据库版本与 `--organism` 设置；阴性结果不等于无耐药风险。
+    - id: many_hits
+      when: hits > 500
+      level: info
+      title: 命中数较多
+      message: 共 {hits} 条注释命中。
+      suggestion: 按 Element type/Class 汇总，结合组装质量与临床背景解读。
+  disclaimer: 基因型不等于表型；耐药结论需药敏试验与临床指南确认。
+report:
+  include_previews: true
+  preview_rows: 10

@@ -1,0 +1,75 @@
+schema_version: "1.0"
+id: minimap2
+name: Minimap2
+version: "2.28"
+summary: 长读长与 spliced 比对，输出排序 BAM 与比对统计
+homepage: https://github.com/lh3/minimap2
+license: MIT
+omics: [genomics, transcriptomics]
+stages: [alignment_assembly, quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    minimap2 -t {params.threads} -ax {params.preset} {flags} {inputs.reference} {inputs.reads}
+    | samtools sort -@ {params.threads} -o {outputs.bam} -
+  post_commands:
+    - samtools index {outputs.bam}
+    - samtools flagstat {outputs.bam} > {outdir}/flagstat.txt
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: reads, type: file, format: fastq/fasta, required: true}
+params:
+  - {name: preset, type: enum, choices: [map-ont, map-pb, map-hifi, sr, splice], default: map-ont, flag: "-ax", exclude_from_flags: true}
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: secondary, type: string, default: null, flag: "--secondary", description: "设为 no 可关闭 secondary 比对"}
+  - {name: cs, type: bool, default: false, flag: "--cs", description: 输出 cs 标签}
+outputs:
+  - {name: bam, type: file, path: "{sample}.sorted.bam"}
+  - {name: bai, type: file, path: "{sample}.sorted.bam.bai"}
+  - {name: flagstat, type: file, path: "flagstat.txt"}
+results:
+  - {id: bam, path: "{sample}.sorted.bam", format: bam, description: 排序后的比对文件, primary: true}
+  - {id: bai, path: "{sample}.sorted.bam.bai", format: bai, description: BAM 索引}
+  - {id: flagstat, path: "flagstat.txt", format: txt, description: 比对统计}
+metrics:
+  - id: total_reads
+    label: 总 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) in total', group: 1}
+  - id: mapping_rate
+    label: 比对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) mapped \(([\d.]+)%', group: 3}
+    reference: ">= 90%"
+  - id: secondary_rate
+    label: 次级比对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) secondary \(([\d.]+)%', group: 3}
+  - id: duplicates
+    label: 重复 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) duplicates', group: 1}
+interpretation:
+  rules:
+    - id: low_mapping
+      when: mapping_rate < 90
+      level: warning
+      title: 比对率偏低
+      message: 比对率为 {mapping_rate}%，低于 90%。
+      suggestion: 检查 preset（map-ont/map-hifi/splice）、参考版本与读长质量。
+    - id: high_secondary
+      when: secondary_rate > 20
+      level: warning
+      title: 次级比对比例偏高
+      message: 次级比对率为 {secondary_rate}%。
+      suggestion: 评估重复区、参考冗余与是否关闭 secondary 比对。
+    - id: low_depth
+      when: total_reads < 10000
+      level: warning
+      title: 长读长数量偏少
+      message: 总 reads 仅 {total_reads}。
+      suggestion: 结合基因组大小评估覆盖度；低覆盖影响组装和 SV 检测。
+  disclaimer: 长读长比对率受读长、错误率与参考完整性影响；不同 preset 的结果不可直接横向比较。
+report:
+  include_previews: false

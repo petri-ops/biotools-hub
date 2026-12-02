@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use biotools-hub, please cite this repository."
+title: "biotools-hub: unified bioinformatics tool catalog, wrappers and interpretation reports"
+type: software
+authors:
+  - name: "biotools-hub contributors"
+repository-code: "https://github.com/petri-ops/biotools-hub"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-02"
+keywords:
+  - bioinformatics
+  - omics
+  - workflow
+  - reproducibility
+  - catalog
+abstract: >-
+  A lightweight catalog and runtime for bioinformatics tools across omics
+  layers and analysis stages, with standardized YAML wrappers, local/SSH/SLURM
+  execution, metric extraction and interpretation reports.

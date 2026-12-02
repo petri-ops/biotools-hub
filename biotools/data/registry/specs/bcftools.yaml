@@ -1,0 +1,72 @@
+schema_version: "1.0"
+id: bcftools
+name: BCFtools
+version: "1.21"
+summary: mpileup/call 变异检测，输出压缩 VCF、索引与 bcftools stats
+homepage: https://samtools.github.io/bcftools/
+license: MIT
+omics: [genomics, clinical_genomics, population_genomics]
+stages: [variant_calling, variant_annotation, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    bcftools mpileup -f {inputs.reference} --threads {params.threads}
+    -d {params.max_depth} {flags} -Ou {inputs.bam}
+    | bcftools call -mv -Oz --threads {params.threads} -o {outputs.vcf}
+  post_commands:
+    - bcftools index -t {outputs.vcf}
+    - bcftools stats {outputs.vcf} > {outdir}/bcftools_stats.txt
+inputs:
+  - {name: reference, type: file, format: fasta, required: true, description: 参考基因组（需 .fai）}
+  - {name: bam, type: file, format: bam, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "--threads", exclude_from_flags: true}
+  - {name: max_depth, type: int, default: 250, flag: "-d", exclude_from_flags: true}
+  - {name: min_mapping_quality, type: int, default: 20, flag: "-Q", description: 最小比对质量}
+  - {name: skip_indels, type: bool, default: false, flag: "-I", description: 跳过 indel}
+outputs:
+  - {name: vcf, type: file, path: "{sample}.bcf.vcf.gz"}
+  - {name: index, type: file, path: "{sample}.bcf.vcf.gz.tbi"}
+  - {name: stats, type: file, path: "bcftools_stats.txt"}
+results:
+  - {id: vcf, path: "{sample}.bcf.vcf.gz", format: vcf, description: 压缩 VCF, primary: true}
+  - {id: index, path: "{sample}.bcf.vcf.gz.tbi", format: tbi, description: VCF 索引}
+  - {id: stats, path: "bcftools_stats.txt", format: txt, description: bcftools 统计}
+metrics:
+  - id: records
+    label: 变异记录数
+    type: int
+    source: {kind: regex, file: stats, pattern: 'number of records:\t(\d+)', group: 1}
+    reference: ">= 1"
+  - id: snps
+    label: SNP 数
+    type: int
+    source: {kind: regex, file: stats, pattern: 'number of SNPs:\t(\d+)', group: 1}
+  - id: indels
+    label: Indel 数
+    type: int
+    source: {kind: regex, file: stats, pattern: 'number of indels:\t(\d+)', group: 1}
+interpretation:
+  rules:
+    - id: no_records
+      when: records < 1
+      level: warning
+      title: 未检出变异
+      message: bcftools 未输出任何变异记录。
+      suggestion: 检查覆盖度、比对质量、参考版本与 calling 参数。
+    - id: no_snps
+      when: snps < 1 and records >= 1
+      level: info
+      title: 仅检出 indel
+      message: 未检出 SNP，仅 {indels} 个 indel。
+      suggestion: 确认是否符合预期；必要时放宽 `-Q` 或检查测序错误模式。
+    - id: too_many
+      when: records > 5000000
+      level: warning
+      title: 变异数量异常偏多
+      message: 检出 {records} 条变异记录。
+      suggestion: 检查污染、重复区、比对质量与参考版本。
+  disclaimer: bcftools stats 只汇总 VCF，不包含基因型质量、等位基因平衡与临床证据。
+report:
+  include_previews: false

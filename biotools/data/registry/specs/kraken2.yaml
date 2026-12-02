@@ -1,0 +1,53 @@
+schema_version: "1.0"
+id: kraken2
+name: Kraken 2
+version: "2.1.3"
+summary: 基于 k-mer 的宏基因组物种分类，输出分类报告与逐 read 结果
+homepage: https://github.com/DerrickWood/kraken2
+license: MIT
+omics: [metagenomics, microbiomics]
+stages: [microbiome_analysis, quantification, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    kraken2 --db {inputs.db} --threads {params.threads}
+    --report {outputs.report} --output {outputs.output}
+    --confidence {params.confidence} {flags} {inputs.reads}
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+  - {name: db, type: dir, required: true, description: Kraken2 数据库目录}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: confidence, type: float, default: 0.0, flag: "--confidence", exclude_from_flags: true}
+  - {name: use_names, type: bool, default: true, flag: "--use-names"}
+  - {name: minimum_hit_groups, type: int, default: 2, flag: "--minimum-hit-groups"}
+outputs:
+  - {name: report, type: file, path: "{sample}.kraken2.report"}
+  - {name: output, type: file, path: "{sample}.kraken2.output"}
+results:
+  - {id: report, path: "{sample}.kraken2.report", format: tsv, description: 分类丰度报告, primary: true}
+  - {id: output, path: "{sample}.kraken2.output", format: tsv, description: 逐 read 分类结果}
+metrics:
+  - id: unclassified_rate
+    label: 未分类比例
+    type: percent
+    source: {kind: regex, file: report, pattern: '^\s*([\d.]+)\t\d+\t\d*\t?U\t0\tunclassified', group: 1}
+    reference: "< 20%"
+interpretation:
+  rules:
+    - id: high_unclassified
+      when: unclassified_rate > 20
+      level: warning
+      title: 未分类 reads 比例偏高
+      message: 未分类比例为 {unclassified_rate}%。
+      suggestion: 检查数据库是否覆盖目标环境、宿主去除、测序质量与污染。
+    - id: very_high_unclassified
+      when: unclassified_rate > 50
+      level: critical
+      title: 大部分 reads 未分类
+      message: 未分类比例达到 {unclassified_rate}%。
+      suggestion: 数据库与样本类型可能不匹配；先确认宿主/环境背景与建库类型。
+  disclaimer: Kraken2 分类依赖数据库组成与 k-mer 方法；相对丰度不是绝对定量。
+report:
+  include_previews: false

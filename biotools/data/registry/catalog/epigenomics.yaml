@@ -1,0 +1,325 @@
+schema_version: "1.0"
+domain: epigenomics
+tools:
+  - id: bismark
+    name: Bismark
+    summary: Bisulfite-seq 比对与 DNA 甲基化 calling 的经典流程
+    omics: [epigenomics]
+    stages: [alignment_assembly, epigenomic_analysis, quantification]
+    type: cli
+    lang: Perl/Python
+    license: GPL-3.0
+    home: https://github.com/FelixKrueger/Bismark
+    install: {bioconda: bismark}
+    io: {in: [fastq, fasta], out: [bam, txt, bedgraph, html]}
+    tags: [methylation, bisulfite, wgbs]
+    wrapper: {status: runnable, spec: specs/bismark.yaml}
+
+  - id: macs3
+    name: MACS3
+    summary: ChIP-seq/ATAC-seq peak calling 的事实标准，支持多种模型
+    omics: [epigenomics, genomics]
+    stages: [epigenomic_analysis, variant_calling]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://macs3-project.github.io/MACS/
+    repo: https://github.com/macs3-project/MACS
+    install: {bioconda: macs3, pip: macs3}
+    io: {in: [bam, bed, fasta], out: [narrowpeak, broadpeak, bedgraph, txt]}
+    tags: [chip-seq, atac-seq, peak-calling]
+    wrapper: {status: runnable, spec: specs/macs3.yaml}
+
+  - id: deeptools
+    name: deepTools
+    summary: 覆盖度、相关性、热图与 motif 富集的表观组分析工具集
+    omics: [epigenomics, transcriptomics]
+    stages: [epigenomic_analysis, visualization, qc_preprocessing]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://deeptools.readthedocs.io/
+    repo: https://github.com/deeptools/deepTools
+    install: {bioconda: deeptools, pip: deeptools}
+    io: {in: [bam, bigwig, bed, fasta], out: [bigwig, bedgraph, tsv, png]}
+    tags: [coverage, heatmap, chip-seq, atac-seq]
+    wrapper: {status: runnable, spec: specs/deeptools.yaml}
+
+  - id: methylkit
+    name: methylKit
+    summary: Bisulfite-seq 甲基化差异分析、聚类与注释的 R 工具包
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, differential_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/methylKit/
+    install: {conda: bioconductor-methylkit}
+    io: {in: [bam, txt, bedgraph, coldata], out: [rds, csv, txt, png]}
+    tags: [methylation, differential-methylation, bioconductor]
+    wrapper: {status: runnable, spec: specs/methylkit.yaml}
+
+  - id: bwameth
+    name: bwameth
+    summary: 基于 BWA-MEM 的 bisulfite 比对器，速度快、兼容性好
+    omics: [epigenomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: Python/C
+    license: MIT
+    home: https://github.com/brentp/bwa-meth
+    install: {bioconda: bwameth, pip: bwameth}
+    io: {in: [fastq, fasta], out: [bam, sam]}
+    tags: [methylation, bisulfite, alignment]
+
+  - id: bsmap
+    name: BSMap
+    summary: Bisulfite-seq 比对与甲基化水平估计工具
+    omics: [epigenomics]
+    stages: [alignment_assembly, epigenomic_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    install: {bioconda: bsmap}
+    io: {in: [fastq, fasta], out: [bam, sam, txt]}
+    tags: [methylation, bisulfite, alignment]
+
+  - id: dmrseq
+    name: dmrseq
+    summary: 基于广义线性模型的差异甲基化区域检测与注释
+    omics: [epigenomics]
+    stages: [differential_analysis, epigenomic_analysis]
+    type: library
+    lang: R
+    license: MIT
+    home: https://bioconductor.org/packages/dmrseq/
+    install: {conda: bioconductor-dmrseq}
+    io: {in: [bed, rds, coldata], out: [rds, csv, png]}
+    tags: [dmr, differential-methylation, bioconductor]
+
+  - id: bsseq
+    name: bsseq
+    summary: Bisulfite-seq 数据存储、平滑与差异甲基化统计框架
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/bsseq/
+    install: {conda: bioconductor-bsseq}
+    io: {in: [bam, bedgraph, rds], out: [rds, csv, png]}
+    tags: [methylation, smoothing, bioconductor]
+
+  - id: minfi
+    name: minfi
+    summary: Illumina 450K/EPIC 甲基化芯片的预处理、QC 与差异分析
+    omics: [epigenomics]
+    stages: [qc_preprocessing, epigenomic_analysis, differential_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/minfi/
+    install: {conda: bioconductor-minfi}
+    io: {in: [idat, sample_sheet], out: [rds, csv, png]}
+    tags: [array, methylation, 450k, epic]
+
+  - id: sesame
+    name: SeSAMe
+    summary: Illumina 甲基化芯片的预处理、QC、归一化与拷贝数分析
+    omics: [epigenomics]
+    stages: [qc_preprocessing, epigenomic_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/sesame/
+    install: {conda: bioconductor-sesame}
+    io: {in: [idat, sample_sheet], out: [rds, csv, png]}
+    tags: [array, methylation, normalization]
+
+  - id: champ
+    name: ChAMP
+    summary: Illumina 甲基化芯片的综合分析流程与批处理接口
+    omics: [epigenomics]
+    stages: [qc_preprocessing, differential_analysis, functional_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/ChAMP/
+    install: {conda: bioconductor-champ}
+    io: {in: [idat, csv], out: [csv, rds, png, pdf]}
+    tags: [array, methylation, pipeline]
+
+  - id: genrich
+    name: Genrich
+    summary: 面向 ATAC-seq/ChIP-seq 的 peak calling，支持多重复合并
+    omics: [epigenomics]
+    stages: [epigenomic_analysis]
+    type: cli
+    lang: C
+    license: MIT
+    home: https://github.com/jsh58/Genrich
+    install: {bioconda: genrich}
+    io: {in: [bam, bed], out: [narrowpeak, bedgraph, txt]}
+    tags: [atac-seq, chip-seq, peak-calling]
+
+  - id: archr
+    name: ArchR
+    summary: 大规模单细胞 ATAC-seq 分析框架，覆盖 QC、聚类、peak 与轨迹
+    omics: [single_cell, epigenomics]
+    stages: [singlecell_analysis, epigenomic_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://www.archrproject.com/
+    repo: https://github.com/GreenleafLab/ArchR
+    install: {conda: r-archr}
+    io: {in: [fragments, bam, gtf], out: [rds, csv, png, pdf]}
+    tags: [scatac-seq, single-cell, chromatin]
+
+  - id: signac
+    name: Signac
+    summary: Seurat 生态的单细胞 ATAC-seq/多组学染色质分析工具
+    omics: [single_cell, epigenomics]
+    stages: [singlecell_analysis, epigenomic_analysis, integration]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://stuartlab.org/signac/
+    install: {conda: r-signac}
+    io: {in: [fragments, bam, rds], out: [rds, csv, png]}
+    tags: [scatac-seq, seurat, chromatin]
+
+  - id: chipseeker
+    name: ChIPseeker
+    summary: peak 注释、基因组分布与富集分析
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, functional_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/ChIPseeker/
+    install: {conda: bioconductor-chipseeker}
+    io: {in: [bed, narrowpeak, gtf], out: [csv, rds, png, pdf]}
+    tags: [peak-annotation, chip-seq, bioconductor]
+
+  - id: phantompeakqualtools
+    name: Phantom Peak Qualtools
+    summary: ChIP-seq 质量指标（NSC/RSC）与片段长度估计
+    omics: [epigenomics]
+    stages: [qc_preprocessing, benchmarking]
+    type: cli
+    lang: R
+    license: BSD-3-Clause
+    home: https://github.com/kundajelab/phantompeakqualtools
+    install: {bioconda: phantompeakqualtools}
+    io: {in: [bam, bed], out: [txt, pdf]}
+    tags: [chip-seq, qc, cross-correlation]
+
+  - id: homer
+    name: HOMER
+    summary: motif 发现、peak 注释、ChIP/ATAC 分析与基因组工具套件
+    omics: [epigenomics, genomics]
+    stages: [epigenomic_analysis, functional_analysis]
+    type: cli
+    lang: Perl/C++
+    license: GPL-3.0
+    home: http://homer.ucsd.edu/homer/
+    install: {bioconda: homer}
+    io: {in: [bed, fasta, bam], out: [txt, bed, html]}
+    tags: [motif, peak-annotation, chip-seq]
+
+  - id: chromap
+    name: Chromap
+    summary: 快速染色质-profiling 比对器，支持 ATAC/ChIP/Hi-C
+    omics: [epigenomics, genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/haowenz/chromap
+    install: {bioconda: chromap}
+    io: {in: [fastq, fasta, bed], out: [bam, bed, paf]}
+    tags: [chromatin, alignment, atac-seq]
+    maturity: emerging
+
+  - id: juicer
+    name: Juicer
+    summary: Hi-C 数据比对、去重与 contact map 生成的经典流程
+    omics: [epigenomics]
+    stages: [alignment_assembly, epigenomic_analysis]
+    type: workflow
+    lang: Java/awk
+    license: MIT
+    home: https://github.com/aidenlab/juicer
+    install: {url: https://github.com/aidenlab/juicer/wiki/Installation}
+    io: {in: [fastq, fasta, bed], out: [hic, txt, bedpe]}
+    tags: [hic, 3d-genome, contact-map]
+
+  - id: pairtools
+    name: pairtools
+    summary: Hi-C/Micro-C 配对读长的解析、过滤、排序与统计
+    omics: [epigenomics]
+    stages: [alignment_assembly, qc_preprocessing, epigenomic_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://pairtools.readthedocs.io/
+    repo: https://github.com/open2c/pairtools
+    install: {bioconda: pairtools, pip: pairtools}
+    io: {in: [bam, sam, pairs], out: [pairs, tsv, txt]}
+    tags: [hic, pairs, open2c]
+
+  - id: cooler
+    name: cooler
+    summary: 多分辨率 Hi-C contact matrix 的存储格式与命令行工具
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, visualization, data_acquisition]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://open2c.github.io/cooler/
+    repo: https://github.com/open2c/cooler
+    install: {bioconda: cooler, pip: cooler}
+    io: {in: [pairs, bed, hic], out: [cool, mcool, tsv]}
+    tags: [hic, matrix, open2c]
+
+  - id: cooltools
+    name: cooltools
+    summary: Hi-C 特征分析工具集，覆盖 compartment、TAD、loop 与绝缘
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://cooltools.readthedocs.io/
+    repo: https://github.com/open2c/cooltools
+    install: {bioconda: cooltools, pip: cooltools}
+    io: {in: [cool, mcool], out: [tsv, bed, png]}
+    tags: [hic, tad, compartment, open2c]
+
+  - id: hicexplorer
+    name: HiCExplorer
+    summary: Hi-C 数据处理、校正、TAD/compartment 分析与可视化套件
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, visualization]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://hicexplorer.readthedocs.io/
+    repo: https://github.com/deeptools/HiCExplorer
+    install: {bioconda: hicexplorer, pip: hicexplorer}
+    io: {in: [bam, cool, hic, fasta], out: [cool, h5, bed, png]}
+    tags: [hic, tad, visualization]
+
+  - id: mustache
+    name: Mustache
+    summary: 多尺度 Hi-C 结构变异与 loop 检测
+    omics: [epigenomics]
+    stages: [epigenomic_analysis, cnv_sv_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/ay-lab/mustache
+    install: {bioconda: mustache, pip: mustache}
+    io: {in: [cool, hic, bam], out: [bedpe, txt]}
+    tags: [hic, loop, structural-variant]

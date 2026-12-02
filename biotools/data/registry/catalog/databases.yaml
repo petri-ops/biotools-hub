@@ -1,0 +1,352 @@
+schema_version: "1.0"
+domain: databases
+tools:
+  - id: ncbi
+    name: NCBI
+    summary: 美国国家生物技术信息中心，提供序列、变异、文献与 SRA 等资源
+    omics: [genomics, transcriptomics, metagenomics, multiomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ncbi.nlm.nih.gov/
+    install: {url: https://www.ncbi.nlm.nih.gov/home/download/}
+    io: {in: [query], out: [fasta, xml, json]}
+    platforms: [web]
+    tags: [database, sequence, sra, entrez]
+
+  - id: ena
+    name: ENA
+    summary: 欧洲核苷酸档案馆，提供原始测序数据与元数据
+    omics: [genomics, transcriptomics, metagenomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ebi.ac.uk/ena/
+    install: {url: https://www.ebi.ac.uk/ena/browser/home}
+    io: {in: [query, accession], out: [fastq, fasta, xml]}
+    platforms: [web]
+    tags: [database, sequence, raw-data]
+
+  - id: geo
+    name: GEO
+    summary: 基因表达综合数据库，收录芯片/RNA-seq/单细胞表达数据
+    omics: [transcriptomics, single_cell, epigenomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ncbi.nlm.nih.gov/geo/
+    install: {url: https://www.ncbi.nlm.nih.gov/geo/info/download.html}
+    io: {in: [query, accession], out: [matrix, txt, soft]}
+    platforms: [web]
+    tags: [database, expression, microarray, rna-seq]
+
+  - id: gdc
+    name: GDC
+    summary: NCI 基因组数据共享平台，提供 TCGA 等癌症多组学数据
+    omics: [clinical_genomics, multiomics, genomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://gdc.cancer.gov/
+    install: {url: https://gdc.cancer.gov/access-data/gdc-data-transfer-tool}
+    io: {in: [query, project], out: [bam, vcf, tsv, json]}
+    platforms: [web]
+    tags: [database, cancer, tcga, clinical]
+
+  - id: cbioportal
+    name: cBioPortal
+    summary: 癌症基因组数据可视化与探索平台，整合 TCGA/ICGC 等队列
+    omics: [clinical_genomics, multiomics]
+    stages: [data_resource, visualization, interpretation]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.cbioportal.org/
+    install: {url: https://www.cbioportal.org/}
+    io: {in: [query, gene_list], out: [tsv, png, json]}
+    platforms: [web]
+    tags: [database, cancer, mutation, visualization]
+
+  - id: ensembl
+    name: Ensembl
+    summary: 脊椎动物基因组注释、比较基因组与变异资源
+    omics: [genomics, transcriptomics]
+    stages: [data_resource, variant_annotation]
+    type: resource
+    lang: Web/API
+    license: Apache-2.0
+    home: https://www.ensembl.org/
+    install: {url: https://www.ensembl.org/info/data/download.html}
+    io: {in: [query, species], out: [fasta, gtf, vcf, json]}
+    platforms: [web]
+    tags: [database, genome, annotation]
+
+  - id: ucsc
+    name: UCSC Genome Browser
+    summary: 基因组浏览器与参考序列/注释资源，支持多物种可视化
+    omics: [genomics, epigenomics, transcriptomics]
+    stages: [data_resource, visualization]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://genome.ucsc.edu/
+    install: {url: https://genome.ucsc.edu/downloads.html}
+    io: {in: [query, coordinate], out: [fasta, bed, bigwig, png]}
+    platforms: [web]
+    tags: [database, genome-browser, annotation]
+
+  - id: refseq
+    name: RefSeq
+    summary: NCBI 非冗余参考序列数据库，覆盖基因组/转录本/蛋白
+    omics: [genomics, transcriptomics, proteomics]
+    stages: [data_resource, variant_annotation]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ncbi.nlm.nih.gov/refseq/
+    install: {url: https://ftp.ncbi.nlm.nih.gov/refseq/}
+    io: {in: [accession, query], out: [fasta, gff, genbank]}
+    platforms: [web]
+    tags: [database, reference, sequence]
+
+  - id: gtex
+    name: GTEx
+    summary: 人类多组织基因表达与 eQTL 资源
+    omics: [transcriptomics, population_genomics, multiomics]
+    stages: [data_resource, gwas_analysis]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://gtexportal.org/
+    install: {url: https://gtexportal.org/home/downloads/adult-gtex}
+    io: {in: [query, gene], out: [tsv, json, png]}
+    platforms: [web]
+    tags: [database, expression, eqtl, tissue]
+
+  - id: hca
+    name: Human Cell Atlas
+    summary: 人类细胞图谱，整合单细胞转录组与空间数据
+    omics: [single_cell, spatial, transcriptomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.humancellatlas.org/
+    install: {url: https://data.humancellatlas.org/}
+    io: {in: [query, project], out: [h5ad, loom, json]}
+    platforms: [web]
+    tags: [database, single-cell, atlas]
+
+  - id: cellxgene
+    name: CELLxGENE
+    summary: 单细胞数据探索、下载与标准化门户
+    omics: [single_cell, spatial]
+    stages: [data_resource, data_acquisition, visualization]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://cellxgene.cziscience.com/
+    install: {url: https://cellxgene.cziscience.com/}
+    io: {in: [query, dataset], out: [h5ad, rds, json]}
+    platforms: [web]
+    tags: [database, single-cell, atlas, visualization]
+
+  - id: pride
+    name: PRIDE
+    summary: 蛋白质组学原始数据与鉴定结果的主要公共仓库
+    omics: [proteomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.ebi.ac.uk/pride/
+    install: {url: https://www.ebi.ac.uk/pride/archive/}
+    io: {in: [query, accession], out: [mzml, raw, tsv]}
+    platforms: [web]
+    tags: [database, proteomics, mass-spectrometry]
+
+  - id: metabolights
+    name: MetaboLights
+    summary: 代谢组学实验数据与元数据公共仓库
+    omics: [metabolomics]
+    stages: [data_resource, data_acquisition]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.ebi.ac.uk/metabolights/
+    install: {url: https://www.ebi.ac.uk/metabolights/}
+    io: {in: [query, accession], out: [mzml, csv, json]}
+    platforms: [web]
+    tags: [database, metabolomics, repository]
+
+  - id: mgnify
+    name: MGnify
+    summary: 宏基因组/微生物组数据与分析结果资源
+    omics: [metagenomics, microbiomics]
+    stages: [data_resource, microbiome_analysis]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.ebi.ac.uk/metagenomics/
+    install: {url: https://www.ebi.ac.uk/metagenomics/}
+    io: {in: [query, accession], out: [tsv, fasta, json]}
+    platforms: [web]
+    tags: [database, metagenomics, microbiome]
+
+  - id: gtdb
+    name: GTDB
+    summary: 基因组分类数据库，提供标准化原核分类与参考树
+    omics: [metagenomics, microbiomics]
+    stages: [data_resource, variant_annotation]
+    type: resource
+    lang: Web/API
+    license: CC-BY-SA-4.0
+    home: https://gtdb.ecogenomic.org/
+    install: {url: https://gtdb.ecogenomic.org/downloads}
+    io: {in: [query, genome], out: [tsv, tree, fasta]}
+    platforms: [web]
+    tags: [database, taxonomy, prokaryote]
+
+  - id: kegg
+    name: KEGG
+    summary: 京都基因与基因组百科全书，提供通路、疾病与药物资源
+    omics: [multiomics, systems_biology]
+    stages: [data_resource, functional_analysis]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://www.kegg.jp/
+    install: {url: https://www.kegg.jp/kegg/download/}
+    io: {in: [query, gene], out: [tsv, json, png]}
+    platforms: [web]
+    tags: [database, pathway, metabolism]
+
+  - id: go
+    name: Gene Ontology
+    summary: 基因本体与注释资源，支持功能富集与语义分析
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [data_resource, functional_analysis]
+    type: resource
+    lang: Web/API
+    license: CC-BY-4.0
+    home: https://geneontology.org/
+    install: {url: https://geneontology.org/docs/download-ontology/}
+    io: {in: [query, gene], out: [obo, gaf, json]}
+    platforms: [web]
+    tags: [database, ontology, enrichment]
+
+  - id: reactome
+    name: Reactome
+    summary: 人工审编的通路数据库，支持富集、网络与可视化
+    omics: [multiomics, systems_biology]
+    stages: [data_resource, functional_analysis]
+    type: resource
+    lang: Web/API
+    license: CC-BY-4.0
+    home: https://reactome.org/
+    install: {url: https://reactome.org/download-data}
+    io: {in: [query, gene], out: [tsv, json, png]}
+    platforms: [web]
+    tags: [database, pathway, human]
+
+  - id: string
+    name: STRING
+    summary: 蛋白-蛋白互作与功能关联数据库，覆盖多物种
+    omics: [proteomics, systems_biology]
+    stages: [data_resource, network_analysis]
+    type: resource
+    lang: Web/API
+    license: CC-BY-4.0
+    home: https://string-db.org/
+    install: {url: https://string-db.org/cgi/download}
+    io: {in: [query, protein_list], out: [tsv, png, json]}
+    platforms: [web]
+    tags: [database, ppi, interaction]
+
+  - id: pdb
+    name: PDB
+    summary: 实验解析的生物大分子三维结构数据库
+    omics: [structural_biology, proteomics]
+    stages: [data_resource, structure_analysis]
+    type: resource
+    lang: Web/API
+    license: CC0-1.0
+    home: https://www.rcsb.org/
+    install: {url: https://www.rcsb.org/docs/programmatic-access/file-download-services}
+    io: {in: [query, pdb_id], out: [pdb, cif, json]}
+    platforms: [web]
+    tags: [database, structure, protein]
+
+  - id: alphafold_db
+    name: AlphaFold DB
+    summary: DeepMind 预测的蛋白结构数据库，覆盖数百万蛋白
+    omics: [structural_biology, proteomics]
+    stages: [data_resource, structure_analysis]
+    type: resource
+    lang: Web/API
+    license: CC-BY-4.0
+    home: https://alphafold.ebi.ac.uk/
+    install: {url: https://alphafold.ebi.ac.uk/download}
+    io: {in: [uniprot_id, query], out: [pdb, cif, json]}
+    platforms: [web]
+    tags: [database, structure-prediction, protein]
+
+  - id: clinvar
+    name: ClinVar
+    summary: 临床变异-疾病关联与致病性解读的公共数据库
+    omics: [clinical_genomics]
+    stages: [data_resource, variant_annotation, interpretation]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ncbi.nlm.nih.gov/clinvar/
+    install: {url: https://ftp.ncbi.nlm.nih.gov/pub/clinvar/}
+    io: {in: [query, variant], out: [vcf, tsv, xml]}
+    platforms: [web]
+    tags: [database, clinical, variant, pathogenicity]
+
+  - id: gnomad
+    name: gnomAD
+    summary: 大规模人群等位基因频率与变异约束资源
+    omics: [population_genomics, clinical_genomics]
+    stages: [data_resource, variant_annotation, interpretation]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://gnomad.broadinstitute.org/
+    install: {url: https://gnomad.broadinstitute.org/downloads}
+    io: {in: [query, variant], out: [vcf, tsv, json]}
+    platforms: [web]
+    tags: [database, population, allele-frequency]
+
+  - id: dbsnp
+    name: dbSNP
+    summary: 单核苷酸变异与短 indel 的公共目录
+    omics: [genomics, population_genomics]
+    stages: [data_resource, variant_annotation]
+    type: resource
+    lang: Web/API
+    license: Public Domain
+    home: https://www.ncbi.nlm.nih.gov/snp/
+    install: {url: https://ftp.ncbi.nlm.nih.gov/pub/snp/}
+    io: {in: [query, rsid], out: [vcf, json, tsv]}
+    platforms: [web]
+    tags: [database, snp, variant]
+
+  - id: cosmic
+    name: COSMIC
+    summary: 癌症体细胞突变与临床相关变异数据库
+    omics: [clinical_genomics, genomics]
+    stages: [data_resource, variant_annotation, interpretation]
+    type: resource
+    lang: Web/API
+    license: Custom
+    home: https://cancer.sanger.ac.uk/cosmic
+    install: {url: https://cancer.sanger.ac.uk/cosmic/download}
+    io: {in: [query, gene], out: [tsv, vcf, csv]}
+    platforms: [web]
+    tags: [database, cancer, somatic, mutation]

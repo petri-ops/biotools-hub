@@ -1,0 +1,163 @@
+schema_version: "1.0"
+domain: spatial
+tools:
+  - id: spaceranger
+    name: Space Ranger
+    summary: 10x Genomics Visium 空间转录组比对、计数与组织图像配准流程
+    omics: [spatial, transcriptomics]
+    stages: [quantification, spatial_analysis, reporting]
+    type: workflow
+    lang: C++/Python
+    license: Custom
+    home: https://www.10xgenomics.com/support/software/space-ranger
+    install: {url: https://www.10xgenomics.com/support/software/space-ranger/downloads, container: docker.io/10xgenomics/spaceranger}
+    io: {in: [fastq, fasta, gtf, image], out: [h5, mtx, csv, html]}
+    tags: [10x, visium, spatial]
+
+  - id: xeniumranger
+    name: Xenium Ranger
+    summary: 10x Genomics Xenium 原位成像数据的解码、配准与细胞分割流程
+    omics: [spatial, single_cell]
+    stages: [quantification, spatial_analysis]
+    type: workflow
+    lang: C++/Python
+    license: Custom
+    home: https://www.10xgenomics.com/support/software/xenium-ranger
+    install: {url: https://www.10xgenomics.com/support/software/xenium-ranger/downloads}
+    io: {in: [xenium_bundle, image], out: [h5, csv, html]}
+    tags: [10x, xenium, imaging]
+
+  - id: squidpy
+    name: Squidpy
+    summary: Python 空间组学分析工具箱，覆盖邻域、共定位、空间统计与可视化
+    omics: [spatial, single_cell, transcriptomics]
+    stages: [spatial_analysis, singlecell_analysis, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://squidpy.readthedocs.io/
+    repo: https://github.com/scverse/squidpy
+    install: {pip: squidpy, bioconda: squidpy}
+    io: {in: [h5ad, image, csv], out: [h5ad, csv, png, pdf]}
+    tags: [spatial, neighborhood, scverse]
+    wrapper: {status: runnable, spec: specs/squidpy.yaml}
+
+  - id: giotto-tools
+    name: Giotto
+    summary: R 空间组学分析框架，支持空间表达、邻域与细胞通讯
+    omics: [spatial, single_cell]
+    stages: [spatial_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/drieslab/Giotto
+    install: {conda: r-giotto}
+    io: {in: [csv, h5ad, image, rds], out: [rds, csv, png, pdf]}
+    tags: [spatial, r, neighborhood]
+
+  - id: cell2location
+    name: cell2location
+    summary: 贝叶斯空间去卷积，估计组织切片中各细胞类型丰度
+    omics: [spatial, single_cell]
+    stages: [spatial_analysis, integration, ml_modeling]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/BayraktarLab/cell2location
+    install: {pip: cell2location}
+    io: {in: [h5ad, csv], out: [h5ad, csv, png]}
+    tags: [deconvolution, bayesian, spatial]
+
+  - id: stardist
+    name: StarDist
+    summary: 基于星形凸多边形的细胞核/细胞实例分割
+    omics: [spatial, imaging]
+    stages: [spatial_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/stardist/stardist
+    install: {pip: stardist}
+    io: {in: [image, tiff], out: [mask, csv, png]}
+    tags: [segmentation, nuclei, deep-learning]
+
+  - id: cellpose
+    name: Cellpose
+    summary: 通用细胞与细胞核分割模型，支持多种成像模态
+    omics: [spatial, imaging]
+    stages: [spatial_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://www.cellpose.org/
+    repo: https://github.com/MouseLand/cellpose
+    install: {pip: cellpose}
+    io: {in: [image, tiff, png], out: [mask, csv, png]}
+    tags: [segmentation, imaging, deep-learning]
+
+  - id: bayesspace
+    name: BayesSpace
+    summary: 基于空间先验的贝叶斯聚类与空间域识别
+    omics: [spatial]
+    stages: [spatial_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/BayesSpace/
+    install: {conda: bioconductor-bayesspace}
+    io: {in: [sce, csv], out: [rds, csv, png]}
+    tags: [spatial-domain, bayesian, clustering]
+
+  - id: spatialde
+    name: SpatialDE
+    summary: 识别空间可变基因与空间表达模式
+    omics: [spatial, transcriptomics]
+    stages: [spatial_analysis, differential_analysis]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/Teichlab/SpatialDE
+    install: {pip: spatialde}
+    io: {in: [csv, h5ad], out: [csv, png]}
+    tags: [spatially-variable, gaussian-process]
+
+  - id: spacexr
+    name: SpaceXR
+    summary: RCTD 空间转录组细胞类型去卷积与双细胞检测
+    omics: [spatial, single_cell]
+    stages: [spatial_analysis, integration]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/dmcable/spacexr
+    install: {conda: r-spacexr}
+    io: {in: [rds, csv, h5ad], out: [rds, csv, png]}
+    tags: [deconvolution, rctd, spatial]
+
+  - id: cellcharter
+    name: CellCharter
+    summary: 可扩展的空间聚类与邻域分析框架
+    omics: [spatial, single_cell]
+    stages: [spatial_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/CSOgroup/cellcharter
+    install: {pip: cellcharter}
+    io: {in: [h5ad, csv], out: [h5ad, csv, png]}
+    tags: [spatial-clustering, neighborhood, scalable]
+    maturity: emerging
+
+  - id: vitessce
+    name: Vitessce
+    summary: 面向单细胞与空间组学的交互式可视化组件与仪表盘
+    omics: [spatial, single_cell]
+    stages: [visualization, reporting]
+    type: library
+    lang: JavaScript/Python
+    license: MIT
+    home: https://vitessce.io/
+    repo: https://github.com/vitessce/vitessce
+    install: {pip: vitessce, npm: vitessce}
+    io: {in: [h5ad, zarr, json], out: [html, json]}
+    tags: [visualization, dashboard, spatial]

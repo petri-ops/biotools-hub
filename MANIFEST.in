@@ -1,0 +1,15 @@
+recursive-include biotools/data *.yaml *.yml *.json *.txt *.html *.R *.py *.sh *.tsv *.csv *.fa *.fastq *.gz
+recursive-include biotools/templates *.j2
+recursive-include biotools/portal *.html *.css *.js
+include README.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+include CHANGELOG.md
+include CITATION.cff
+include LICENSE
+include docs/SPEC.md
+include docs/SURVEY.md
+include docs/TESTING.md
+include examples/biotools.yaml
+include portal.yaml

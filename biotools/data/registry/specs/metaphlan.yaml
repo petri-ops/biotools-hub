@@ -1,0 +1,62 @@
+schema_version: "1.0"
+id: metaphlan
+name: MetaPhlAn
+version: "4.1"
+summary: 基于标记基因的宏基因组物种相对丰度分析
+homepage: https://github.com/biobakery/MetaPhlAn
+license: MIT
+omics: [metagenomics, microbiomics]
+stages: [microbiome_analysis, quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.db_dir} ]; then
+      metaphlan {inputs.reads} --input_type {params.input_type}
+      --bowtie2db {inputs.db_dir} --bowtie2out {outputs.bowtie2}
+      -o {outputs.profile} --nproc {params.threads} {flags};
+    else
+      metaphlan {inputs.reads} --input_type {params.input_type}
+      --bowtie2out {outputs.bowtie2}
+      -o {outputs.profile} --nproc {params.threads} {flags};
+    fi
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+  - {name: db_dir, type: dir, required: false, description: MetaPhlAn 数据库目录}
+params:
+  - {name: threads, type: int, default: 4, flag: "--nproc", exclude_from_flags: true}
+  - {name: input_type, type: enum, choices: [fastq, fasta, bowtie2out], default: fastq, flag: "--input_type", exclude_from_flags: true}
+  - {name: unknown_estimation, type: bool, default: false, flag: "--unknown_estimation"}
+outputs:
+  - {name: profile, type: file, path: "{sample}.metaphlan.profile.tsv"}
+  - {name: bowtie2, type: file, path: "{sample}.metaphlan.bowtie2out.txt"}
+results:
+  - {id: profile, path: "{sample}.metaphlan.profile.tsv", format: tsv, description: 物种相对丰度表, primary: true, preview: true}
+  - {id: bowtie2, path: "{sample}.metaphlan.bowtie2out.txt", format: txt, description: Bowtie2 中间结果}
+metrics:
+  - id: bacteria_abundance
+    label: 细菌总相对丰度
+    type: percent
+    source: {kind: regex, file: profile, pattern: '^k__Bacteria\t([\d.]+)', group: 1}
+  - id: archaea_abundance
+    label: 古菌总相对丰度
+    type: percent
+    source: {kind: regex, file: profile, pattern: '^k__Archaea\t([\d.]+)', group: 1}
+interpretation:
+  rules:
+    - id: low_bacteria
+      when: bacteria_abundance < 50
+      level: warning
+      title: 细菌比例偏低
+      message: 细菌总相对丰度为 {bacteria_abundance}%。
+      suggestion: 检查宿主去除、样本类型与数据库覆盖；真核/病毒比例高时可能合理。
+    - id: high_archaea
+      when: archaea_abundance > 20
+      level: info
+      title: 古菌比例较高
+      message: 古菌总相对丰度为 {archaea_abundance}%。
+      suggestion: 确认样本环境（如肠道、极端环境）与污染背景。
+  disclaimer: MetaPhlAn 只估计已知标记基因覆盖的类群；绝对丰度需额外定量。
+report:
+  include_previews: true
+  preview_rows: 8

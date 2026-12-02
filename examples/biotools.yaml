@@ -1,0 +1,41 @@
+# biotools.yaml 示例
+# 放在项目根目录、~/.config/biotools/config.yaml 或通过 --config 指定。
+# 不要在此文件中写密码；SSH 使用 key/agent。
+
+default: local
+
+backends:
+  local:
+    bash: bash
+    # work_root: ./runs
+
+  ssh:
+    host: hpc.example.org
+    user: alice
+    port: 22
+    key: ~/.ssh/id_ed25519
+    remote_root: ~/biotools_runs
+    stage_inputs: true
+    fetch_outputs: true
+    connect_timeout: 20
+    options:
+      - "-o"
+      - "ServerAliveInterval=30"
+
+  slurm:
+    host: hpc.example.org
+    user: alice
+    port: 22
+    key: ~/.ssh/id_ed25519
+    remote_root: ~/biotools_runs
+    stage_inputs: true
+    fetch_outputs: true
+    partition: cpu
+    account: mylab
+    cpus: 16
+    mem: 64G
+    time: "24:00:00"
+    poll_interval: 15
+    max_wait: 86400
+    extra_directives:
+      - "--gres=gpu:0"

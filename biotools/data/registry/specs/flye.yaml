@@ -1,0 +1,69 @@
+schema_version: "1.0"
+id: flye
+name: Flye
+version: "2.9.5"
+summary: 长读长 de novo 组装，输出组装序列、contig 信息与日志
+homepage: https://github.com/fenderglass/Flye
+license: BSD-3-Clause
+omics: [genomics, metagenomics]
+stages: [alignment_assembly]
+tool_type: cli
+execution:
+  mode: command
+  command: flye --nano-raw {inputs.reads} --out-dir {outdir} --threads {params.threads} --genome-size {params.genome_size} {flags}
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: genome_size, type: string, required: true, description: 基因组大小估计（如 5m）}
+  - {name: iterations, type: int, default: 1, flag: "--iterations"}
+  - {name: min_overlap, type: int, default: null, flag: "--min-overlap"}
+outputs:
+  - {name: assembly, type: file, path: "assembly.fasta"}
+  - {name: info, type: file, path: "assembly_info.txt"}
+  - {name: log, type: file, path: "flye.log"}
+results:
+  - {id: assembly, path: "assembly.fasta", format: fasta, description: 组装序列, primary: true}
+  - {id: info, path: "assembly_info.txt", format: tsv, description: contig 信息, preview: true}
+  - {id: log, path: "flye.log", format: log, description: 组装日志}
+metrics:
+  - id: contigs
+    label: contig 数
+    type: int
+    source: {kind: table, file: info, aggregate: count}
+    reference: ">= 10"
+  - id: total_length
+    label: 组装总长度
+    type: int
+    unit: bp
+    source: {kind: table, file: info, column: length, aggregate: sum}
+  - id: mean_coverage
+    label: 平均覆盖度
+    type: float
+    unit: x
+    source: {kind: table, file: info, column: "cov.", aggregate: mean}
+    reference: ">= 20x"
+interpretation:
+  rules:
+    - id: few_contigs
+      when: contigs < 10
+      level: warning
+      title: contig 数偏少
+      message: 仅得到 {contigs} 条 contig。
+      suggestion: 检查读长、覆盖度与基因组大小估计；高重复/高杂合基因组可能需要更多数据。
+    - id: low_coverage
+      when: mean_coverage < 20
+      level: warning
+      title: 平均覆盖度偏低
+      message: contig 平均覆盖度为 {mean_coverage}x。
+      suggestion: 增加测序深度或调整组装参数；低覆盖会影响重复区解析。
+    - id: small_assembly
+      when: total_length < 1000000
+      level: warning
+      title: 组装总长度偏小
+      message: 组装总长度为 {total_length} bp。
+      suggestion: 与预期基因组大小比较，检查污染、读长过滤与组装日志。
+  disclaimer: Flye 组装质量需结合 BUSCO/QUAST/merqury 与参考比对评估；contig 数不是唯一指标。
+report:
+  include_previews: true
+  preview_rows: 8

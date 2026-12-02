@@ -1,0 +1,71 @@
+schema_version: "1.0"
+id: busco
+name: BUSCO
+version: "5.7.1"
+summary: 基于保守单拷贝直系同源基因评估组装/注释完整性
+homepage: https://busco.ezlab.org/
+license: MIT
+omics: [genomics, transcriptomics]
+stages: [benchmarking, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: busco -i {inputs.assembly} -o {sample} -m {params.mode} -l {params.lineage} -c {params.threads} --out_path {outdir} {flags}
+inputs:
+  - {name: assembly, type: file, format: fasta, required: true}
+params:
+  - {name: lineage, type: string, required: true, description: BUSCO lineage 数据集名}
+  - {name: mode, type: enum, choices: [genome, proteins, transcriptome], default: genome, flag: "-m", exclude_from_flags: true}
+  - {name: threads, type: int, default: 8, flag: "-c", exclude_from_flags: true}
+  - {name: offline, type: bool, default: false, flag: "--offline"}
+  - {name: force, type: bool, default: true, flag: "--force"}
+outputs:
+  - {name: summary, type: file, path: "short_summary*.txt", glob: true}
+results:
+  - {id: summary, path: "short_summary*.txt", format: txt, description: BUSCO 汇总, primary: true}
+metrics:
+  - id: completeness
+    label: 完整度
+    type: percent
+    source: {kind: regex, file: summary, pattern: 'C:([\d.]+)%', group: 1}
+    reference: ">= 90%"
+  - id: single_copy
+    label: 单拷贝比例
+    type: percent
+    source: {kind: regex, file: summary, pattern: 'S:([\d.]+)%', group: 1}
+  - id: duplicated
+    label: 重复比例
+    type: percent
+    source: {kind: regex, file: summary, pattern: 'D:([\d.]+)%', group: 1}
+    reference: "< 10%"
+  - id: fragmented
+    label: 碎片化比例
+    type: percent
+    source: {kind: regex, file: summary, pattern: 'F:([\d.]+)%', group: 1}
+  - id: missing
+    label: 缺失比例
+    type: percent
+    source: {kind: regex, file: summary, pattern: 'M:([\d.]+)%', group: 1}
+interpretation:
+  rules:
+    - id: low_completeness
+      when: completeness < 90
+      level: warning
+      title: 组装/注释完整度偏低
+      message: BUSCO 完整度为 {completeness}%。
+      suggestion: 检查组装连续性、污染、注释完整性与 lineage 选择；低完整度限制下游比较。
+    - id: high_duplication
+      when: duplicated > 10
+      level: warning
+      title: 重复 BUSCO 比例偏高
+      message: 重复比例为 {duplicated}%。
+      suggestion: 评估杂合度、冗余组装与可能的污染；必要时分型或去冗余。
+    - id: high_missing
+      when: missing > 10
+      level: warning
+      title: 缺失 BUSCO 比例偏高
+      message: 缺失比例为 {missing}%。
+      suggestion: 检查组装 gap、碎片化与 lineage 是否适合该物种。
+  disclaimer: BUSCO 完整度基于保守基因集，不能代表全部基因或调控元件；lineage 选择影响结果。
+report:
+  include_previews: false

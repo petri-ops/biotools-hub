@@ -1,0 +1,252 @@
+schema_version: "1.0"
+domain: qc_preprocessing
+tools:
+  - id: fastqc
+    name: FastQC
+    summary: 测序读长质量控制，输出 HTML/文本报告与逐碱基质量统计
+    omics: [genomics, transcriptomics, epigenomics, metagenomics]
+    stages: [qc_preprocessing, benchmarking]
+    type: cli
+    lang: Java
+    license: GPL-3.0
+    home: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+    repo: https://github.com/s-andrews/FastQC
+    install: {bioconda: fastqc, container: quay.io/biocontainers/fastqc}
+    io: {in: [fastq, bam], out: [html, txt, zip]}
+    platforms: [linux, macos, windows]
+    tags: [qc, short-read, nanopore]
+    wrapper: {status: runnable, spec: specs/fastqc.yaml}
+
+  - id: fastp
+    name: fastp
+    summary: 一体化 FASTQ 质控、接头修剪、质量过滤与 HTML/JSON 报告
+    omics: [genomics, transcriptomics, epigenomics, metagenomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/OpenGene/fastp
+    install: {bioconda: fastp, container: quay.io/biocontainers/fastp}
+    io: {in: [fastq], out: [fastq, json, html]}
+    tags: [qc, trimming, adapter]
+    wrapper: {status: runnable, spec: specs/fastp.yaml}
+
+  - id: multiqc
+    name: MultiQC
+    summary: 汇总多个 QC/分析工具日志为统一交互式 HTML 报告
+    omics: [genomics, transcriptomics, epigenomics, proteomics, metabolomics, metagenomics]
+    stages: [qc_preprocessing, reporting, benchmarking]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://multiqc.info/
+    repo: https://github.com/MultiQC/MultiQC
+    install: {bioconda: multiqc, pip: multiqc, container: quay.io/biocontainers/multiqc}
+    io: {in: [txt, json, html, log], out: [html, json, tsv]}
+    tags: [qc, report, aggregation]
+    wrapper: {status: runnable, spec: specs/multiqc.yaml}
+
+  - id: nanoplot
+    name: NanoPlot
+    summary: Oxford Nanopore/PacBio 长读长数据质控与可视化
+    omics: [genomics, transcriptomics]
+    stages: [qc_preprocessing, visualization]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/wdecoster/NanoPlot
+    install: {bioconda: nanoplot, pip: nanoplot}
+    io: {in: [fastq, bam, fasta], out: [html, png, txt]}
+    tags: [qc, long-read, nanopore]
+    wrapper: {status: runnable, spec: specs/nanoplot.yaml}
+
+  - id: seqkit
+    name: SeqKit
+    summary: FASTA/FASTQ 序列工具包，统计、过滤、剪切、转换与抽样
+    omics: [genomics, transcriptomics, metagenomics]
+    stages: [qc_preprocessing, data_acquisition]
+    type: cli
+    lang: Go
+    license: MIT
+    home: https://bioinf.shenwei.me/seqkit/
+    repo: https://github.com/shenwei356/seqkit
+    install: {bioconda: seqkit, container: quay.io/biocontainers/seqkit}
+    io: {in: [fasta, fastq], out: [fasta, fastq, tsv, txt]}
+    platforms: [linux, macos, windows]
+    tags: [fasta, fastq, utility]
+    wrapper: {status: runnable, spec: specs/seqkit.yaml}
+
+  - id: cutadapt
+    name: Cutadapt
+    summary: 去除测序接头、引物与低质量末端，支持双端与多类别接头
+    omics: [genomics, transcriptomics, epigenomics, microbiomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://cutadapt.readthedocs.io/
+    repo: https://github.com/marcelm/cutadapt
+    install: {bioconda: cutadapt, pip: cutadapt}
+    io: {in: [fastq], out: [fastq, json, txt]}
+    tags: [trimming, adapter]
+    wrapper: {status: runnable, spec: specs/cutadapt.yaml}
+
+  - id: trimmomatic
+    name: Trimmomatic
+    summary: 经典双端/单端 FASTQ 质量修剪与接头去除工具
+    omics: [genomics, transcriptomics, epigenomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Java
+    license: GPL-3.0
+    home: https://github.com/usadellab/Trimmomatic
+    install: {bioconda: trimmomatic, container: quay.io/biocontainers/trimmomatic}
+    io: {in: [fastq], out: [fastq, log]}
+    tags: [trimming, short-read]
+    wrapper: catalog_only
+
+  - id: porechop
+    name: Porechop
+    summary: Nanopore 读长接头与嵌合读长去除
+    omics: [genomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/rrwick/Porechop
+    install: {bioconda: porechop, pip: porechop}
+    io: {in: [fastq], out: [fastq, log]}
+    tags: [nanopore, adapter, chimera]
+    maintenance: stable
+
+  - id: nanofilt
+    name: NanoFilt
+    summary: 按长度与质量过滤 Nanopore 读长
+    omics: [genomics, transcriptomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/wdecoster/nanofilt
+    install: {bioconda: nanofilt, pip: nanofilt}
+    io: {in: [fastq], out: [fastq]}
+    tags: [nanopore, filtering]
+    maintenance: stable
+
+  - id: chopper
+    name: Chopper
+    summary: 高效 Nanopore 读长过滤与修剪，NanoFilt 的现代替代
+    omics: [genomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Rust
+    license: MIT
+    home: https://github.com/wdecoster/chopper
+    install: {bioconda: chopper, cargo: chopper}
+    io: {in: [fastq], out: [fastq]}
+    tags: [nanopore, filtering]
+    maturity: emerging
+
+  - id: bbduk
+    name: BBDuk
+    summary: BBTools 中的去接头、质量修剪与污染序列过滤工具
+    omics: [genomics, transcriptomics, metagenomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Java
+    home: https://jgi.doe.gov/data-and-tools/software-tools/bbtools/
+    install: {bioconda: bbmap}
+    io: {in: [fastq, fasta], out: [fastq, fasta, txt]}
+    tags: [trimming, contamination, bbtools]
+
+  - id: fastq_screen
+    name: FastQ Screen
+    summary: 将读长比对到多个参考基因组以识别污染与物种来源
+    omics: [genomics, transcriptomics, metagenomics]
+    stages: [qc_preprocessing, benchmarking]
+    type: cli
+    lang: Perl
+    license: GPL-3.0
+    home: https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/
+    install: {bioconda: fastq-screen}
+    io: {in: [fastq], out: [txt, png, html]}
+    tags: [contamination, qc]
+
+  - id: kneaddata
+    name: KneadData
+    summary: 宏基因组/转录组人源宿主去除与质量过滤流程
+    omics: [metagenomics, microbiomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/biobakery/kneaddata
+    install: {bioconda: kneaddata, pip: kneaddata}
+    io: {in: [fastq], out: [fastq, txt]}
+    tags: [host-depletion, metagenomics, biobakery]
+
+  - id: sortmerna
+    name: SortMeRNA
+    summary: 从 RNA-seq/宏转录组中去除 rRNA 读长
+    omics: [transcriptomics, metagenomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/sortmerna/sortmerna
+    install: {bioconda: sortmerna}
+    io: {in: [fastq, fasta], out: [fastq, fasta, log]}
+    tags: [rrna, depletion]
+
+  - id: rasusa
+    name: Rasusa
+    summary: 按目标覆盖度或读长数量对长读长数据进行随机下采样
+    omics: [genomics, metagenomics]
+    stages: [qc_preprocessing, data_acquisition]
+    type: cli
+    lang: Rust
+    license: MIT
+    home: https://github.com/mbhall88/rasusa
+    install: {bioconda: rasusa, cargo: rasusa}
+    io: {in: [fastq], out: [fastq]}
+    tags: [subsampling, long-read]
+    maturity: emerging
+
+  - id: filtlong
+    name: Filtlong
+    summary: 基于质量与长度的 Nanopore 读长过滤与优先级抽样
+    omics: [genomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/rrwick/Filtlong
+    install: {bioconda: filtlong}
+    io: {in: [fastq], out: [fastq]}
+    tags: [nanopore, filtering]
+
+  - id: pycoqc
+    name: pycoQC
+    summary: 从 Nanopore sequencing_summary.txt 生成交互式质控报告
+    omics: [genomics]
+    stages: [qc_preprocessing, reporting]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/a-slide/pycoQC
+    install: {bioconda: pycoqc, pip: pycoqc}
+    io: {in: [txt], out: [html, json]}
+    tags: [nanopore, qc, report]
+
+  - id: demo_qc
+    name: Demo QC（内置演示）
+    summary: 内置 mock 工具，用于验证统一封装、指标提取与报告生成，不执行真实分析
+    omics: [genomics]
+    stages: [qc_preprocessing]
+    type: cli
+    lang: Python
+    license: MIT
+    io: {in: [fastq], out: [json, html]}
+    tags: [demo, mock, qc]
+    wrapper: {status: runnable, spec: specs/demo_qc.yaml}
+    review_status: curated

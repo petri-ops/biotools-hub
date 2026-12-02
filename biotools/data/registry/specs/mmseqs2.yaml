@@ -1,0 +1,50 @@
+schema_version: "1.0"
+id: mmseqs2
+name: MMseqs2
+version: "15-6f452"
+summary: 超快序列搜索与聚类；本封装运行 easy-search 输出 m8 比对表
+homepage: https://github.com/soedinglab/MMseqs2
+license: GPL-3.0
+omics: [metagenomics, genomics, proteomics]
+stages: [functional_analysis, alignment_assembly, benchmarking]
+tool_type: cli
+execution:
+  mode: command
+  command: mmseqs easy-search {inputs.query} {inputs.target} {outputs.m8} {outdir}/tmp --threads {params.threads} {flags}
+inputs:
+  - {name: query, type: file, format: fasta, required: true}
+  - {name: target, type: file, format: fasta, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "--threads", exclude_from_flags: true}
+  - {name: sensitivity, type: float, default: 5.7, flag: "-s"}
+  - {name: evalue, type: float, default: 1e-3, flag: "-e"}
+  - {name: max_seqs, type: int, default: 300, flag: "--max-seqs"}
+outputs:
+  - {name: m8, type: file, path: "{sample}.mmseqs.m8"}
+  - {name: tmp, type: dir, path: "tmp"}
+results:
+  - {id: m8, path: "{sample}.mmseqs.m8", format: tsv, description: m8 比对表, primary: true, preview: true}
+metrics:
+  - id: hits
+    label: 比对命中数
+    type: int
+    source: {kind: table, file: m8, aggregate: count}
+    reference: ">= 1"
+interpretation:
+  rules:
+    - id: no_hits
+      when: hits < 1
+      level: warning
+      title: 未找到序列命中
+      message: MMseqs2 没有返回比对命中。
+      suggestion: 检查查询/目标格式、数据库索引、灵敏度与 E 值阈值。
+    - id: many_hits
+      when: hits > 1000000
+      level: info
+      title: 命中数很多
+      message: 共 {hits} 条命中。
+      suggestion: 按 query 聚合最佳命中并设定 identity/coverage 阈值以减少冗余。
+  disclaimer: m8 命中数不等于功能注释；需结合 identity、coverage、E 值与数据库注释。
+report:
+  include_previews: true
+  preview_rows: 8

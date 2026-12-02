@@ -1,0 +1,60 @@
+schema_version: "1.0"
+id: multiqc
+name: MultiQC
+version: "1.21"
+summary: 汇总多个 QC/分析工具日志为统一交互式 HTML 报告
+homepage: https://multiqc.info/
+license: GPL-3.0
+omics: [genomics, transcriptomics, epigenomics, proteomics, metabolomics, metagenomics]
+stages: [qc_preprocessing, reporting, benchmarking]
+tool_type: cli
+execution:
+  mode: command
+  command: multiqc {inputs.analysis_dir} -o {outdir} -n {params.filename} {flags}
+inputs:
+  - {name: analysis_dir, type: dir, required: true, description: 待汇总的分析结果目录}
+params:
+  - {name: filename, type: string, default: multiqc_report.html, flag: "-n", exclude_from_flags: true}
+  - {name: title, type: string, default: null, flag: "--title", description: 报告标题}
+  - {name: force, type: bool, default: true, flag: "--force", description: 覆盖已有报告}
+  - {name: ignore_samples, type: string, default: null, flag: "--ignore-samples", description: 忽略样本模式}
+outputs:
+  - {name: html, type: file, path: "{params.filename}"}
+  - {name: data_json, type: file, path: "multiqc_data/multiqc_data.json"}
+  - {name: general_stats, type: file, path: "multiqc_data/multiqc_general_stats.txt"}
+results:
+  - {id: html, path: "{params.filename}", format: html, description: 汇总 HTML 报告, primary: true}
+  - {id: data_json, path: "multiqc_data/multiqc_data.json", format: json, description: MultiQC 原始数据}
+  - {id: general_stats, path: "multiqc_data/multiqc_general_stats.txt", format: tsv, description: 通用统计表}
+metrics:
+  - id: samples
+    label: 纳入样本数
+    type: int
+    source: {kind: table, file: general_stats, aggregate: count}
+    reference: ">= 1"
+  - id: modules
+    label: 检测到的模块数
+    type: int
+    source: {kind: json_count, file: data_json, path: report_data.report_general_stats_data}
+    reference: ">= 1"
+  - id: plot_groups
+    label: 图表组数
+    type: int
+    source: {kind: json_count, file: data_json, path: report_data.report_plot_data}
+interpretation:
+  rules:
+    - id: no_samples
+      when: samples < 1
+      level: critical
+      title: 未汇总到样本
+      message: MultiQC 未在输入目录中找到可汇总的样本级结果。
+      suggestion: 确认上游工具日志已生成，并使用 `-o` 指向正确的分析目录。
+    - id: few_modules
+      when: modules < 1
+      level: warning
+      title: 未检测到通用统计模块
+      message: 仅检测到 {modules} 个模块，可能缺少关键 QC 工具日志。
+      suggestion: 检查 FastQC/fastp/比对/定量等步骤是否都输出了 MultiQC 可识别文件。
+  disclaimer: MultiQC 只负责聚合，阈值解释应回到各上游工具与实验设计。
+report:
+  include_previews: false

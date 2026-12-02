@@ -1,0 +1,149 @@
+schema_version: "1.0"
+domain: phylogenomics
+tools:
+  - id: mafft
+    name: MAFFT
+    summary: 快速多序列比对，支持自动策略与大规模序列集
+    omics: [phylogenomics, genomics, microbiomics]
+    stages: [alignment_assembly, phylogenetic_analysis]
+    type: cli
+    lang: C
+    license: BSD-3-Clause
+    home: https://mafft.cbrc.jp/alignment/software/
+    install: {bioconda: mafft, container: quay.io/biocontainers/mafft}
+    io: {in: [fasta], out: [fasta, aln]}
+    tags: [msa, alignment, phylogeny]
+    wrapper: {status: runnable, spec: specs/mafft.yaml}
+
+  - id: iqtree2
+    name: IQ-TREE 2
+    summary: 最大似然系统发育树推断，支持模型选择、bootstrap 与分区分析
+    omics: [phylogenomics, genomics, microbiomics]
+    stages: [phylogenetic_analysis, statistical_testing, benchmarking]
+    type: cli
+    lang: C++
+    license: GPL-2.0
+    home: http://www.iqtree.org/
+    repo: https://github.com/iqtree/iqtree2
+    install: {bioconda: iqtree2, container: quay.io/biocontainers/iqtree}
+    io: {in: [aln, fasta, partition], out: [treefile, iqtree, txt]}
+    tags: [phylogeny, maximum-likelihood, bootstrap]
+    wrapper: {status: runnable, spec: specs/iqtree2.yaml}
+
+  - id: fasttree
+    name: FastTree
+    summary: 近似最大似然树推断，适合大规模比对
+    omics: [phylogenomics, microbiomics]
+    stages: [phylogenetic_analysis]
+    type: cli
+    lang: C
+    license: GPL-2.0
+    home: http://www.microbesonline.org/fasttree/
+    install: {bioconda: fasttree}
+    io: {in: [aln, fasta], out: [treefile, txt]}
+    tags: [phylogeny, approximate, large-scale]
+
+  - id: raxml-ng
+    name: RAxML-NG
+    summary: 最大似然树推断与 bootstrap 分析，RAxML 的现代实现
+    omics: [phylogenomics]
+    stages: [phylogenetic_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/amkozlov/raxml-ng
+    install: {bioconda: raxml-ng}
+    io: {in: [aln, fasta, partition], out: [treefile, txt, log]}
+    tags: [phylogeny, maximum-likelihood, bootstrap]
+
+  - id: trimal
+    name: trimAl
+    summary: 多序列比对的自动修剪与质量过滤
+    omics: [phylogenomics]
+    stages: [alignment_assembly, qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/inab/trimal
+    install: {bioconda: trimal}
+    io: {in: [aln, fasta], out: [aln, fasta, txt]}
+    tags: [msa, trimming, phylogeny]
+
+  - id: orthofinder
+    name: OrthoFinder
+    summary: 直系同源群推断、物种树构建与比较基因组分析
+    omics: [phylogenomics, genomics]
+    stages: [phylogenetic_analysis, integration, functional_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/davidemms/OrthoFinder
+    install: {bioconda: orthofinder, pip: orthofinder}
+    io: {in: [faa, fasta], out: [tsv, tree, txt]}
+    tags: [ortholog, comparative-genomics, species-tree]
+    wrapper: {status: runnable, spec: specs/orthofinder.yaml}
+
+  - id: panaroo
+    name: Panaroo
+    summary: 细菌泛基因组构建、基因存在缺失与核心基因组分析
+    omics: [phylogenomics, microbiomics]
+    stages: [integration, phylogenetic_analysis, functional_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/gtonkinhill/panaroo
+    install: {bioconda: panaroo, pip: panaroo}
+    io: {in: [gff, fasta], out: [csv, tsv, tree]}
+    tags: [pangenome, bacteria, core-genome]
+
+  - id: roary
+    name: Roary
+    summary: 细菌泛基因组快速构建与核心基因比对
+    omics: [phylogenomics, microbiomics]
+    stages: [integration, phylogenetic_analysis]
+    type: cli
+    lang: Perl
+    license: GPL-3.0
+    home: https://sanger-pathogens.github.io/Roary/
+    install: {bioconda: roary}
+    io: {in: [gff], out: [csv, tsv, aln]}
+    tags: [pangenome, bacteria, comparative]
+
+  - id: treetime
+    name: TreeTime
+    summary: 时间标定系统发育、祖先状态重建与分子钟分析
+    omics: [phylogenomics, microbiomics]
+    stages: [phylogenetic_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/neherlab/treetime
+    install: {bioconda: treetime, pip: treetime}
+    io: {in: [treefile, metadata, aln], out: [treefile, csv, json]}
+    tags: [molecular-clock, ancestral-state, outbreak]
+
+  - id: beast2
+    name: BEAST 2
+    summary: 贝叶斯系统发育与分歧时间推断框架
+    omics: [phylogenomics]
+    stages: [phylogenetic_analysis, statistical_testing]
+    type: cli
+    lang: Java
+    license: LGPL-3.0
+    home: https://www.beast2.org/
+    install: {bioconda: beast2}
+    io: {in: [xml, aln, treefile], out: [treefile, log, txt]}
+    tags: [bayesian, molecular-clock, phylodynamics]
+
+  - id: hyphy
+    name: HyPhy
+    summary: 分子进化假设检验、选择压力与系统发育比较方法
+    omics: [phylogenomics]
+    stages: [phylogenetic_analysis, statistical_testing]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://www.hyphy.org/
+    install: {bioconda: hyphy}
+    io: {in: [aln, treefile, json], out: [json, txt, csv]}
+    tags: [selection, molecular-evolution, phylogeny]

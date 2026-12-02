@@ -1,0 +1,87 @@
+schema_version: "1.0"
+id: bwa
+name: BWA
+version: "0.7.18"
+summary: Burrows-Wheeler 短读长比对，输出排序 BAM 与 flagstat 质控指标
+homepage: https://github.com/lh3/bwa
+license: GPL-3.0
+omics: [genomics, clinical_genomics, population_genomics]
+stages: [alignment_assembly]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    bwa mem -t {params.threads} {flags} {inputs.reference} {inputs.r1} {q:inputs.r2}
+    | samtools sort -@ {params.threads} -o {outputs.bam} -
+  post_commands:
+    - samtools index {outputs.bam}
+    - samtools flagstat {outputs.bam} > {outdir}/flagstat.txt
+inputs:
+  - {name: reference, type: file, format: fasta, required: true, description: 已建立 BWA 索引的参考基因组}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: read_group, type: string, default: null, flag: "-R", description: read group 字符串}
+  - {name: mark_shorter_splits, type: bool, default: false, flag: "-M", description: 标记 shorter split hits}
+outputs:
+  - {name: bam, type: file, path: "{sample}.sorted.bam"}
+  - {name: bai, type: file, path: "{sample}.sorted.bam.bai"}
+  - {name: flagstat, type: file, path: "flagstat.txt"}
+results:
+  - {id: bam, path: "{sample}.sorted.bam", format: bam, description: 排序后的比对文件, primary: true}
+  - {id: bai, path: "{sample}.sorted.bam.bai", format: bai, description: BAM 索引}
+  - {id: flagstat, path: "flagstat.txt", format: txt, description: 比对统计}
+metrics:
+  - id: total_reads
+    label: 总 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) in total', group: 1}
+    reference: ">= 1,000,000"
+  - id: mapped_reads
+    label: 已比对 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) mapped', group: 1}
+  - id: mapping_rate
+    label: 比对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) mapped \(([\d.]+)%', group: 3}
+    reference: ">= 90%"
+  - id: properly_paired_rate
+    label: 正确配对率
+    type: percent
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) properly paired \(([\d.]+)%', group: 3}
+    reference: ">= 80%"
+  - id: duplicates
+    label: 重复 reads
+    type: int
+    source: {kind: regex, file: flagstat, pattern: '^(\d+) \+ (\d+) duplicates', group: 1}
+interpretation:
+  rules:
+    - id: low_mapping
+      when: mapping_rate < 90
+      level: warning
+      title: 比对率偏低
+      message: 比对率为 {mapping_rate}%，低于 90%。
+      suggestion: 检查参考基因组版本、污染/宿主比例、接头与测序质量。
+    - id: low_paired
+      when: properly_paired_rate < 80
+      level: warning
+      title: 正确配对率偏低
+      message: 正确配对率为 {properly_paired_rate}%。
+      suggestion: 评估建库片段大小、双端读长与修剪参数。
+    - id: low_depth
+      when: total_reads < 1000000
+      level: warning
+      title: 比对深度偏低
+      message: 总 reads 仅 {total_reads}。
+      suggestion: 确认目标覆盖度；低深度会降低变异检测灵敏度。
+    - id: high_duplicates
+      when: duplicates > total_reads * 0.5
+      level: warning
+      title: 重复率偏高
+      message: 重复 reads {duplicates}，超过总量的 50%。
+      suggestion: 评估文库复杂度与 PCR 循环数；低复杂度样本需谨慎解释。
+  disclaimer: flagstat 只统计比对层面指标，不包含覆盖均一性、插入片段分布与变异质量。
+report:
+  include_previews: false

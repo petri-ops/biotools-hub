@@ -1,0 +1,390 @@
+schema_version: "1.0"
+domain: singlecell
+tools:
+  - id: cellranger
+    name: Cell Ranger
+    summary: 10x Genomics 官方单细胞/单核 RNA-seq 比对、计数与质控流程
+    omics: [single_cell, transcriptomics]
+    stages: [quantification, qc_preprocessing, reporting]
+    type: workflow
+    lang: C++/Python
+    license: Custom
+    home: https://www.10xgenomics.com/support/software/cell-ranger
+    install: {url: https://www.10xgenomics.com/support/software/cell-ranger/downloads, container: docker.io/10xgenomics/cellranger}
+    io: {in: [fastq, fasta, gtf], out: [h5, mtx, csv, html]}
+    tags: [10x, scrna-seq, quantification]
+    wrapper: {status: runnable, spec: specs/cellranger.yaml}
+
+  - id: cellranger-atac
+    name: Cell Ranger ATAC
+    summary: 10x Genomics 单细胞 ATAC-seq 比对、peak calling 与质控流程
+    omics: [single_cell, epigenomics]
+    stages: [quantification, epigenomic_analysis]
+    type: workflow
+    lang: C++/Python
+    license: Custom
+    home: https://www.10xgenomics.com/support/software/cell-ranger-atac
+    install: {url: https://www.10xgenomics.com/support/software/cell-ranger-atac/downloads}
+    io: {in: [fastq, fasta, gtf], out: [fragments, h5, csv, html]}
+    tags: [10x, scatac-seq, chromatin]
+
+  - id: starsolo
+    name: STARsolo
+    summary: STAR 内置的单细胞 RNA-seq 定量模块，支持 10x/BD 等多种 barcode 方案
+    omics: [single_cell, transcriptomics]
+    stages: [quantification, qc_preprocessing]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/alexdobin/STAR/blob/master/docs/STARsolo.md
+    install: {bioconda: star}
+    io: {in: [fastq, fasta, gtf, whitelist], out: [mtx, tsv, bam]}
+    tags: [scrna-seq, starsolo, barcode]
+    wrapper: {status: runnable, spec: specs/starsolo.yaml}
+
+  - id: alevin-fry
+    name: alevin-fry
+    summary: 快速、轻量的单细胞定量工具，支持 splici/spliced 索引
+    omics: [single_cell, transcriptomics]
+    stages: [quantification]
+    type: cli
+    lang: Rust
+    license: BSD-3-Clause
+    home: https://github.com/COMBINE-lab/alevin-fry
+    install: {bioconda: alevin-fry}
+    io: {in: [fastq, fasta, gtf], out: [mtx, json, tsv]}
+    tags: [scrna-seq, quantification, rust]
+
+  - id: kb-python
+    name: kb-python
+    summary: kallisto|bustools 单细胞定量流程，支持 10x 与多模态
+    omics: [single_cell, transcriptomics]
+    stages: [quantification]
+    type: cli
+    lang: Python
+    license: BSD-2-Clause
+    home: https://github.com/pachterlab/kb_python
+    install: {pip: kb-python, bioconda: kb-python}
+    io: {in: [fastq, fasta, gtf], out: [h5ad, mtx, json]}
+    tags: [scrna-seq, kallisto, bustools]
+
+  - id: scanpy
+    name: Scanpy
+    summary: Python 单细胞分析生态核心，覆盖 QC、整合、聚类、注释与可视化
+    omics: [single_cell, transcriptomics, spatial]
+    stages: [singlecell_analysis, integration, differential_analysis, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://scanpy.readthedocs.io/
+    repo: https://github.com/scverse/scanpy
+    install: {pip: scanpy, bioconda: scanpy}
+    io: {in: [h5ad, mtx, csv, loom], out: [h5ad, csv, png, pdf]}
+    tags: [scrna-seq, clustering, umap, scverse]
+    wrapper: {status: runnable, spec: specs/scanpy.yaml}
+
+  - id: anndata
+    name: AnnData
+    summary: 单细胞数据矩阵与注释的标准容器，支持 h5ad 与视图/拼接
+    omics: [single_cell, spatial, multiomics]
+    stages: [data_acquisition, integration, singlecell_analysis]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://anndata.readthedocs.io/
+    repo: https://github.com/scverse/anndata
+    install: {pip: anndata, bioconda: anndata}
+    io: {in: [h5ad, mtx, csv, loom], out: [h5ad, zarr]}
+    tags: [data-structure, scverse, h5ad]
+
+  - id: seurat
+    name: Seurat
+    summary: R 单细胞分析生态核心，覆盖质控、整合、聚类、注释与空间分析
+    omics: [single_cell, spatial, transcriptomics]
+    stages: [singlecell_analysis, integration, differential_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://satijalab.org/seurat/
+    install: {conda: r-seurat}
+    io: {in: [h5, mtx, rds, h5ad], out: [rds, csv, png, pdf]}
+    tags: [scrna-seq, integration, clustering]
+
+  - id: scater
+    name: scater
+    summary: 单细胞数据质控、归一化与降维可视化的 Bioconductor 工具
+    omics: [single_cell]
+    stages: [qc_preprocessing, singlecell_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/scater/
+    install: {conda: bioconductor-scater}
+    io: {in: [sce, mtx, csv], out: [rds, png, pdf]}
+    tags: [scrna-seq, qc, bioconductor]
+
+  - id: scran
+    name: scran
+    summary: 单细胞差异表达、归一化与细胞周期/基因集评分的 Bioconductor 工具
+    omics: [single_cell]
+    stages: [singlecell_analysis, differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/scran/
+    install: {conda: bioconductor-scran}
+    io: {in: [sce, mtx], out: [rds, csv, png]}
+    tags: [scrna-seq, normalization, bioconductor]
+
+  - id: harmony
+    name: Harmony
+    summary: 快速单细胞数据批次整合与降维对齐
+    omics: [single_cell, multiomics]
+    stages: [integration]
+    type: library
+    lang: R/Python
+    license: GPL-3.0
+    home: https://github.com/immunogenomics/harmony
+    install: {conda: r-harmony, pip: harmonypy}
+    io: {in: [rds, h5ad, csv], out: [rds, h5ad, csv]}
+    tags: [integration, batch-correction, pca]
+
+  - id: scvi-tools
+    name: scvi-tools
+    summary: 基于变分推断的单细胞与空间组学概率建模工具箱
+    omics: [single_cell, spatial, multiomics]
+    stages: [integration, ml_modeling, differential_analysis]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://scvi-tools.org/
+    repo: https://github.com/scverse/scvi-tools
+    install: {pip: scvi-tools, bioconda: scvi-tools}
+    io: {in: [h5ad, mtx], out: [h5ad, csv, png]}
+    tags: [deep-learning, integration, probabilistic]
+
+  - id: celltypist
+    name: CellTypist
+    summary: 基于逻辑回归的自动化细胞类型注释与标签迁移
+    omics: [single_cell, immunomics]
+    stages: [singlecell_analysis, interpretation]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://www.celltypist.org/
+    repo: https://github.com/Teichlab/celltypist
+    install: {pip: celltypist}
+    io: {in: [h5ad, csv], out: [h5ad, csv]}
+    tags: [annotation, cell-type, machine-learning]
+
+  - id: singler
+    name: SingleR
+    summary: 基于参考表达谱相关性的单细胞类型注释
+    omics: [single_cell, immunomics]
+    stages: [singlecell_analysis, interpretation]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/SingleR/
+    install: {conda: bioconductor-singler}
+    io: {in: [sce, rds, csv], out: [rds, csv, png]}
+    tags: [annotation, reference-based]
+
+  - id: azimuth
+    name: Azimuth
+    summary: 基于 Seurat 的参考映射与自动细胞注释框架
+    omics: [single_cell]
+    stages: [singlecell_analysis, interpretation]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://satijalab.org/azimuth/
+    install: {conda: r-azimuth}
+    io: {in: [rds, h5, h5ad], out: [rds, csv, png]}
+    tags: [annotation, reference-mapping, seurat]
+
+  - id: doubletfinder
+    name: DoubletFinder
+    summary: 基于人工模拟双细胞的单细胞双细胞识别
+    omics: [single_cell]
+    stages: [qc_preprocessing, singlecell_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/chris-mcginnis-ucsf/DoubletFinder
+    install: {conda: r-doubletfinder}
+    io: {in: [rds, csv], out: [rds, csv, png]}
+    tags: [doublet, qc, seurat]
+
+  - id: scdblfinder
+    name: scDblFinder
+    summary: 快速单细胞双细胞检测，支持多种建库方案
+    omics: [single_cell, multiomics]
+    stages: [qc_preprocessing, singlecell_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/scDblFinder/
+    install: {conda: bioconductor-scdblfinder}
+    io: {in: [sce, rds, mtx], out: [rds, csv, png]}
+    tags: [doublet, qc, bioconductor]
+
+  - id: scrublet
+    name: Scrublet
+    summary: 基于模拟双细胞的 Python 单细胞双细胞检测
+    omics: [single_cell]
+    stages: [qc_preprocessing]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/swolock/scrublet
+    install: {pip: scrublet}
+    io: {in: [h5ad, mtx], out: [h5ad, csv, png]}
+    tags: [doublet, qc]
+
+  - id: soupx
+    name: SoupX
+    summary: 从 10x 数据中估计并去除环境 RNA 污染
+    omics: [single_cell]
+    stages: [qc_preprocessing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/constantAmateur/SoupX
+    install: {conda: r-soupx}
+    io: {in: [rds, mtx, h5], out: [rds, csv, png]}
+    tags: [ambient-rna, contamination, 10x]
+
+  - id: decontx
+    name: DecontX
+    summary: 贝叶斯方法估计并去除单细胞数据中的污染
+    omics: [single_cell, metagenomics]
+    stages: [qc_preprocessing]
+    type: library
+    lang: R
+    license: MIT
+    home: https://bioconductor.org/packages/decontX/
+    install: {conda: bioconductor-decontx}
+    io: {in: [sce, mtx], out: [rds, csv, png]}
+    tags: [contamination, bayesian, celda]
+
+  - id: emptydrops
+    name: EmptyDrops
+    summary: 基于空液滴背景分布的细胞 barcode 判定
+    omics: [single_cell]
+    stages: [qc_preprocessing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/DropletUtils/
+    install: {conda: bioconductor-dropletutils}
+    io: {in: [mtx, barcodes, features], out: [rds, csv, txt]}
+    tags: [cell-calling, droplet, 10x]
+
+  - id: monocle3
+    name: Monocle 3
+    summary: 单细胞轨迹推断、伪时间与差异表达分析
+    omics: [single_cell]
+    stages: [singlecell_analysis, differential_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://cole-trapnell-lab.github.io/monocle3/
+    install: {conda: r-monocle3}
+    io: {in: [rds, mtx, csv], out: [rds, csv, png]}
+    tags: [trajectory, pseudotime, single-cell]
+
+  - id: slingshot
+    name: Slingshot
+    summary: 基于聚类图的单细胞轨迹与谱系推断
+    omics: [single_cell]
+    stages: [singlecell_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/slingshot/
+    install: {conda: bioconductor-slingshot}
+    io: {in: [sce, rds, csv], out: [rds, csv, png]}
+    tags: [trajectory, lineage, bioconductor]
+
+  - id: scvelo
+    name: scVelo
+    summary: 基于 RNA 速率的单细胞动力学与轨迹推断
+    omics: [single_cell, transcriptomics]
+    stages: [singlecell_analysis, ml_modeling, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://scvelo.readthedocs.io/
+    repo: https://github.com/theislab/scvelo
+    install: {pip: scvelo}
+    io: {in: [h5ad, loom], out: [h5ad, csv, png]}
+    tags: [rna-velocity, dynamics, trajectory]
+
+  - id: velocyto
+    name: Velocyto
+    summary: 从 RNA-seq/单细胞数据中提取剪接/未剪接 RNA 速率信息
+    omics: [single_cell, transcriptomics]
+    stages: [quantification, singlecell_analysis]
+    type: cli
+    lang: Python
+    license: BSD-2-Clause
+    home: https://velocyto.org/
+    repo: https://github.com/velocyto-team/velocyto.py
+    install: {pip: velocyto, bioconda: velocyto}
+    io: {in: [bam, gtf, fasta], out: [loom, h5ad]}
+    tags: [rna-velocity, splicing, loom]
+
+  - id: cellrank
+    name: CellRank
+    summary: 基于 Markov 链的单细胞命运推断与状态转移分析
+    omics: [single_cell]
+    stages: [singlecell_analysis, ml_modeling, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://cellrank.readthedocs.io/
+    repo: https://github.com/scverse/cellrank
+    install: {pip: cellrank}
+    io: {in: [h5ad], out: [h5ad, csv, png]}
+    tags: [fate-mapping, markov, single-cell]
+
+  - id: infercnv
+    name: inferCNV
+    summary: 从单细胞转录组推断肿瘤细胞拷贝数变异
+    omics: [single_cell, clinical_genomics]
+    stages: [cnv_sv_analysis, singlecell_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/broadinstitute/inferCNV
+    install: {conda: bioconductor-infercnv}
+    io: {in: [rds, mtx, csv], out: [pdf, txt, rds]}
+    tags: [cnv, tumor, single-cell]
+
+  - id: copykat
+    name: CopyKAT
+    summary: 基于单细胞表达谱的肿瘤细胞与拷贝数推断
+    omics: [single_cell, clinical_genomics]
+    stages: [cnv_sv_analysis, singlecell_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/navinlabcode/copykat
+    install: {conda: r-copykat}
+    io: {in: [mtx, csv, rds], out: [rds, csv, pdf]}
+    tags: [cnv, tumor, single-cell]
+
+  - id: numbat
+    name: Numbat
+    summary: 利用等位基因表达与连锁不平衡推断单细胞拷贝数与克隆结构
+    omics: [single_cell, clinical_genomics]
+    stages: [cnv_sv_analysis, singlecell_analysis]
+    type: library
+    lang: R
+    license: MIT
+    home: https://github.com/kharchenkolab/numbat
+    install: {conda: r-numbat}
+    io: {in: [bam, vcf, h5ad], out: [csv, rds, png]}
+    tags: [cnv, clone, allele-specific]
+    maturity: emerging

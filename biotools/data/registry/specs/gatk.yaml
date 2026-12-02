@@ -1,0 +1,55 @@
+schema_version: "1.0"
+id: gatk
+name: GATK HaplotypeCaller
+version: "4.6.0"
+summary: GATK germline 变异检测，输出 VCF 与变异计数
+homepage: https://gatk.broadinstitute.org/
+license: Apache-2.0
+omics: [genomics, clinical_genomics]
+stages: [variant_calling]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    gatk --java-options "-Xmx{params.heap}g" HaplotypeCaller
+    -R {inputs.reference} -I {inputs.bam} -O {outputs.vcf}
+    --native-pair-hmm-threads {params.threads} {flags}
+  post_commands:
+    - grep -vc '^#' {outputs.vcf} > {outdir}/variant_count.txt
+inputs:
+  - {name: reference, type: file, format: fasta, required: true, description: 参考基因组（需 .fai 与 .dict）}
+  - {name: bam, type: file, format: bam, required: true, description: 排序并去重后的 BAM}
+params:
+  - {name: threads, type: int, default: 4, flag: "--native-pair-hmm-threads", exclude_from_flags: true}
+  - {name: heap, type: int, default: 8, flag: "-Xmx", exclude_from_flags: true, description: Java 堆大小（GB）}
+  - {name: stand_call_conf, type: float, default: 30.0, flag: "--stand-call-conf"}
+  - {name: emit_ref_confidence, type: enum, choices: [NONE, BP_RESOLUTION, GVCF], default: NONE, flag: "--emit-ref-confidence"}
+outputs:
+  - {name: vcf, type: file, path: "{sample}.hc.vcf"}
+  - {name: count, type: file, path: "variant_count.txt"}
+results:
+  - {id: vcf, path: "{sample}.hc.vcf", format: vcf, description: HaplotypeCaller VCF, primary: true}
+  - {id: count, path: "variant_count.txt", format: txt, description: 变异位点数}
+metrics:
+  - id: variants
+    label: 变异位点数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 1"
+interpretation:
+  rules:
+    - id: no_variants
+      when: variants < 1
+      level: warning
+      title: 未检出变异
+      message: HaplotypeCaller 未输出任何变异位点。
+      suggestion: 检查参考版本、BAM 比对率、覆盖度与 `--stand-call-conf`；必要时查看 GVCF。
+    - id: too_many_variants
+      when: variants > 5000000
+      level: warning
+      title: 变异数量异常偏多
+      message: 检出 {variants} 个变异位点，超过 5,000,000。
+      suggestion: 检查样本污染、重复序列、比对质量与参考版本是否匹配。
+  disclaimer: 变异数量不是质量结论；必须结合覆盖度、等位基因平衡、dbSNP/gnomAD 频率与正交验证。
+report:
+  include_previews: false

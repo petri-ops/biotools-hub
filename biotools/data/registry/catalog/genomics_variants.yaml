@@ -1,0 +1,481 @@
+schema_version: "1.0"
+domain: genomics_variants
+tools:
+  - id: bwa
+    name: BWA
+    summary: Burrows-Wheeler 短读长比对器，DNA-seq 比对的事实标准之一
+    omics: [genomics, clinical_genomics, population_genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C
+    license: GPL-3.0
+    home: https://github.com/lh3/bwa
+    install: {bioconda: bwa, container: quay.io/biocontainers/bwa}
+    io: {in: [fastq, fasta], out: [sam, bam]}
+    tags: [short-read, alignment]
+    wrapper: {status: runnable, spec: specs/bwa.yaml}
+
+  - id: bwa-mem2
+    name: BWA-MEM2
+    summary: BWA-MEM 的加速实现，兼容命令行并显著缩短比对时间
+    omics: [genomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/bwa-mem2/bwa-mem2
+    install: {bioconda: bwa-mem2}
+    io: {in: [fastq, fasta], out: [sam, bam]}
+    tags: [short-read, alignment, accelerated]
+    maturity: established
+
+  - id: bowtie2
+    name: Bowtie 2
+    summary: 短读长比对器，适合较长短读长与已有 Bowtie 生态的流程
+    omics: [genomics, transcriptomics, epigenomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://bowtie-bio.sourceforge.net/bowtie2/
+    install: {bioconda: bowtie2}
+    io: {in: [fastq, fasta], out: [sam, bam]}
+    tags: [short-read, alignment]
+
+  - id: minimap2
+    name: Minimap2
+    summary: 长读长与 spliced 比对器，Nanopore/PacBio/HiFi 分析核心工具
+    omics: [genomics, transcriptomics]
+    stages: [alignment_assembly, quantification]
+    type: cli
+    lang: C
+    license: MIT
+    home: https://github.com/lh3/minimap2
+    install: {bioconda: minimap2, container: quay.io/biocontainers/minimap2}
+    io: {in: [fastq, fasta], out: [sam, bam, paf]}
+    tags: [long-read, alignment, splice]
+    wrapper: {status: runnable, spec: specs/minimap2.yaml}
+
+  - id: samtools
+    name: SAMtools
+    summary: SAM/BAM/CRAM 处理工具集；本封装提供 flagstat 质控指标
+    omics: [genomics, transcriptomics, epigenomics, metagenomics]
+    stages: [alignment_assembly, qc_preprocessing, benchmarking]
+    type: cli
+    lang: C
+    license: MIT
+    home: https://www.htslib.org/
+    repo: https://github.com/samtools/samtools
+    install: {bioconda: samtools, container: quay.io/biocontainers/samtools}
+    io: {in: [bam, cram, sam], out: [txt, bam, cram, vcf]}
+    tags: [bam, htslib, qc]
+    wrapper: {status: runnable, spec: specs/samtools.yaml}
+
+  - id: bedtools
+    name: BEDTools
+    summary: 基因组区间运算工具集，覆盖 intersect、merge、coverage 等
+    omics: [genomics, epigenomics, transcriptomics]
+    stages: [alignment_assembly, epigenomic_analysis, variant_annotation]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://bedtools.readthedocs.io/
+    repo: https://github.com/arq5x/bedtools2
+    install: {bioconda: bedtools, container: quay.io/biocontainers/bedtools}
+    io: {in: [bed, bam, vcf, gff], out: [bed, tsv]}
+    tags: [interval, genomic-features]
+    wrapper: {status: runnable, spec: specs/bedtools.yaml}
+
+  - id: bcftools
+    name: BCFtools
+    summary: VCF/BCF 变异处理工具集，支持 mpileup/call、过滤、统计与注释
+    omics: [genomics, clinical_genomics, population_genomics]
+    stages: [variant_calling, variant_annotation, qc_preprocessing]
+    type: cli
+    lang: C
+    license: MIT
+    home: https://samtools.github.io/bcftools/
+    repo: https://github.com/samtools/bcftools
+    install: {bioconda: bcftools, container: quay.io/biocontainers/bcftools}
+    io: {in: [bam, vcf, bcf, fasta], out: [vcf, bcf, txt, tsv]}
+    tags: [vcf, variant, htslib]
+    wrapper: {status: runnable, spec: specs/bcftools.yaml}
+
+  - id: gatk
+    name: GATK
+    summary: Broad 基因组分析工具包，HaplotypeCaller 等变异检测流程的行业标准
+    omics: [genomics, clinical_genomics]
+    stages: [variant_calling, qc_preprocessing]
+    type: cli
+    lang: Java
+    license: Apache-2.0
+    home: https://gatk.broadinstitute.org/
+    repo: https://github.com/broadinstitute/gatk
+    install: {bioconda: gatk4, container: broadinstitute/gatk}
+    io: {in: [bam, fasta, vcf], out: [vcf, bam, txt]}
+    tags: [variant, best-practices, broad]
+    wrapper: {status: runnable, spec: specs/gatk.yaml}
+
+  - id: freebayes
+    name: FreeBayes
+    summary: 贝叶斯单体型变异检测器，适合多样本与无参考面板场景
+    omics: [genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/freebayes/freebayes
+    install: {bioconda: freebayes}
+    io: {in: [bam, fasta], out: [vcf]}
+    tags: [variant, bayesian]
+
+  - id: deepvariant
+    name: DeepVariant
+    summary: 基于深度学习的 germline 变异检测器，Google 开源
+    omics: [genomics, clinical_genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://github.com/google/deepvariant
+    install: {bioconda: deepvariant, container: google/deepvariant}
+    io: {in: [bam, fasta], out: [vcf, gvcf]}
+    tags: [deep-learning, variant, germline]
+    maturity: established
+
+  - id: strelka2
+    name: Strelka2
+    summary: 快速准确的 germline 与 somatic 小变异检测器
+    omics: [genomics, clinical_genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/Illumina/strelka
+    install: {bioconda: strelka}
+    io: {in: [bam, fasta], out: [vcf]}
+    tags: [variant, somatic, germline]
+
+  - id: varscan2
+    name: VarScan 2
+    summary: 基于深度与等位频率的 somatic/germline 变异与 CNV 检测
+    omics: [genomics, clinical_genomics]
+    stages: [variant_calling, cnv_sv_analysis]
+    type: cli
+    lang: Java
+    license: GPL-3.0
+    home: https://github.com/dkoboldt/varscan
+    install: {bioconda: varscan}
+    io: {in: [pileup, bam], out: [vcf, txt]}
+    tags: [somatic, variant, cnv]
+
+  - id: mutect2
+    name: Mutect2
+    summary: GATK 中的 somatic SNV/indel 检测器，肿瘤-正常配对分析常用
+    omics: [genomics, clinical_genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: Java
+    license: Apache-2.0
+    home: https://gatk.broadinstitute.org/hc/en-us/articles/360037593851-Mutect2
+    install: {bioconda: gatk4}
+    io: {in: [bam, fasta], out: [vcf]}
+    tags: [somatic, tumor, gatk]
+
+  - id: cnvkit
+    name: CNVkit
+    summary: 基于捕获/全基因组测序的拷贝数变异检测与可视化
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: Python
+    license: Apache-2.0
+    home: https://cnvkit.readthedocs.io/
+    repo: https://github.com/etal/cnvkit
+    install: {bioconda: cnvkit, pip: cnvkit}
+    io: {in: [bam, bed, fasta], out: [cns, cnr, bed, pdf]}
+    tags: [cnv, exome, wgs]
+
+  - id: control-freec
+    name: Control-FREEC
+    summary: 肿瘤拷贝数与杂合性缺失检测，支持配对/非配对样本
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/BoevaLab/FREEC
+    install: {bioconda: control-freec}
+    io: {in: [bam, bed, fasta], out: [txt, bed, pdf]}
+    tags: [cnv, loh, tumor]
+
+  - id: delly
+    name: DELLY
+    summary: 整合双端与分裂读长的结构变异检测器，支持 germline/somatic
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/dellytools/delly
+    install: {bioconda: delly}
+    io: {in: [bam, fasta], out: [bcf, vcf, bedpe]}
+    tags: [sv, structural-variant]
+
+  - id: manta
+    name: Manta
+    summary: 快速结构变异与 indel 检测器，Illumina 官方流程组件
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/Illumina/manta
+    install: {bioconda: manta}
+    io: {in: [bam, fasta], out: [vcf, bedpe]}
+    tags: [sv, structural-variant]
+
+  - id: lumpy
+    name: LUMPY
+    summary: 概率框架结构变异检测器，常与 smoove 组合使用
+    omics: [genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/arq5x/lumpy-sv
+    install: {bioconda: lumpy-sv}
+    io: {in: [bam, bedpe], out: [vcf, bedpe]}
+    tags: [sv, structural-variant]
+
+  - id: smoove
+    name: Smoove
+    summary: 面向人群规模 SV calling 的 LUMPY 封装流程
+    omics: [genomics, population_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/brentp/smoove
+    install: {bioconda: smoove, container: brentp/smoove}
+    io: {in: [bam, fasta], out: [vcf, bed]}
+    tags: [sv, population, lumpy]
+
+  - id: sniffles
+    name: Sniffles
+    summary: 长读长结构变异检测器，支持 Nanopore/PacBio 与 SV 分型
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: Python/C++
+    license: MIT
+    home: https://github.com/fritzsedlazeck/Sniffles
+    install: {bioconda: sniffles}
+    io: {in: [bam, vcf], out: [vcf]}
+    tags: [sv, long-read, structural-variant]
+
+  - id: cutesv
+    name: CuteSV
+    summary: 长读长结构变异检测，兼顾精度、速度与 SV 类型覆盖
+    omics: [genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/tjiangHIT/cuteSV
+    install: {bioconda: cutesv, pip: cutesv}
+    io: {in: [bam, fasta], out: [vcf]}
+    tags: [sv, long-read]
+
+  - id: svim
+    name: SVIM
+    summary: 长读长结构变异检测器，支持单样本与多样本模式
+    omics: [genomics]
+    stages: [cnv_sv_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/eldariont/svim
+    install: {bioconda: svim, pip: svim}
+    io: {in: [bam], out: [vcf]}
+    tags: [sv, long-read]
+
+  - id: vep
+    name: Ensembl VEP
+    summary: 变异功能注释与后果预测，支持缓存、插件与临床注释
+    omics: [genomics, clinical_genomics, population_genomics]
+    stages: [variant_annotation]
+    type: cli
+    lang: Perl
+    license: Apache-2.0
+    home: https://www.ensembl.org/info/docs/tools/vep/index.html
+    install: {bioconda: ensembl-vep, container: ensemblorg/ensembl-vep}
+    io: {in: [vcf, fasta, gff], out: [vcf, txt, json]}
+    tags: [annotation, consequence, clinical]
+    wrapper: {status: runnable, spec: specs/vep.yaml}
+
+  - id: snpeff
+    name: SnpEff
+    summary: 快速变异注释与功能后果预测，内置多物种数据库
+    omics: [genomics, clinical_genomics]
+    stages: [variant_annotation]
+    type: cli
+    lang: Java
+    license: LGPL-3.0
+    home: https://pcingola.github.io/SnpEff/
+    repo: https://github.com/pcingola/SnpEff
+    install: {bioconda: snpeff}
+    io: {in: [vcf, gff, fasta], out: [vcf, txt, html]}
+    tags: [annotation, consequence]
+    wrapper: {status: runnable, spec: specs/snpeff.yaml}
+
+  - id: annovar
+    name: ANNOVAR
+    summary: 变异注释工具，覆盖基因、区域、保守性与数据库注释
+    omics: [genomics, clinical_genomics]
+    stages: [variant_annotation]
+    type: cli
+    lang: Perl
+    license: Custom
+    home: https://annovar.openbioinformatics.org/
+    install: {url: https://annovar.openbioinformatics.org/en/latest/user-guide/download/}
+    io: {in: [vcf, txt], out: [txt, csv]}
+    tags: [annotation, database]
+
+  - id: intervar
+    name: InterVar
+    summary: 按 ACMG/AMP 指南对临床变异进行自动分级与解读
+    omics: [clinical_genomics, genomics]
+    stages: [variant_annotation, interpretation]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/WGLab/InterVar
+    io: {in: [vcf, txt], out: [txt]}
+    tags: [acmg, clinical, interpretation]
+
+  - id: cadd
+    name: CADD
+    summary: 整合多类证据的变异有害性评分资源与离线工具
+    omics: [genomics, clinical_genomics]
+    stages: [variant_annotation, interpretation]
+    type: resource
+    lang: C++
+    license: Custom
+    home: https://cadd.bihealth.org/
+    install: {url: https://cadd.bihealth.org/download/}
+    io: {in: [vcf, tsv], out: [tsv]}
+    tags: [deleteriousness, score, resource]
+
+  - id: spliceai
+    name: SpliceAI
+    summary: 基于深度学习的剪接位点变异效应预测
+    omics: [genomics, clinical_genomics]
+    stages: [variant_annotation, interpretation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/Illumina/SpliceAI
+    install: {pip: spliceai}
+    io: {in: [vcf, fasta], out: [vcf, tsv]}
+    tags: [splicing, deep-learning, variant]
+    maturity: established
+
+  - id: alphamissense
+    name: AlphaMissense
+    summary: DeepMind 的错义变异致病性预测资源与模型
+    omics: [clinical_genomics, genomics]
+    stages: [variant_annotation, interpretation]
+    type: resource
+    lang: Python
+    license: CC-BY-4.0
+    home: https://github.com/google-deepmind/alphamissense
+    io: {in: [vcf, tsv], out: [tsv]}
+    tags: [missense, pathogenicity, deep-learning]
+
+  - id: expansionhunter
+    name: ExpansionHunter
+    summary: 从短读长测序中估计短串联重复扩增
+    omics: [clinical_genomics, genomics]
+    stages: [variant_calling, variant_annotation]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/Illumina/ExpansionHunter
+    install: {bioconda: expansionhunter}
+    io: {in: [bam, fasta, json], out: [vcf, json]}
+    tags: [str, repeat-expansion, clinical]
+
+  - id: strling
+    name: STRling
+    summary: 从短读长中检测短串联重复扩增，强调罕见病筛查
+    omics: [clinical_genomics, genomics]
+    stages: [variant_calling]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/quinlan-lab/STRling
+    install: {pip: strling}
+    io: {in: [bam, bed], out: [vcf, txt]}
+    tags: [str, repeat-expansion, clinical]
+
+  - id: cn_mops
+    name: cn.MOPS
+    summary: 基于泊松混合模型的拷贝数变异检测，支持多样本
+    omics: [genomics, clinical_genomics]
+    stages: [cnv_sv_analysis]
+    type: library
+    lang: R
+    license: LGPL-3.0
+    home: https://bioconductor.org/packages/cn.mops/
+    install: {conda: bioconductor-cn.mops}
+    io: {in: [bam, bed], out: [gr, txt]}
+    tags: [cnv, bioconductor]
+
+  - id: facets
+    name: FACETS
+    summary: 肿瘤拷贝数与等位特异的拷贝数分析，联合正常污染估计
+    omics: [clinical_genomics, genomics]
+    stages: [cnv_sv_analysis]
+    type: library
+    lang: R
+    home: https://github.com/mskcc/facets
+    install: {conda: bioconductor-facets}
+    io: {in: [bam, vcf, csv], out: [rds, txt, pdf]}
+    tags: [cnv, tumor, allele-specific]
+
+  - id: sequenza
+    name: Sequenza
+    summary: 肿瘤纯度、倍性与拷贝数推断，支持 WGS/WES
+    omics: [clinical_genomics, genomics]
+    stages: [cnv_sv_analysis]
+    type: library
+    lang: R
+    home: https://bioconductor.org/packages/sequenza/
+    install: {conda: bioconductor-sequenza}
+    io: {in: [bam, fasta], out: [rds, txt, pdf]}
+    tags: [cnv, purity, ploidy]
+
+  - id: purecn
+    name: PureCN
+    summary: 肿瘤纯度、倍性与克隆性拷贝数分析，面向靶向 panel
+    omics: [clinical_genomics, genomics]
+    stages: [cnv_sv_analysis]
+    type: library
+    lang: R
+    home: https://bioconductor.org/packages/PureCN/
+    install: {conda: bioconductor-purecn}
+    io: {in: [bam, vcf, bed], out: [rds, csv, pdf]}
+    tags: [cnv, purity, panel]
+
+  - id: ichorcna
+    name: ichorCNA
+    summary: 从低覆盖 WGS/ctDNA 数据估计肿瘤分数与拷贝数
+    omics: [clinical_genomics, genomics]
+    stages: [cnv_sv_analysis]
+    type: library
+    lang: R
+    home: https://github.com/broadinstitute/ichorCNA
+    install: {conda: bioconductor-ichorcna}
+    io: {in: [bam, wig], out: [rds, txt, pdf]}
+    tags: [cnv, ctdna, tumor-fraction]

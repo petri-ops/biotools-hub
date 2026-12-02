@@ -1,0 +1,68 @@
+schema_version: "1.0"
+id: macs3
+name: MACS3
+version: "3.0.2"
+summary: ChIP-seq/ATAC-seq peak calling，输出 narrowPeak、summits 与报告
+homepage: https://macs3-project.github.io/MACS/
+license: BSD-3-Clause
+omics: [epigenomics, genomics]
+stages: [epigenomic_analysis, variant_calling]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.control} ]; then
+      macs3 callpeak -t {inputs.treatment} -c {inputs.control} -f {params.format}
+      -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
+    else
+      macs3 callpeak -t {inputs.treatment} -f {params.format}
+      -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
+    fi
+inputs:
+  - {name: treatment, type: file, format: bam, required: true}
+  - {name: control, type: file, format: bam, required: false}
+params:
+  - {name: format, type: enum, choices: [BAMPE, BAM, BED], default: BAMPE, flag: "-f", exclude_from_flags: true}
+  - {name: genome_size, type: string, default: hs, flag: "-g", exclude_from_flags: true, description: hs/mm/ce/dm 或有效基因组大小}
+  - {name: qvalue, type: float, default: 0.05, flag: "-q", exclude_from_flags: true}
+  - {name: broad, type: bool, default: false, flag: "--broad"}
+  - {name: nomodel, type: bool, default: false, flag: "--nomodel"}
+  - {name: extsize, type: int, default: null, flag: "--extsize"}
+  - {name: shift, type: int, default: null, flag: "--shift"}
+  - {name: threads, type: int, default: 4, flag: "--threads"}
+outputs:
+  - {name: peaks, type: file, path: "{sample}_peaks.narrowPeak"}
+  - {name: summits, type: file, path: "{sample}_summits.bed"}
+  - {name: xls, type: file, path: "{sample}_peaks.xls"}
+results:
+  - {id: peaks, path: "{sample}_peaks.narrowPeak", format: narrowpeak, description: peak 区间, primary: true, preview: true}
+  - {id: summits, path: "{sample}_summits.bed", format: bed, description: summit 位点}
+  - {id: xls, path: "{sample}_peaks.xls", format: tsv, description: peak 详细信息}
+metrics:
+  - id: peaks
+    label: peak 数
+    type: int
+    source: {kind: table, file: peaks, aggregate: count}
+    reference: ">= 1,000"
+  - id: summits
+    label: summit 数
+    type: int
+    source: {kind: table, file: summits, aggregate: count}
+interpretation:
+  rules:
+    - id: few_peaks
+      when: peaks < 1000
+      level: warning
+      title: peak 数偏少
+      message: 仅检出 {peaks} 个 peak。
+      suggestion: 检查比对率、去重、输入对照、基因组大小与 q 值阈值。
+    - id: many_peaks
+      when: peaks > 200000
+      level: warning
+      title: peak 数异常偏多
+      message: 检出 {peaks} 个 peak。
+      suggestion: 检查背景、重复区、黑名单与对照设置；过度宽松的阈值会增加假阳性。
+  disclaimer: peak 数量依赖测序深度、对照、基因组大小与阈值；需结合 FRiP、信号轨迹与重复性判断。
+report:
+  include_previews: true
+  preview_rows: 8

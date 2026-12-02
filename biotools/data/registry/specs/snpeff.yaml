@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: snpeff
+name: SnpEff
+version: "5.2"
+summary: 变异功能注释与后果预测，输出注释 VCF、CSV 统计与变异计数
+homepage: https://pcingola.github.io/SnpEff/
+license: LGPL-3.0
+omics: [genomics, clinical_genomics]
+stages: [variant_annotation]
+tool_type: cli
+execution:
+  mode: command
+  command: snpEff ann -v -csvStats {outputs.csv} {params.database} {inputs.vcf} > {outputs.vcf}
+  post_commands:
+    - grep -vc '^#' {outputs.vcf} > {outdir}/variant_count.txt
+inputs:
+  - {name: vcf, type: file, format: vcf, required: true}
+params:
+  - {name: database, type: string, required: true, description: SnpEff 数据库名（如 GRCh38.105）}
+outputs:
+  - {name: vcf, type: file, path: "{sample}.snpeff.vcf"}
+  - {name: csv, type: file, path: "{sample}.snpeff.csv"}
+  - {name: count, type: file, path: "variant_count.txt"}
+results:
+  - {id: vcf, path: "{sample}.snpeff.vcf", format: vcf, description: 注释 VCF, primary: true}
+  - {id: csv, path: "{sample}.snpeff.csv", format: csv, description: 注释统计 CSV, preview: true}
+  - {id: count, path: "variant_count.txt", format: txt, description: 注释变异数}
+metrics:
+  - id: variants
+    label: 注释变异数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 1"
+interpretation:
+  rules:
+    - id: no_variants
+      when: variants < 1
+      level: warning
+      title: 未注释到变异
+      message: 输入 VCF 没有可注释的变异。
+      suggestion: 检查 VCF 是否为空、参考版本与 SnpEff 数据库是否匹配。
+    - id: too_many
+      when: variants > 5000000
+      level: warning
+      title: 变异数量异常偏多
+      message: 注释 {variants} 个变异。
+      suggestion: 检查污染、重复区与参考版本。
+  disclaimer: SnpEff 注释不包含致病性判定；临床解读需结合 ACMG/AMP 与人群频率。
+report:
+  include_previews: true
+  preview_rows: 8

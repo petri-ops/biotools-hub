@@ -1,0 +1,73 @@
+schema_version: "1.0"
+id: clusterprofiler
+name: clusterProfiler
+version: "4.12"
+summary: GO/KEGG 功能富集与可视化，输出富集表、汇总与点图
+homepage: https://bioconductor.org/packages/clusterProfiler/
+license: GPL-3.0
+omics: [transcriptomics, multiomics, systems_biology]
+stages: [functional_analysis, statistical_testing, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: clusterprofiler.R
+  script_lang: R
+inputs:
+  - {name: gene_list, type: file, format: txt/csv, required: true, description: 基因列表（每行一个或 CSV 第一列）}
+  - {name: universe, type: file, format: txt/csv, required: false, description: 背景基因集}
+params:
+  - {name: orgdb, type: string, default: org.Hs.eg.db, description: 物种 OrgDb 包}
+  - {name: key_type, type: enum, choices: [ENSEMBL, SYMBOL, ENTREZID, UNIPROT], default: ENSEMBL}
+  - {name: ontology, type: enum, choices: [BP, MF, CC], default: BP}
+  - {name: pvalue_cutoff, type: float, default: 0.05}
+  - {name: qvalue_cutoff, type: float, default: 0.2}
+  - {name: readable, type: bool, default: true, description: 将基因 ID 转为可读符号}
+outputs:
+  - {name: results, type: file, path: "clusterprofiler_go.csv"}
+  - {name: summary, type: file, path: "clusterprofiler_summary.json"}
+  - {name: dotplot, type: file, path: "clusterprofiler_dotplot.png"}
+results:
+  - {id: results, path: "clusterprofiler_go.csv", format: csv, description: GO 富集结果, primary: true, preview: true}
+  - {id: summary, path: "clusterprofiler_summary.json", format: json, description: 富集汇总}
+  - {id: dotplot, path: "clusterprofiler_dotplot.png", format: png, description: 富集点图}
+metrics:
+  - id: terms
+    label: 富集条目数
+    type: int
+    source: {kind: json, file: summary, path: terms}
+  - id: significant_terms
+    label: 显著条目数
+    type: int
+    source: {kind: json, file: summary, path: significant_terms}
+  - id: min_padj
+    label: 最小校正 p 值
+    type: float
+    source: {kind: json, file: summary, path: min_padj}
+  - id: top_term
+    label: 最显著条目
+    type: string
+    source: {kind: json, file: summary, path: top_term}
+interpretation:
+  rules:
+    - id: no_terms
+      when: terms < 1
+      level: warning
+      title: 未获得富集条目
+      message: 输入基因集没有富集到任何条目。
+      suggestion: 检查基因 ID 类型、物种 OrgDb、背景集与阈值；也可能确实无显著功能聚集。
+    - id: no_significant
+      when: significant_terms < 1 and terms >= 1
+      level: info
+      title: 有条目但均不显著
+      message: 富集到 {terms} 个条目，但校正后均未达到阈值。
+      suggestion: 放宽阈值仅用于探索；正式结论应报告效应量与校正后 p 值。
+    - id: very_strong
+      when: min_padj < 1e-10
+      level: info
+      title: 富集信号很强
+      message: 最小校正 p 值为 {min_padj}，最显著条目为 {top_term}。
+      suggestion: 检查基因集是否存在选择偏倚或注释冗余；强富集仍需实验验证。
+  disclaimer: 富集结果依赖注释数据库版本、背景基因集与基因 ID 映射；不能单独证明因果机制。
+report:
+  include_previews: true
+  preview_rows: 8

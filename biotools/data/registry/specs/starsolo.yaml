@@ -1,0 +1,90 @@
+schema_version: "1.0"
+id: starsolo
+name: STARsolo
+version: "2.7.11"
+summary: STAR 内置单细胞定量，输出 10x 兼容矩阵、barcode/feature 与汇总
+homepage: https://github.com/alexdobin/STAR/blob/master/docs/STARsolo.md
+license: GPL-3.0
+omics: [single_cell, transcriptomics]
+stages: [quantification, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    STAR --runThreadN {params.threads} --genomeDir {inputs.genome_dir}
+    --readFilesIn {inputs.r1} {inputs.r2} --readFilesCommand zcat
+    --soloType CB_UMI_Simple --soloCBwhitelist {inputs.whitelist}
+    --soloFeatures Gene GeneFull
+    --soloCellFilter {params.cell_filter}
+    --outFileNamePrefix {outdir}/ {flags}
+inputs:
+  - {name: genome_dir, type: dir, required: true, description: STAR 基因组索引目录}
+  - {name: r1, type: file, format: fastq, required: true, description: barcode+UMI read}
+  - {name: r2, type: file, format: fastq, required: true, description: cDNA read}
+  - {name: whitelist, type: file, format: txt, required: true, description: barcode 白名单}
+params:
+  - {name: threads, type: int, default: 8, flag: "--runThreadN", exclude_from_flags: true}
+  - {name: cell_filter, type: string, default: EmptyDrops_CR, flag: "--soloCellFilter", exclude_from_flags: true}
+  - {name: solo_type, type: string, default: CB_UMI_Simple, flag: "--soloType", exclude_from_flags: true}
+outputs:
+  - {name: matrix, type: file, path: "Solo.out/Gene/raw/matrix.mtx"}
+  - {name: barcodes, type: file, path: "Solo.out/Gene/raw/barcodes.tsv"}
+  - {name: features, type: file, path: "Solo.out/Gene/raw/features.tsv"}
+  - {name: summary, type: file, path: "Solo.out/Gene/Summary.csv"}
+results:
+  - {id: matrix, path: "Solo.out/Gene/raw/matrix.mtx", format: mtx, description: 原始表达矩阵, primary: true}
+  - {id: barcodes, path: "Solo.out/Gene/raw/barcodes.tsv", format: tsv, description: 细胞 barcode}
+  - {id: features, path: "Solo.out/Gene/raw/features.tsv", format: tsv, description: 基因 feature}
+  - {id: summary, path: "Solo.out/Gene/Summary.csv", format: csv, description: STARsolo 汇总, preview: true}
+metrics:
+  - id: cells
+    label: 估计细胞数
+    type: int
+    source: {kind: tsv, file: summary, column: "Number of Cells", row: 0, delimiter: ","}
+    reference: ">= 500"
+  - id: input_reads
+    label: 输入 reads
+    type: int
+    source: {kind: tsv, file: summary, column: "Input Reads", row: 0, delimiter: ","}
+  - id: valid_barcodes
+    label: 有效 barcode 比例
+    type: percent
+    source: {kind: tsv, file: summary, column: "Reads With Valid Barcodes", row: 0, delimiter: ","}
+    reference: ">= 75%"
+  - id: median_umi
+    label: 每细胞中位 UMI
+    type: int
+    source: {kind: tsv, file: summary, column: "Median UMI per Cell", row: 0, delimiter: ","}
+  - id: median_genes
+    label: 每细胞中位基因数
+    type: int
+    source: {kind: tsv, file: summary, column: "Median Genes per Cell", row: 0, delimiter: ","}
+    reference: ">= 500"
+  - id: saturation
+    label: 测序饱和度
+    type: percent
+    source: {kind: tsv, file: summary, column: "Sequencing Saturation", row: 0, delimiter: ","}
+interpretation:
+  rules:
+    - id: few_cells
+      when: cells < 500
+      level: warning
+      title: 估计细胞数偏少
+      message: 仅估计 {cells} 个细胞。
+      suggestion: 检查 barcode 白名单、上样量与空液滴过滤。
+    - id: low_genes
+      when: median_genes < 500
+      level: warning
+      title: 每细胞中位基因数偏低
+      message: 每细胞中位基因数 {median_genes}。
+      suggestion: 检查 RNA 质量、读长与参考注释。
+    - id: low_valid_barcodes
+      when: valid_barcodes < 75
+      level: warning
+      title: 有效 barcode 比例偏低
+      message: 有效 barcode 比例为 {valid_barcodes}%。
+      suggestion: 检查 barcode 白名单版本、读长设置与测序质量。
+  disclaimer: STARsolo 参数与化学版本强相关；不同 barcode 方案的结果不可直接比较。
+report:
+  include_previews: true
+  preview_rows: 5

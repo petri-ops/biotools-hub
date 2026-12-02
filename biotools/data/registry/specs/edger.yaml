@@ -1,0 +1,77 @@
+schema_version: "1.0"
+id: edger
+name: edgeR
+version: "4.2"
+summary: 负二项 quasi-likelihood GLM 差异表达，输出结果表、CPM 与 MDS
+homepage: https://bioconductor.org/packages/edgeR/
+license: GPL-2.0
+omics: [transcriptomics, epigenomics, metagenomics]
+stages: [differential_analysis, statistical_testing]
+tool_type: library
+execution:
+  mode: script
+  script_file: edger.R
+  script_lang: R
+inputs:
+  - {name: counts, type: file, format: csv/tsv, required: true, description: 基因×样本计数矩阵}
+  - {name: coldata, type: file, format: csv/tsv, required: true, description: 样本元数据}
+params:
+  - {name: condition_column, type: string, default: condition}
+  - {name: reference_level, type: string, default: null}
+  - {name: alpha, type: float, default: 0.05}
+  - {name: lfc_threshold, type: float, default: 1.0}
+outputs:
+  - {name: results, type: file, path: "edger_results.csv"}
+  - {name: cpm, type: file, path: "edger_cpm.csv"}
+  - {name: summary, type: file, path: "edger_summary.json"}
+  - {name: mds, type: file, path: "edger_mds.png"}
+results:
+  - {id: results, path: "edger_results.csv", format: csv, description: 差异表达结果表, primary: true, preview: true}
+  - {id: cpm, path: "edger_cpm.csv", format: csv, description: 标准化 CPM}
+  - {id: summary, path: "edger_summary.json", format: json, description: 差异基因汇总}
+  - {id: mds, path: "edger_mds.png", format: png, description: 样本 MDS}
+metrics:
+  - id: genes
+    label: 检验基因数
+    type: int
+    source: {kind: json, file: summary, path: genes}
+  - id: tested
+    label: 有效检验基因数
+    type: int
+    source: {kind: json, file: summary, path: tested}
+  - id: significant
+    label: 显著差异基因数
+    type: int
+    source: {kind: json, file: summary, path: significant}
+  - id: up
+    label: 上调基因数
+    type: int
+    source: {kind: json, file: summary, path: up}
+  - id: down
+    label: 下调基因数
+    type: int
+    source: {kind: json, file: summary, path: down}
+interpretation:
+  rules:
+    - id: few_tested
+      when: tested < 1000
+      level: warning
+      title: 有效检验基因偏少
+      message: 仅 {tested} 个基因参与检验。
+      suggestion: 检查计数矩阵、过滤阈值与样本量。
+    - id: no_sig
+      when: significant < 1
+      level: info
+      title: 未发现显著差异基因
+      message: 在给定 FDR 与 |log2FC| 阈值下没有显著基因。
+      suggestion: 检查分组设计、批次效应与效应量阈值。
+    - id: too_many_sig
+      when: significant > tested * 0.5
+      level: warning
+      title: 差异基因比例异常高
+      message: "{significant} / {tested} 个基因显著。"
+      suggestion: 检查分组标签、离群样本与标准化。
+  disclaimer: edgeR 结果依赖计数矩阵与设计矩阵；建议与 DESeq2/limma 交叉核对稳健性。
+report:
+  include_previews: true
+  preview_rows: 8

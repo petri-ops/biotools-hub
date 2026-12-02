@@ -1,0 +1,59 @@
+schema_version: "1.0"
+id: mafft
+name: MAFFT
+version: "7.526"
+summary: 快速多序列比对，输出对齐 FASTA 与序列数统计
+homepage: https://mafft.cbrc.jp/alignment/software/
+license: BSD-3-Clause
+omics: [phylogenomics, genomics, microbiomics]
+stages: [alignment_assembly, phylogenetic_analysis]
+tool_type: cli
+execution:
+  mode: command
+  command: mafft --auto --thread {params.threads} {flags} {inputs.fasta} > {outputs.aln}
+  post_commands:
+    - grep -c '^>' {outputs.aln} > {outdir}/sequence_count.txt
+    - awk 'BEGIN{{s=0;l=0}}/^>/{{if(n>0 && l>s)s=l;n++;l=0;next}}{{l+=length($0)}}END{{if(l>s)s=l;print s}}' {outputs.aln} > {outdir}/alignment_length.txt
+inputs:
+  - {name: fasta, type: file, format: fasta, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "--thread", exclude_from_flags: true}
+  - {name: maxiterate, type: int, default: null, flag: "--maxiterate"}
+  - {name: ep, type: float, default: null, flag: "--ep"}
+  - {name: anysymbol, type: bool, default: false, flag: "--anysymbol"}
+outputs:
+  - {name: aln, type: file, path: "{sample}.aln.fasta"}
+  - {name: count, type: file, path: "sequence_count.txt"}
+  - {name: length, type: file, path: "alignment_length.txt"}
+results:
+  - {id: aln, path: "{sample}.aln.fasta", format: fasta, description: 多序列比对结果, primary: true}
+  - {id: count, path: "sequence_count.txt", format: txt, description: 序列数}
+  - {id: length, path: "alignment_length.txt", format: txt, description: 比对长度}
+metrics:
+  - id: sequences
+    label: 序列数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 3"
+  - id: alignment_length
+    label: 比对长度
+    type: int
+    unit: bp
+    source: {kind: regex, file: length, pattern: '^(\d+)$', group: 1}
+interpretation:
+  rules:
+    - id: few_sequences
+      when: sequences < 3
+      level: warning
+      title: 序列数过少
+      message: 仅 {sequences} 条序列参与比对。
+      suggestion: 检查 FASTA 输入、去冗余与同源筛选；过少序列不适合系统发育。
+    - id: short_alignment
+      when: alignment_length < 100
+      level: warning
+      title: 比对长度偏短
+      message: 比对长度为 {alignment_length} bp。
+      suggestion: 检查序列完整性、比对模式与是否包含过短片段。
+  disclaimer: 多序列比对质量需结合 trimAl 修剪、比对可视化与树支持率评估。
+report:
+  include_previews: false

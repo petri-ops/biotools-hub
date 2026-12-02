@@ -1,0 +1,57 @@
+schema_version: "1.0"
+id: vep
+name: Ensembl VEP
+version: "113"
+summary: 变异功能注释与后果预测，输出注释 VCF 与变异计数
+homepage: https://www.ensembl.org/info/docs/tools/vep/index.html
+license: Apache-2.0
+omics: [genomics, clinical_genomics, population_genomics]
+stages: [variant_annotation]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    vep --input_file {inputs.vcf} --output_file {outputs.vcf}
+    --species {params.species} --assembly {params.assembly}
+    --dir_cache {inputs.cache_dir} --cache --offline
+    --fork {params.threads} --vcf --everything {flags}
+  post_commands:
+    - grep -vc '^#' {outputs.vcf} > {outdir}/variant_count.txt
+inputs:
+  - {name: vcf, type: file, format: vcf, required: true}
+  - {name: cache_dir, type: dir, required: true, description: VEP 离线缓存目录}
+params:
+  - {name: species, type: string, default: homo_sapiens, flag: "--species", exclude_from_flags: true}
+  - {name: assembly, type: string, default: GRCh38, flag: "--assembly", exclude_from_flags: true}
+  - {name: threads, type: int, default: 4, flag: "--fork", exclude_from_flags: true}
+  - {name: pick, type: bool, default: false, flag: "--pick", description: 每个变异只保留一个最严重后果}
+  - {name: most_severe, type: bool, default: false, flag: "--most_severe"}
+outputs:
+  - {name: vcf, type: file, path: "{sample}.vep.vcf"}
+  - {name: count, type: file, path: "variant_count.txt"}
+results:
+  - {id: vcf, path: "{sample}.vep.vcf", format: vcf, description: VEP 注释 VCF, primary: true}
+  - {id: count, path: "variant_count.txt", format: txt, description: 注释变异数}
+metrics:
+  - id: variants
+    label: 注释变异数
+    type: int
+    source: {kind: regex, file: count, pattern: '^(\d+)$', group: 1}
+    reference: ">= 1"
+interpretation:
+  rules:
+    - id: no_variants
+      when: variants < 1
+      level: warning
+      title: 未注释到变异
+      message: 输入 VCF 没有可注释的变异记录。
+      suggestion: 检查 VCF 是否为空、染色体命名是否与缓存一致（chr1 vs 1）。
+    - id: cache_mismatch
+      when: variants < 1
+      level: info
+      title: 缓存/坐标可能不匹配
+      message: 空结果常见于 assembly、species 或染色体命名不一致。
+      suggestion: 确认 `--assembly`、`--species` 与 VCF 参考版本完全一致。
+  disclaimer: VEP 注释不包含致病性判定；临床解读需结合 ACMG/AMP 指南、人群频率与表型。
+report:
+  include_previews: false

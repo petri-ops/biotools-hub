@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero container">
+  <div class="hero-copy">
+    <span class="eyebrow">Open source · {{ stats.total }} tools · {{ stats.omics_dimensions }} omics</span>
+    <h1>生信工具的全景目录<br>与统一封装运行时</h1>
+    <p class="lede">
+      跨组学、跨分析阶段检索工具；用同一份 YAML 规范描述输入、命令、输出、指标与解读规则；
+      本地、SSH、SLURM 执行；自动生成可复现的结果报告。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ root }}catalog/">浏览 {{ stats.total }} 个工具</a>
+      <a class="btn" href="{{ root }}docs/spec/">阅读封装规范</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>{{ stats.total }}</strong><span>工具条目</span></div>
+      <div><strong>{{ stats.runnable }}</strong><span>可运行封装</span></div>
+      <div><strong>{{ stats.omics_dimensions }}</strong><span>组学维度</span></div>
+      <div><strong>{{ stats.stage_dimensions }}</strong><span>分析阶段</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="code-title">三分钟上手</div>
+    <pre class="code"><code>pip install biotools-hub
+
+biotools demo
+biotools catalog list --stage variant_calling
+biotools run fastp \
+  --r1 R1.fastq.gz --r2 R2.fastq.gz
+
+# 输出
+runs/&lt;run_id&gt;/report.md
+runs/&lt;run_id&gt;/report.html</code></pre>
+    <p class="muted small">Windows 本地执行需要 Git Bash；远程执行通过 SSH/SLURM。</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">可运行封装</span>
+      <h2>从目录到结果，而不是停在链接列表</h2>
+    </div>
+    <a class="text-link" href="{{ root }}catalog/?wrapper=runnable">查看全部可运行工具 →</a>
+  </div>
+  <div class="card-grid">
+    {% for tool in featured %}
+    <a class="tool-card" href="{{ root }}tools/{{ tool.id }}/">
+      <div class="tool-card-head">
+        <strong>{{ tool.name }}</strong>
+        <span class="badge badge-run">{{ tool.type_label }}</span>
+      </div>
+      <p>{{ tool.summary }}</p>
+      <div class="chips">
+        {% for label in tool.omics_display[:3] %}<span class="chip">{{ label }}</span>{% endfor %}
+      </div>
+      <div class="tool-card-foot">
+        <span class="muted">{{ tool.metrics_count }} 指标 · {{ tool.rules_count }} 规则</span>
+        <span class="text-link">详情 →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">设计原则</span>
+      <h2>轻量、独立、可解释</h2>
+    </div>
+  </div>
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-icon">01</div>
+      <h3>工具独立</h3>
+      <p>每个工具拥有自己的目录、版本、示例和测试数据清单，可单独复制、打包和发版本。</p>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">02</div>
+      <h3>输入简单</h3>
+      <p>支持工具专属参数、目录自动配对、sample sheet 批量运行和交互向导；高级用户仍可用 <code>-i/-p</code>。</p>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">03</div>
+      <h3>真实数据测试</h3>
+      <p>工具测试只使用真实公开小数据，记录 URL、sha256、license 与 provenance；CI 强制检查，不接受合成数据。</p>
+    </div>
+    <div class="principle">
+      <div class="principle-icon">04</div>
+      <h3>结果可解释</h3>
+      <p>指标、阈值、规则、报告与复现命令一起产出；LLM 解读可选且严格限定在已有指标内。</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">覆盖范围</span>
+      <h2>按组学与分析阶段组织</h2>
+    </div>
+    <a class="text-link" href="{{ root }}matrix/">打开覆盖矩阵 →</a>
+  </div>
+  <div class="omics-grid">
+    {% for omics in omics %}
+    <a class="omics-card" href="{{ root }}catalog/?omics={{ omics.id }}">
+      <strong>{{ omics.label }}</strong>
+      <span>{{ omics.description }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="cta">
+    <div>
+      <h2>增加一个工具，只需要一份规范</h2>
+      <p>目录元数据 + 执行规范 + 真实数据测试清单。门户、CLI、报告会自动读取。</p>
+    </div>
+    <a class="btn btn-primary" href="{{ root }}docs/contributing/">贡献指南 →</a>
+  </div>
+</section>
+{% endblock %}

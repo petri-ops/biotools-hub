@@ -1,0 +1,84 @@
+schema_version: "1.0"
+id: deseq2
+name: DESeq2
+version: "1.42"
+summary: 负二项 GLM 的 RNA-seq 差异表达分析，输出结果表、标准化计数与 PCA
+homepage: https://bioconductor.org/packages/DESeq2/
+license: LGPL-3.0
+omics: [transcriptomics, epigenomics, metagenomics]
+stages: [differential_analysis, statistical_testing, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: deseq2.R
+  script_lang: R
+inputs:
+  - {name: counts, type: file, format: csv/tsv, required: true, description: 基因×样本计数矩阵，首列为基因 ID}
+  - {name: coldata, type: file, format: csv/tsv, required: true, description: 样本元数据，行名为样本，含条件列}
+params:
+  - {name: condition_column, type: string, default: condition, description: 分组列名}
+  - {name: reference_level, type: string, default: null, description: 参考组水平}
+  - {name: alpha, type: float, default: 0.05, description: FDR 阈值}
+  - {name: lfc_threshold, type: float, default: 1.0, description: "|log2FC| 阈值"}
+outputs:
+  - {name: results, type: file, path: "deseq2_results.csv"}
+  - {name: normalized, type: file, path: "deseq2_normalized_counts.csv"}
+  - {name: summary, type: file, path: "deseq2_summary.json"}
+  - {name: pca, type: file, path: "deseq2_pca.png"}
+results:
+  - {id: results, path: "deseq2_results.csv", format: csv, description: 差异表达结果表, primary: true, preview: true}
+  - {id: normalized, path: "deseq2_normalized_counts.csv", format: csv, description: 标准化计数}
+  - {id: summary, path: "deseq2_summary.json", format: json, description: 差异基因汇总}
+  - {id: pca, path: "deseq2_pca.png", format: png, description: 样本 PCA}
+metrics:
+  - id: genes
+    label: 检验基因数
+    type: int
+    source: {kind: json, file: summary, path: genes}
+  - id: tested
+    label: 有效检验基因数
+    type: int
+    source: {kind: json, file: summary, path: tested}
+    reference: ">= 1,000"
+  - id: significant
+    label: 显著差异基因数
+    type: int
+    source: {kind: json, file: summary, path: significant}
+  - id: up
+    label: 上调基因数
+    type: int
+    source: {kind: json, file: summary, path: up}
+  - id: down
+    label: 下调基因数
+    type: int
+    source: {kind: json, file: summary, path: down}
+interpretation:
+  rules:
+    - id: few_tested
+      when: tested < 1000
+      level: warning
+      title: 有效检验基因偏少
+      message: 仅 {tested} 个基因通过独立过滤并参与检验。
+      suggestion: 检查计数矩阵、样本量与低表达过滤阈值。
+    - id: no_sig
+      when: significant < 1
+      level: info
+      title: 未发现显著差异基因
+      message: 在给定 FDR 与 |log2FC| 阈值下没有显著基因。
+      suggestion: 检查分组设计、样本量、批次效应与效应量阈值；不要仅凭 p 值下结论。
+    - id: too_many_sig
+      when: significant > tested * 0.5
+      level: warning
+      title: 差异基因比例异常高
+      message: "{significant} / {tested} 个基因显著，超过 50%。"
+      suggestion: 检查分组标签是否颠倒、批次混杂、标准化与离群样本。
+    - id: imbalance
+      when: up > down * 10 and up > 100
+      level: info
+      title: 上调/下调方向严重不平衡
+      message: 上调 {up} 个，下调 {down} 个。
+      suggestion: 评估参考组选择、RNA 降解与文库方向性是否影响方向性结论。
+  disclaimer: DESeq2 结果依赖计数矩阵、样本元数据与设计公式；差异基因不等于因果基因。
+report:
+  include_previews: true
+  preview_rows: 8

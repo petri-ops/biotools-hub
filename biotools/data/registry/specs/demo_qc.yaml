@@ -1,0 +1,70 @@
+schema_version: "1.0"
+id: demo_qc
+name: Demo QC
+version: "1.0"
+summary: 内置 mock 工具，用于演示统一封装、指标提取、规则解读与报告生成
+homepage: null
+license: MIT
+omics: [genomics]
+stages: [qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: fastp -i {inputs.reads} -o {outdir}/demo.clean.fastq.gz --json {outputs.json} --html {outputs.html}
+inputs:
+  - {name: reads, type: file, format: fastq, required: true, description: 任意 FASTQ 文件；mock 后端不会真正读取}
+params:
+  - {name: threads, type: int, default: 4, flag: "--thread"}
+outputs:
+  - {name: json, type: file, path: "{sample}.fastp.json"}
+  - {name: html, type: file, path: "{sample}.fastp.html"}
+results:
+  - {id: json, path: "{sample}.fastp.json", format: json, description: mock fastp 指标, primary: true}
+  - {id: html, path: "{sample}.fastp.html", format: html, description: mock fastp HTML}
+metrics:
+  - id: before_reads
+    label: 过滤前 reads
+    type: int
+    source: {kind: json, file: json, path: summary.before_filtering.total_reads}
+  - id: after_reads
+    label: 过滤后 reads
+    type: int
+    source: {kind: json, file: json, path: summary.after_filtering.total_reads}
+    reference: ">= 1,000,000"
+  - id: q30_after
+    label: 过滤后 Q30
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: summary.after_filtering.q30_rate}
+    reference: ">= 80%"
+  - id: duplication_rate
+    label: 重复率
+    type: percent
+    scale: 100
+    source: {kind: json, file: json, path: duplication.rate}
+    reference: "< 50%"
+interpretation:
+  rules:
+    - id: low_q30
+      when: q30_after < 80
+      level: warning
+      title: Q30 偏低
+      message: 过滤后 Q30 为 {q30_after}%。
+      suggestion: 检查建库与测序质量。
+    - id: low_depth
+      when: after_reads < 1000000
+      level: warning
+      title: 有效数据量偏低
+      message: 过滤后仅 {after_reads} 条 reads，低于 1,000,000。
+      suggestion: 这是演示数据故意设置的警告，用于展示报告规则引擎。
+    - id: high_duplication
+      when: duplication_rate > 50
+      level: warning
+      title: 重复率偏高
+      message: 估计重复率为 {duplication_rate}%。
+      suggestion: 检查文库复杂度与 PCR 循环数。
+  disclaimer: 这是内置演示工具，所有结果来自固定 fixture，不代表真实样本。
+report:
+  include_previews: false
+backend_defaults:
+  fixtures: demo/fastp

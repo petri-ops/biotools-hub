@@ -1,0 +1,64 @@
+schema_version: "1.0"
+id: iqtree2
+name: IQ-TREE 2
+version: "2.3.6"
+summary: 最大似然系统发育树推断，输出树文件、日志与模型信息
+homepage: http://www.iqtree.org/
+license: GPL-2.0
+omics: [phylogenomics, genomics, microbiomics]
+stages: [phylogenetic_analysis, statistical_testing, benchmarking]
+tool_type: cli
+execution:
+  mode: command
+  command: iqtree2 -s {inputs.alignment} -m {params.model} -T {params.threads} -B {params.bootstrap} --prefix {outdir}/tree {flags}
+  post_commands:
+    - grep -c '^>' {inputs.alignment} > {outdir}/taxa_count.txt
+inputs:
+  - {name: alignment, type: file, format: fasta, required: true}
+params:
+  - {name: model, type: string, default: MFP, flag: "-m", exclude_from_flags: true}
+  - {name: threads, type: int, default: 8, flag: "-T", exclude_from_flags: true}
+  - {name: bootstrap, type: int, default: 1000, flag: "-B", exclude_from_flags: true}
+  - {name: alrt, type: int, default: null, flag: "--alrt"}
+  - {name: seed, type: int, default: null, flag: "--seed"}
+outputs:
+  - {name: tree, type: file, path: "tree.treefile"}
+  - {name: report, type: file, path: "tree.iqtree"}
+  - {name: log, type: file, path: "tree.log"}
+  - {name: taxa, type: file, path: "taxa_count.txt"}
+results:
+  - {id: tree, path: "tree.treefile", format: newick, description: 最大似然树, primary: true}
+  - {id: report, path: "tree.iqtree", format: txt, description: IQ-TREE 详细报告}
+  - {id: log, path: "tree.log", format: log, description: 运行日志}
+  - {id: taxa, path: "taxa_count.txt", format: txt, description: 分类单元数}
+metrics:
+  - id: taxa
+    label: 分类单元数
+    type: int
+    source: {kind: regex, file: taxa, pattern: '^(\d+)$', group: 1}
+    reference: ">= 4"
+  - id: log_likelihood
+    label: 树对数似然
+    type: float
+    source: {kind: regex, file: report, pattern: 'Log-likelihood of the tree:\s+(-?[\d.]+)', group: 1}
+  - id: tree_length
+    label: 树总长度
+    type: float
+    source: {kind: regex, file: report, pattern: 'Total tree length.*?:\s+([\d.]+)', group: 1}
+interpretation:
+  rules:
+    - id: few_taxa
+      when: taxa < 4
+      level: warning
+      title: 分类单元过少
+      message: 仅 {taxa} 个分类单元。
+      suggestion: 检查比对输入与同源筛选；少于 4 个 taxa 的树推断不稳定。
+    - id: positive_likelihood
+      when: log_likelihood > 0
+      level: warning
+      title: 对数似然为正
+      message: 对数似然为 {log_likelihood}，通常应为负值。
+      suggestion: 检查比对格式、模型与数据；可能存在格式或模型设置错误。
+  disclaimer: 系统发育树是模型推断结果；需报告模型、支持率、比对修剪与不确定性。
+report:
+  include_previews: false

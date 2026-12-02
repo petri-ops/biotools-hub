@@ -1,0 +1,290 @@
+schema_version: "1.0"
+domain: visualization_workflow
+tools:
+  - id: ggplot2
+    name: ggplot2
+    summary: R 图形语法可视化框架，组学图表的事实标准之一
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [visualization, reporting]
+    type: library
+    lang: R
+    license: MIT
+    home: https://ggplot2.tidyverse.org/
+    install: {conda: r-ggplot2}
+    io: {in: [csv, rds], out: [png, pdf, svg]}
+    tags: [visualization, r, grammar-of-graphics]
+
+  - id: matplotlib
+    name: Matplotlib
+    summary: Python 基础绘图库，支持出版级静态图与自定义布局
+    omics: [multiomics]
+    stages: [visualization, reporting]
+    type: library
+    lang: Python
+    license: PSF-2.0
+    home: https://matplotlib.org/
+    install: {pip: matplotlib, conda: matplotlib}
+    io: {in: [csv, npy, json], out: [png, pdf, svg]}
+    tags: [visualization, python, plotting]
+
+  - id: seaborn
+    name: seaborn
+    summary: 基于 Matplotlib 的统计可视化库，适合分布/回归/热图
+    omics: [multiomics]
+    stages: [visualization, statistical_testing]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://seaborn.pydata.org/
+    install: {pip: seaborn, conda: seaborn}
+    io: {in: [csv, parquet], out: [png, pdf, svg]}
+    tags: [visualization, statistics, python]
+
+  - id: plotly
+    name: Plotly
+    summary: 交互式可视化库，支持 Python/R/JS 与 Web 仪表盘
+    omics: [multiomics]
+    stages: [visualization, reporting]
+    type: library
+    lang: Python/R/JS
+    license: MIT
+    home: https://plotly.com/
+    install: {pip: plotly, conda: r-plotly}
+    io: {in: [csv, json, parquet], out: [html, png, svg]}
+    tags: [interactive, visualization, dashboard]
+
+  - id: complexheatmap
+    name: ComplexHeatmap
+    summary: R 复杂热图与多图层注释可视化框架
+    omics: [multiomics, transcriptomics, epigenomics]
+    stages: [visualization, reporting]
+    type: library
+    lang: R
+    license: MIT
+    home: https://bioconductor.org/packages/ComplexHeatmap/
+    install: {conda: bioconductor-complexheatmap}
+    io: {in: [csv, matrix, rds], out: [png, pdf, svg]}
+    tags: [heatmap, visualization, bioconductor]
+
+  - id: pheatmap
+    name: pheatmap
+    summary: 简单易用的 R 热图绘制包，支持聚类与注释
+    omics: [multiomics, transcriptomics]
+    stages: [visualization]
+    type: library
+    lang: R
+    license: GPL-2.0
+    home: https://cran.r-project.org/package=pheatmap
+    install: {conda: r-pheatmap}
+    io: {in: [csv, matrix], out: [png, pdf]}
+    tags: [heatmap, clustering, r]
+
+  - id: circlize
+    name: circlize
+    summary: R 环形基因组/多组学可视化框架
+    omics: [genomics, multiomics]
+    stages: [visualization]
+    type: library
+    lang: R
+    license: MIT
+    home: https://jokergoo.github.io/circlize_book/book/
+    install: {conda: r-circlize}
+    io: {in: [csv, bed, bedpe], out: [png, pdf, svg]}
+    tags: [circos, genome, visualization]
+
+  - id: igv
+    name: IGV
+    summary: 基因组浏览器，用于 BAM/VCF/BED/BigWig 的交互式检查
+    omics: [genomics, transcriptomics, epigenomics]
+    stages: [visualization, qc_preprocessing]
+    type: cli
+    lang: Java
+    license: MIT
+    home: https://igv.org/
+    install: {url: https://igv.org/doc/desktop/}
+    io: {in: [bam, vcf, bed, bigwig, fasta], out: [png, svg, session]}
+    platforms: [linux, macos, windows]
+    tags: [genome-browser, visualization, inspection]
+
+  - id: nextflow
+    name: Nextflow
+    summary: 数据流式工作流引擎，支持容器化、云与 HPC 执行
+    omics: [multiomics]
+    stages: [workflow_orchestration, reproducibility]
+    type: workflow
+    lang: Groovy/Java
+    license: Apache-2.0
+    home: https://www.nextflow.io/
+    repo: https://github.com/nextflow-io/nextflow
+    install: {bioconda: nextflow, url: https://www.nextflow.io/docs/latest/getstarted.html}
+    io: {in: [nf, config, samplesheet], out: [logs, results]}
+    tags: [workflow, pipeline, hpc, cloud]
+
+  - id: nf-core
+    name: nf-core
+    summary: 社区维护的 Nextflow 最佳实践流程集合
+    omics: [multiomics, genomics, transcriptomics, epigenomics, proteomics]
+    stages: [workflow_orchestration, reproducibility, benchmarking]
+    type: workflow
+    lang: Nextflow
+    license: MIT
+    home: https://nf-co.re/
+    repo: https://github.com/nf-core
+    install: {url: https://nf-co.re/usage/installation}
+    io: {in: [samplesheet, fastq, bam], out: [results, html]}
+    tags: [nextflow, pipeline, community]
+
+  - id: snakemake
+    name: Snakemake
+    summary: 基于 Python 的声明式工作流管理系统，强调可复现性
+    omics: [multiomics]
+    stages: [workflow_orchestration, reproducibility]
+    type: workflow
+    lang: Python
+    license: MIT
+    home: https://snakemake.readthedocs.io/
+    repo: https://github.com/snakemake/snakemake
+    install: {bioconda: snakemake, pip: snakemake}
+    io: {in: [snakefile, config, samplesheet], out: [logs, results]}
+    tags: [workflow, python, reproducibility]
+
+  - id: cwl
+    name: Common Workflow Language
+    summary: 描述命令行工具与工作流的开放标准，强调可移植性
+    omics: [multiomics]
+    stages: [workflow_orchestration, reproducibility]
+    type: workflow
+    lang: YAML/JSON
+    license: Apache-2.0
+    home: https://www.commonwl.org/
+    install: {pip: cwltool}
+    io: {in: [cwl, yaml, json], out: [results, json]}
+    tags: [workflow, standard, portable]
+
+  - id: wdl
+    name: WDL
+    summary: 面向生物信息学的可读工作流描述语言，Cromwell 等引擎执行
+    omics: [multiomics]
+    stages: [workflow_orchestration, reproducibility]
+    type: workflow
+    lang: WDL
+    license: MIT
+    home: https://openwdl.org/
+    install: {url: https://github.com/openwdl/wdl}
+    io: {in: [wdl, json], out: [results, json]}
+    tags: [workflow, standard, cromwell]
+
+  - id: docker
+    name: Docker
+    summary: 容器化运行时，封装工具依赖并保证环境一致性
+    omics: [multiomics]
+    stages: [reproducibility, workflow_orchestration]
+    type: cli
+    lang: Go
+    license: Apache-2.0
+    home: https://www.docker.com/
+    install: {url: https://docs.docker.com/get-docker/}
+    io: {in: [dockerfile, image, tar], out: [image, tar]}
+    platforms: [linux, macos, windows]
+    tags: [container, reproducibility, devops]
+
+  - id: singularity
+    name: Singularity / Apptainer
+    summary: HPC 友好的无守护进程容器运行时，广泛用于生信流程
+    omics: [multiomics]
+    stages: [reproducibility, workflow_orchestration]
+    type: cli
+    lang: Go
+    license: BSD-3-Clause
+    home: https://apptainer.org/
+    install: {url: https://apptainer.org/docs/admin/main/installation.html}
+    io: {in: [sif, def, docker_uri], out: [sif, sandbox]}
+    platforms: [linux]
+    tags: [container, hpc, reproducibility]
+
+  - id: conda
+    name: Conda
+    summary: 跨平台包与环境管理器，Bioconda 生态的基础
+    omics: [multiomics]
+    stages: [reproducibility, data_acquisition]
+    type: cli
+    lang: Python
+    license: BSD-3-Clause
+    home: https://docs.conda.io/
+    install: {url: https://docs.conda.io/projects/conda/en/latest/user-guide/install/}
+    io: {in: [environment_yml, spec], out: [env, lock]}
+    platforms: [linux, macos, windows]
+    tags: [environment, package-manager, reproducibility]
+
+  - id: mamba
+    name: Mamba
+    summary: Conda 的快速兼容实现，显著加速环境求解
+    omics: [multiomics]
+    stages: [reproducibility, data_acquisition]
+    type: cli
+    lang: C++/Python
+    license: BSD-3-Clause
+    home: https://mamba.readthedocs.io/
+    repo: https://github.com/mamba-org/mamba
+    install: {url: https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html}
+    io: {in: [environment_yml, spec], out: [env, lock]}
+    platforms: [linux, macos, windows]
+    tags: [environment, package-manager, fast]
+
+  - id: pixi
+    name: Pixi
+    summary: 基于 Conda 生态的快速跨平台项目环境与锁文件管理器
+    omics: [multiomics]
+    stages: [reproducibility, workflow_orchestration]
+    type: cli
+    lang: Rust
+    license: BSD-3-Clause
+    home: https://pixi.sh/
+    repo: https://github.com/prefix-dev/pixi
+    install: {url: https://pixi.sh/latest/installation/}
+    io: {in: [pixi_toml, lock], out: [env, lock]}
+    platforms: [linux, macos, windows]
+    tags: [environment, reproducibility, rust]
+    maturity: emerging
+
+  - id: bioconda
+    name: Bioconda
+    summary: 生物信息学 Conda 软件频道，提供大量工具的预编译包
+    omics: [multiomics]
+    stages: [reproducibility, data_acquisition]
+    type: resource
+    lang: Python
+    license: BSD-3-Clause
+    home: https://bioconda.github.io/
+    repo: https://github.com/bioconda/bioconda-recipes
+    install: {url: https://bioconda.github.io/}
+    io: {in: [recipe], out: [package]}
+    tags: [package-manager, conda, ecosystem]
+
+  - id: quarto
+    name: Quarto
+    summary: 科学出版与可复现报告系统，支持 R/Python/Julia 与多格式输出
+    omics: [multiomics]
+    stages: [reporting, reproducibility, visualization]
+    type: cli
+    lang: R/Python/JS
+    license: MIT
+    home: https://quarto.org/
+    install: {url: https://quarto.org/docs/get-started/}
+    io: {in: [qmd, ipynb, rmd], out: [html, pdf, docx, pptx]}
+    platforms: [linux, macos, windows]
+    tags: [report, publishing, reproducibility]
+
+  - id: jupyter
+    name: Jupyter
+    summary: 交互式计算笔记本环境，支持 Python/R/Julia 与可视化
+    omics: [multiomics]
+    stages: [reporting, visualization, reproducibility]
+    type: workflow
+    lang: Python
+    license: BSD-3-Clause
+    home: https://jupyter.org/
+    install: {pip: jupyter, conda: jupyterlab}
+    io: {in: [ipynb, csv, h5ad], out: [ipynb, html, png]}
+    platforms: [linux, macos, windows]
+    tags: [notebook, interactive, reporting]

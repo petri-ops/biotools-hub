@@ -1,0 +1,162 @@
+schema_version: "1.0"
+domain: structural_biology
+tools:
+  - id: colabfold
+    name: ColabFold
+    summary: 基于 AlphaFold2/ESMFold 的快速蛋白结构预测与复合物建模
+    omics: [structural_biology, proteomics]
+    stages: [structure_analysis, ml_modeling]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/sokrypton/ColabFold
+    install: {pip: colabfold, bioconda: colabfold}
+    io: {in: [fasta, a3m], out: [pdb, json, png]}
+    tags: [structure-prediction, alphafold, protein]
+    wrapper: {status: runnable, spec: specs/colabfold.yaml}
+
+  - id: foldseek
+    name: Foldseek
+    summary: 超快蛋白结构相似性搜索与结构数据库比对
+    omics: [structural_biology, proteomics]
+    stages: [structure_analysis, benchmarking]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/steineggerlab/foldseek
+    install: {bioconda: foldseek, container: quay.io/biocontainers/foldseek}
+    io: {in: [pdb, cif, fasta], out: [m8, tsv, html]}
+    tags: [structure-search, protein, alignment]
+    maturity: emerging
+
+  - id: alphafold3
+    name: AlphaFold 3
+    summary: DeepMind 的蛋白-核酸-配体复合物结构预测模型
+    omics: [structural_biology, interactomics]
+    stages: [structure_analysis, ml_modeling]
+    type: cli
+    lang: Python
+    license: Custom
+    home: https://github.com/google-deepmind/alphafold3
+    install: {url: https://github.com/google-deepmind/alphafold3}
+    io: {in: [json, fasta, mmcif], out: [cif, json, png]}
+    tags: [structure-prediction, complex, deep-learning]
+    maturity: emerging
+
+  - id: esmfold
+    name: ESMFold
+    summary: 基于 ESM-2 语言模型的端到端蛋白结构预测
+    omics: [structural_biology]
+    stages: [structure_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/facebookresearch/esm
+    install: {pip: fair-esm}
+    io: {in: [fasta], out: [pdb, json]}
+    tags: [structure-prediction, language-model, protein]
+
+  - id: pymol
+    name: PyMOL
+    summary: 分子结构可视化、比对、突变与图像制作
+    omics: [structural_biology]
+    stages: [structure_analysis, visualization]
+    type: cli
+    lang: Python/C++
+    license: Custom
+    home: https://pymol.org/
+    install: {conda: pymol-open-source}
+    io: {in: [pdb, cif, mol2], out: [png, pse, pdb]}
+    platforms: [linux, macos, windows]
+    tags: [visualization, structure, molecular-graphics]
+
+  - id: autodock-vina
+    name: AutoDock Vina
+    summary: 分子对接与结合构象搜索，广泛用于虚拟筛选
+    omics: [structural_biology, pharmacogenomics]
+    stages: [structure_analysis, ml_modeling]
+    type: cli
+    lang: C++
+    license: Apache-2.0
+    home: https://vina.scripps.edu/
+    install: {bioconda: vina}
+    io: {in: [pdbqt, pdb, conf], out: [pdbqt, txt]}
+    tags: [docking, virtual-screening, drug-discovery]
+
+  - id: gnina
+    name: Gnina
+    summary: 基于深度学习的分子对接与打分工具
+    omics: [structural_biology, pharmacogenomics]
+    stages: [structure_analysis, ml_modeling]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/gnina/gnina
+    install: {bioconda: gnina}
+    io: {in: [pdb, sdf, pdbqt], out: [sdf, pdbqt, txt]}
+    tags: [docking, deep-learning, drug-discovery]
+
+  - id: gromacs
+    name: GROMACS
+    summary: 高性能分子动力学模拟，适合蛋白/膜/小分子体系
+    omics: [structural_biology]
+    stages: [structure_analysis, ml_modeling]
+    type: cli
+    lang: C++
+    license: LGPL-2.1
+    home: https://www.gromacs.org/
+    install: {bioconda: gromacs}
+    io: {in: [gro, pdb, mdp, top], out: [xtc, edr, gro, xvg]}
+    tags: [molecular-dynamics, simulation, hpc]
+
+  - id: openmm
+    name: OpenMM
+    summary: 可编程分子动力学引擎，支持 GPU 与自定义力场
+    omics: [structural_biology]
+    stages: [structure_analysis, ml_modeling]
+    type: library
+    lang: Python/C++
+    license: MIT
+    home: https://openmm.org/
+    install: {conda: openmm, pip: openmm}
+    io: {in: [pdb, xml, pdbx], out: [dcd, pdb, csv]}
+    tags: [molecular-dynamics, gpu, simulation]
+
+  - id: rdkit
+    name: RDKit
+    summary: 化学信息学工具包，分子描述符、指纹、构象与反应处理
+    omics: [pharmacogenomics, metabolomics, structural_biology]
+    stages: [structure_analysis, ml_modeling, data_acquisition]
+    type: library
+    lang: Python/C++
+    license: BSD-3-Clause
+    home: https://www.rdkit.org/
+    install: {pip: rdkit, conda: rdkit}
+    io: {in: [sdf, smiles, mol2], out: [sdf, csv, png]}
+    tags: [cheminformatics, descriptors, drug-discovery]
+
+  - id: deepchem
+    name: DeepChem
+    summary: 面向药物发现与分子机器学习的深度学习框架
+    omics: [pharmacogenomics, structural_biology]
+    stages: [ml_modeling, structure_analysis]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://deepchem.io/
+    install: {pip: deepchem, conda: deepchem}
+    io: {in: [csv, sdf, smiles], out: [pkl, csv, json]}
+    tags: [deep-learning, drug-discovery, molecules]
+
+  - id: pyrosetta
+    name: PyRosetta
+    summary: Rosetta 分子建模与蛋白设计的 Python 接口
+    omics: [structural_biology]
+    stages: [structure_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: Custom
+    home: https://www.pyrosetta.org/
+    install: {url: https://www.pyrosetta.org/downloads}
+    io: {in: [pdb, params], out: [pdb, score, png]}
+    tags: [protein-design, modeling, rosetta]

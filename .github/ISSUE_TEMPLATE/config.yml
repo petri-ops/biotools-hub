@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/petri-ops/biotools-hub/security/advisories/new
+    about: 请通过私有安全公告报告漏洞，不要公开 issue。
+  - name: 讨论与问题
+    url: https://github.com/petri-ops/biotools-hub/discussions
+    about: 使用问题、设计讨论请走 Discussions。

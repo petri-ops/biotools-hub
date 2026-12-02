@@ -1,0 +1,470 @@
+schema_version: "1.0"
+domain: microbiome
+tools:
+  - id: kraken2
+    name: Kraken 2
+    summary: 基于 k-mer 的快速宏基因组物种分类与丰度估计
+    omics: [metagenomics, microbiomics]
+    stages: [microbiome_analysis, quantification, qc_preprocessing]
+    type: cli
+    lang: C++
+    license: MIT
+    home: https://github.com/DerrickWood/kraken2
+    install: {bioconda: kraken2, container: quay.io/biocontainers/kraken2}
+    io: {in: [fastq, fasta], out: [report, tsv, txt]}
+    tags: [taxonomy, kmer, metagenomics]
+    wrapper: {status: runnable, spec: specs/kraken2.yaml}
+
+  - id: bracken
+    name: Bracken
+    summary: 基于 Kraken 输出估计物种/属水平丰度的贝叶斯重估计工具
+    omics: [metagenomics, microbiomics]
+    stages: [microbiome_analysis, quantification]
+    type: cli
+    lang: C++/Python
+    license: MIT
+    home: https://github.com/jenniferlu717/Bracken
+    install: {bioconda: bracken, container: quay.io/biocontainers/bracken}
+    io: {in: [report, kmer_db], out: [tsv, txt]}
+    tags: [abundance, taxonomy, kraken]
+    wrapper: {status: runnable, spec: specs/bracken.yaml}
+
+  - id: metaphlan
+    name: MetaPhlAn
+    summary: 基于标记基因的宏基因组物种/菌株水平相对丰度分析
+    omics: [metagenomics, microbiomics]
+    stages: [microbiome_analysis, quantification]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/biobakery/MetaPhlAn
+    install: {bioconda: metaphlan, pip: metaphlan}
+    io: {in: [fastq, bowtie2out], out: [profile, txt, biom]}
+    tags: [marker-gene, taxonomy, biobakery]
+    wrapper: {status: runnable, spec: specs/metaphlan.yaml}
+
+  - id: megahit
+    name: MEGAHIT
+    summary: 快速低内存的宏基因组 de novo 组装器
+    omics: [metagenomics]
+    stages: [alignment_assembly]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/voutcn/megahit
+    install: {bioconda: megahit}
+    io: {in: [fastq], out: [fasta, gfa, txt]}
+    tags: [assembly, metagenomics, short-read]
+    wrapper: {status: runnable, spec: specs/megahit.yaml}
+
+  - id: metabat2
+    name: MetaBAT 2
+    summary: 基于覆盖度与四核苷酸频率的宏基因组 binning
+    omics: [metagenomics]
+    stages: [microbiome_analysis, alignment_assembly]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://bitbucket.org/berkeleylab/metabat
+    install: {bioconda: metabat2}
+    io: {in: [fasta, bam, depth], out: [fasta, txt]}
+    tags: [binning, metagenome, mag]
+    wrapper: {status: runnable, spec: specs/metabat2.yaml}
+
+  - id: checkm2
+    name: CheckM2
+    summary: 基于机器学习的 MAG 完整度与污染度评估
+    omics: [metagenomics]
+    stages: [benchmarking, microbiome_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/chklovski/CheckM2
+    install: {bioconda: checkm2, pip: checkm2}
+    io: {in: [fasta_dir, fasta], out: [tsv, txt]}
+    tags: [mag, completeness, contamination]
+    wrapper: {status: runnable, spec: specs/checkm2.yaml}
+
+  - id: prokka
+    name: Prokka
+    summary: 快速原核基因组/宏基因组 contig 注释流程
+    omics: [metagenomics, genomics]
+    stages: [variant_annotation, functional_analysis]
+    type: cli
+    lang: Perl
+    license: GPL-3.0
+    home: https://github.com/tseemann/prokka
+    install: {bioconda: prokka}
+    io: {in: [fasta], out: [gff, faa, ffn, txt]}
+    tags: [annotation, prokaryote, genome]
+    wrapper: {status: runnable, spec: specs/prokka.yaml}
+
+  - id: amrfinderplus
+    name: AMRFinderPlus
+    summary: NCBI 抗微生物药物耐药基因与毒力因子注释
+    omics: [metagenomics, clinical_genomics]
+    stages: [functional_analysis, interpretation]
+    type: cli
+    lang: C++/Python
+    license: Public Domain
+    home: https://github.com/ncbi/amr
+    install: {bioconda: ncbi-amrfinderplus}
+    io: {in: [fasta, faa, gff], out: [tsv, txt]}
+    tags: [amr, resistance, ncbi]
+    wrapper: {status: runnable, spec: specs/amrfinderplus.yaml}
+
+  - id: humann
+    name: HUMAnN
+    summary: 宏基因组/宏转录组功能通路与基因家族丰度分析
+    omics: [metagenomics, microbiomics]
+    stages: [functional_analysis, quantification]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/biobakery/humann
+    install: {bioconda: humann, pip: humann}
+    io: {in: [fastq, fasta], out: [tsv, biom, txt]}
+    tags: [functional-profile, pathway, biobakery]
+
+  - id: diamond
+    name: DIAMOND
+    summary: 超快蛋白序列比对器，常用于宏基因组功能注释
+    omics: [metagenomics, proteomics]
+    stages: [functional_analysis, alignment_assembly]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/bbuchfink/diamond
+    install: {bioconda: diamond}
+    io: {in: [fasta, dmnd], out: [m8, tsv, xml]}
+    tags: [alignment, protein, metagenomics]
+
+  - id: mmseqs2
+    name: MMseqs2
+    summary: 超快序列搜索与聚类，支持蛋白/核酸与大规模数据库
+    omics: [metagenomics, genomics, proteomics]
+    stages: [functional_analysis, alignment_assembly, benchmarking]
+    type: cli
+    lang: C++
+    license: GPL-3.0
+    home: https://github.com/soedinglab/MMseqs2
+    install: {bioconda: mmseqs2, container: quay.io/biocontainers/mmseqs2}
+    io: {in: [fasta, fastq], out: [m8, tsv, fasta]}
+    tags: [sequence-search, clustering, metagenomics]
+    wrapper: {status: runnable, spec: specs/mmseqs2.yaml}
+
+  - id: eggnog-mapper
+    name: eggNOG-mapper
+    summary: 基于 eggNOG 正交群的功能注释与 GO/KEGG 映射
+    omics: [metagenomics, genomics, transcriptomics]
+    stages: [functional_analysis, variant_annotation]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/eggnogdb/eggnog-mapper
+    install: {bioconda: eggnog-mapper, pip: eggnog-mapper}
+    io: {in: [fasta, faa], out: [tsv, csv, txt]}
+    tags: [orthology, functional-annotation, go]
+
+  - id: kofamscan
+    name: KofamScan
+    summary: 基于 KOfam HMM 的 KEGG 直系同源功能注释
+    omics: [metagenomics, genomics]
+    stages: [functional_analysis, variant_annotation]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/takaram/kofam_scan
+    install: {bioconda: kofamscan}
+    io: {in: [faa, fasta], out: [txt, tsv]}
+    tags: [kegg, hmm, functional-annotation]
+
+  - id: antismash
+    name: antiSMASH
+    summary: 细菌/真菌次级代谢产物生物合成基因簇识别与注释
+    omics: [metagenomics, genomics]
+    stages: [functional_analysis, variant_annotation, interpretation]
+    type: cli
+    lang: Python
+    license: AGPL-3.0
+    home: https://antismash.secondarymetabolites.org/
+    install: {bioconda: antismash, pip: antismash}
+    io: {in: [fasta, gbk], out: [gbk, html, tsv]}
+    tags: [biosynthetic-gene-cluster, natural-product, secondary-metabolism]
+
+  - id: genomad
+    name: geNomad
+    summary: 从宏基因组/组装中识别质粒与病毒序列并进行分类
+    omics: [metagenomics]
+    stages: [microbiome_analysis, functional_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/apcamargo/genomad
+    install: {bioconda: genomad, pip: genomad}
+    io: {in: [fasta], out: [tsv, fasta, txt]}
+    tags: [plasmid, virus, mobile-genetic-element]
+    maturity: emerging
+
+  - id: virsorter2
+    name: VirSorter2
+    summary: 基于多分类器的病毒序列识别与质量控制
+    omics: [metagenomics]
+    stages: [microbiome_analysis, functional_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/jiarong/VirSorter2
+    install: {bioconda: virsorter2, pip: virsorter2}
+    io: {in: [fasta], out: [tsv, fasta, txt]}
+    tags: [virus, virome, metagenomics]
+
+  - id: checkv
+    name: CheckV
+    summary: 病毒基因组完整度、污染度与基因组长度评估
+    omics: [metagenomics]
+    stages: [benchmarking, microbiome_analysis]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://bitbucket.org/berkeleylab/checkv
+    install: {bioconda: checkv}
+    io: {in: [fasta], out: [tsv, txt]}
+    tags: [virus, completeness, virome]
+
+  - id: sourmash
+    name: sourmash
+    summary: 基于 MinHash 的大规模序列比较、分类与相似性检索
+    omics: [metagenomics, genomics]
+    stages: [microbiome_analysis, benchmarking, data_acquisition]
+    type: cli
+    lang: Python/Rust
+    license: BSD-3-Clause
+    home: https://sourmash.readthedocs.io/
+    repo: https://github.com/sourmash-bio/sourmash
+    install: {bioconda: sourmash, pip: sourmash}
+    io: {in: [fasta, fastq, sig], out: [sig, csv, txt]}
+    tags: [minhash, sketching, metagenomics]
+
+  - id: maxbin2
+    name: MaxBin 2.0
+    summary: 基于多覆盖度与四核苷酸频率的宏基因组 binning
+    omics: [metagenomics]
+    stages: [microbiome_analysis]
+    type: cli
+    lang: C++/Perl
+    license: BSD-3-Clause
+    home: https://sourceforge.net/projects/maxbin2/
+    install: {bioconda: maxbin2}
+    io: {in: [fasta, bam, depth], out: [fasta, txt]}
+    tags: [binning, mag, metagenome]
+
+  - id: semibin2
+    name: SemiBin2
+    summary: 基于半监督深度学习的宏基因组 binning
+    omics: [metagenomics]
+    stages: [microbiome_analysis, ml_modeling]
+    type: cli
+    lang: Python
+    license: MIT
+    home: https://github.com/BigDataBiology/SemiBin
+    install: {bioconda: semibin, pip: semibin}
+    io: {in: [fasta, bam], out: [fasta, tsv]}
+    tags: [binning, deep-learning, mag]
+    maturity: emerging
+
+  - id: gtdb-tk
+    name: GTDB-Tk
+    summary: 基于 GTDB 参考树的 MAG 分类学注释
+    omics: [metagenomics]
+    stages: [microbiome_analysis, variant_annotation]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/Ecogenomics/GTDBTk
+    install: {bioconda: gtdbtk, pip: gtdbtk}
+    io: {in: [fasta_dir, fasta], out: [tsv, tree, txt]}
+    tags: [taxonomy, gtdb, mag]
+
+  - id: bakta
+    name: Bakta
+    summary: 原核基因组快速注释，提供比 Prokka 更新的数据库
+    omics: [metagenomics, genomics]
+    stages: [variant_annotation, functional_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/oschwengers/bakta
+    install: {bioconda: bakta, pip: bakta}
+    io: {in: [fasta], out: [gff3, faa, tsv, txt]}
+    tags: [annotation, prokaryote, genome]
+    maturity: emerging
+
+  - id: rgi
+    name: RGI
+    summary: 基于 CARD 数据库的抗微生物药物耐药基因注释
+    omics: [metagenomics, clinical_genomics]
+    stages: [functional_analysis, interpretation]
+    type: cli
+    lang: Python
+    license: Custom
+    home: https://github.com/arpcard/rgi
+    install: {bioconda: rgi, pip: rgi}
+    io: {in: [fasta, faa, gff], out: [txt, json, tsv]}
+    tags: [amr, card, resistance]
+
+  - id: abricate
+    name: ABRicate
+    summary: 批量 resistance/virulence 基因筛查，整合多个数据库
+    omics: [metagenomics, clinical_genomics]
+    stages: [functional_analysis, interpretation]
+    type: cli
+    lang: Perl
+    license: GPL-3.0
+    home: https://github.com/tseemann/abricate
+    install: {bioconda: abricate}
+    io: {in: [fasta, gff], out: [tsv, txt]}
+    tags: [amr, virulence, screening]
+
+  - id: mob-suite
+    name: MOB-suite
+    summary: 质粒重建、分型、宿主范围与可移动性分析
+    omics: [metagenomics, genomics]
+    stages: [microbiome_analysis, functional_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/phac-nml/mob-suite
+    install: {bioconda: mob-suite, pip: mob-suite}
+    io: {in: [fasta, gff], out: [tsv, fasta, txt]}
+    tags: [plasmid, mobility, amr]
+
+  - id: mlst
+    name: MLST
+    summary: 多位点序列分型与序列型鉴定
+    omics: [microbiomics, metagenomics]
+    stages: [microbiome_analysis, interpretation]
+    type: cli
+    lang: Perl
+    license: GPL-2.0
+    home: https://github.com/tseemann/mlst
+    install: {bioconda: mlst}
+    io: {in: [fasta, fastq], out: [tsv, txt]}
+    tags: [typing, mlst, epidemiology]
+
+  - id: snippy
+    name: Snippy
+    summary: 细菌全基因组 SNP 检测、核心基因组比对与快速分型
+    omics: [genomics, microbiomics]
+    stages: [variant_calling, phylogenetic_analysis, alignment_assembly]
+    type: cli
+    lang: Perl/Python
+    license: GPL-2.0
+    home: https://github.com/tseemann/snippy
+    install: {bioconda: snippy}
+    io: {in: [fastq, fasta, gff], out: [vcf, aln, txt]}
+    tags: [snp, bacteria, outbreak, phylogeny]
+
+  - id: qiime2
+    name: QIIME 2
+    summary: 微生物组扩增子/宏基因组分析平台，插件化流程与可视化
+    omics: [microbiomics, metagenomics]
+    stages: [microbiome_analysis, qc_preprocessing, visualization, reporting]
+    type: workflow
+    lang: Python/R
+    license: BSD-3-Clause
+    home: https://qiime2.org/
+    install: {url: https://qiime2.org/}
+    io: {in: [fastq, qza, csv], out: [qza, qzv, tsv]}
+    tags: [amplicon, microbiome, plugin]
+
+  - id: dada2
+    name: DADA2
+    summary: 扩增子序列去噪、ASV 推断与物种分类
+    omics: [microbiomics]
+    stages: [qc_preprocessing, microbiome_analysis, quantification]
+    type: library
+    lang: R
+    license: LGPL-3.0
+    home: https://benjjneb.github.io/dada2/
+    install: {conda: bioconductor-dada2}
+    io: {in: [fastq, fasta], out: [rds, csv, fasta]}
+    tags: [amplicon, asv, denoising]
+
+  - id: phyloseq
+    name: phyloseq
+    summary: 微生物组丰度表、分类与元数据的统一分析与可视化框架
+    omics: [microbiomics]
+    stages: [microbiome_analysis, statistical_testing, visualization]
+    type: library
+    lang: R
+    license: AGPL-3.0
+    home: https://bioconductor.org/packages/phyloseq/
+    install: {conda: bioconductor-phyloseq}
+    io: {in: [biom, csv, fasta, tree], out: [rds, csv, png]}
+    tags: [microbiome, diversity, bioconductor]
+
+  - id: lefse
+    name: LEfSe
+    summary: 微生物组差异丰度分析，结合 Kruskal-Wallis 与 LDA 效应量
+    omics: [microbiomics]
+    stages: [differential_analysis, microbiome_analysis]
+    type: cli
+    lang: Python/R
+    license: GPL-3.0
+    home: https://github.com/SegataLab/lefse
+    install: {bioconda: lefse, pip: lefse}
+    io: {in: [txt, csv], out: [txt, png, pdf]}
+    tags: [differential-abundance, lda, microbiome]
+
+  - id: ancombc2
+    name: ANCOM-BC2
+    summary: 微生物组组成性数据的偏差校正差异丰度分析
+    omics: [microbiomics]
+    stages: [differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/ANCOMBC/
+    install: {conda: bioconductor-ancombc}
+    io: {in: [rds, csv, biom], out: [csv, rds, png]}
+    tags: [differential-abundance, compositional, microbiome]
+
+  - id: maaslin2
+    name: MaAsLin 2
+    summary: 多变量线性混合模型微生物组关联分析
+    omics: [microbiomics, metagenomics]
+    stages: [differential_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: MIT
+    home: https://huttenhower.sph.harvard.edu/maaslin/
+    install: {conda: r-maaslin2}
+    io: {in: [csv, tsv, taxonomy], out: [tsv, pdf]}
+    tags: [association, mixed-model, microbiome]
+
+  - id: picrust2
+    name: PICRUSt2
+    summary: 从 16S ASV 推断功能通路与酶丰度
+    omics: [microbiomics, metagenomics]
+    stages: [functional_analysis, microbiome_analysis]
+    type: cli
+    lang: Python
+    license: GPL-3.0
+    home: https://github.com/picrust/picrust2
+    install: {bioconda: picrust2, pip: picrust2}
+    io: {in: [fasta, biom, csv], out: [tsv, biom, txt]}
+    tags: [functional-prediction, 16s, pathway]
+
+  - id: decontam
+    name: decontam
+    summary: 基于阴性对照与 DNA 浓度的微生物组污染识别
+    omics: [microbiomics, metagenomics]
+    stages: [qc_preprocessing, microbiome_analysis]
+    type: library
+    lang: R
+    license: Artistic-2.0
+    home: https://bioconductor.org/packages/decontam/
+    install: {conda: bioconductor-decontam}
+    io: {in: [rds, csv, biom], out: [rds, csv, png]}
+    tags: [contamination, negative-control, microbiome]

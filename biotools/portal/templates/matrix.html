@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-head">
+  <div>
+    <span class="eyebrow">Coverage</span>
+    <h1>组学 × 分析阶段覆盖矩阵</h1>
+    <p class="lede">每个单元格表示该组学在该阶段有多少个工具条目。深色代表覆盖更密，不代表质量更高。</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="table-wrap matrix-wrap">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th class="matrix-corner">组学 / 阶段</th>
+          {% for stage in stage_labels %}
+          <th class="matrix-stage"><span>{{ stage.label }}</span></th>
+          {% endfor %}
+          <th class="matrix-total">合计</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in matrix_rows %}
+        <tr>
+          <th class="matrix-omics"><a href="{{ root }}catalog/?omics={{ row.omics }}">{{ row.label }}</a></th>
+          {% for cell in row.cells %}
+          <td class="matrix-cell" style="background: rgba(21, 101, 192, {{ cell.alpha }})"
+              title="{{ row.label }} · {{ cell.label }}: {{ cell.count }}">
+            {% if cell.count %}<span>{{ cell.count }}</span>{% endif %}
+          </td>
+          {% endfor %}
+          <td class="matrix-total">{{ row.total }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="matrix-legend">
+    <span class="muted">覆盖密度</span>
+    <span class="legend-box" style="background: rgba(21,101,192,.08)"></span>
+    <span class="legend-box" style="background: rgba(21,101,192,.28)"></span>
+    <span class="legend-box" style="background: rgba(21,101,192,.5)"></span>
+    <span class="legend-box" style="background: rgba(21,101,192,.66)"></span>
+  </div>
+</section>
+{% endblock %}

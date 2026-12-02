@@ -1,0 +1,76 @@
+schema_version: "1.0"
+id: squidpy
+name: Squidpy
+version: "1.6"
+summary: 空间组学邻域富集、Moran's I 与空间可视化
+homepage: https://squidpy.readthedocs.io/
+license: BSD-3-Clause
+omics: [spatial, single_cell, transcriptomics]
+stages: [spatial_analysis, singlecell_analysis, visualization]
+tool_type: library
+execution:
+  mode: script
+  script_file: squidpy.py
+  script_lang: python
+inputs:
+  - {name: input, type: file, format: h5ad, required: true, description: "含 adata.obsm['spatial'] 的 h5ad"}
+params:
+  - {name: cluster_key, type: string, default: leiden, description: 细胞/空间域标签列}
+  - {name: n_neighs, type: int, default: 6}
+  - {name: n_rings, type: int, default: 1}
+  - {name: n_genes, type: int, default: 200, description: Moran's I 检验基因数}
+  - {name: n_perms, type: int, default: 100}
+  - {name: threads, type: int, default: 4}
+outputs:
+  - {name: summary, type: file, path: "squidpy_summary.json"}
+  - {name: nhood, type: file, path: "squidpy_nhood_zscore.csv"}
+  - {name: moran, type: file, path: "squidpy_moran.csv"}
+  - {name: spatial, type: file, path: "squidpy_spatial.png"}
+results:
+  - {id: summary, path: "squidpy_summary.json", format: json, description: 空间分析汇总, primary: true}
+  - {id: nhood, path: "squidpy_nhood_zscore.csv", format: csv, description: 邻域富集 z-score, preview: true}
+  - {id: moran, path: "squidpy_moran.csv", format: csv, description: Moran's I 结果, preview: true}
+  - {id: spatial, path: "squidpy_spatial.png", format: png, description: 空间聚类图}
+metrics:
+  - id: spots
+    label: 空间位点数
+    type: int
+    source: {kind: json, file: summary, path: spots}
+    reference: ">= 100"
+  - id: clusters
+    label: 空间域/细胞类型数
+    type: int
+    source: {kind: json, file: summary, path: clusters}
+    reference: ">= 2"
+  - id: moran_genes
+    label: Moran's I 检验基因数
+    type: int
+    source: {kind: json, file: summary, path: moran_genes}
+  - id: moran_significant
+    label: 显著空间可变基因数
+    type: int
+    source: {kind: json, file: summary, path: moran_significant}
+interpretation:
+  rules:
+    - id: few_spots
+      when: spots < 100
+      level: warning
+      title: 空间位点偏少
+      message: 仅 {spots} 个空间位点。
+      suggestion: 检查组织切片、barcode 判定与 QC 过滤。
+    - id: few_clusters
+      when: clusters < 2
+      level: warning
+      title: 空间域数量不足
+      message: 仅 {clusters} 个空间域/细胞类型。
+      suggestion: 检查聚类分辨率、标注列与组织异质性。
+    - id: no_spatial_genes
+      when: moran_genes < 1
+      level: info
+      title: 未计算空间可变基因
+      message: 未获得 Moran's I 结果。
+      suggestion: 检查基因过滤、表达矩阵与空间坐标是否匹配。
+  disclaimer: 邻域富集依赖邻域定义与聚类标签；空间共定位不等于细胞通讯或因果关系。
+report:
+  include_previews: true
+  preview_rows: 8

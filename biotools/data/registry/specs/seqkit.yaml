@@ -1,0 +1,76 @@
+schema_version: "1.0"
+id: seqkit
+name: SeqKit
+version: "2.8.2"
+summary: FASTA/FASTQ 序列统计、过滤、转换与抽样工具包
+homepage: https://bioinf.shenwei.me/seqkit/
+license: MIT
+omics: [genomics, transcriptomics, metagenomics]
+stages: [qc_preprocessing, data_acquisition]
+tool_type: cli
+execution:
+  mode: command
+  command: seqkit stats -a -T {inputs.reads} -o {outputs.stats} {flags}
+inputs:
+  - {name: reads, type: file, format: fasta/fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-j", description: 线程数}
+  - {name: line_width, type: int, default: null, flag: "-w"}
+outputs:
+  - {name: stats, type: file, path: "seqkit_stats.tsv"}
+results:
+  - {id: stats, path: "seqkit_stats.tsv", format: tsv, description: 序列统计表, primary: true, preview: true}
+metrics:
+  - id: num_seqs
+    label: 序列数
+    type: int
+    source: {kind: tsv, file: stats, column: num_seqs, row: 0}
+    reference: ">= 1,000,000"
+  - id: sum_len
+    label: 总长度
+    type: int
+    unit: bp
+    source: {kind: tsv, file: stats, column: sum_len, row: 0}
+  - id: avg_len
+    label: 平均长度
+    type: float
+    unit: bp
+    source: {kind: tsv, file: stats, column: avg_len, row: 0}
+  - id: n50
+    label: N50
+    type: int
+    unit: bp
+    source: {kind: tsv, file: stats, column: N50, row: 0}
+  - id: q30
+    label: Q30 比例
+    type: percent
+    source: {kind: tsv, file: stats, column: "Q30(%)", row: 0}
+    reference: ">= 80%"
+  - id: gc
+    label: GC 比例
+    type: percent
+    source: {kind: tsv, file: stats, column: "GC(%)", row: 0}
+interpretation:
+  rules:
+    - id: low_sequences
+      when: num_seqs < 1000000
+      level: warning
+      title: 序列数偏低
+      message: 仅 {num_seqs} 条序列。
+      suggestion: 确认测序深度与目标分析需求；低深度会影响检测灵敏度。
+    - id: low_q30
+      when: q30 < 80
+      level: warning
+      title: Q30 偏低
+      message: Q30 为 {q30}%。
+      suggestion: 检查建库与测序质量；必要时修剪低质量末端。
+    - id: extreme_gc
+      when: gc < 20 or gc > 80
+      level: warning
+      title: GC 比例异常
+      message: GC 比例为 {gc}%。
+      suggestion: 检查物种、污染或扩增偏差是否与预期一致。
+  disclaimer: SeqKit 统计是序列层面的描述性指标，不替代比对率、覆盖度与重复率评估。
+report:
+  include_previews: true
+  preview_rows: 5

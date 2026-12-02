@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-head">
+  <div>
+    <span class="eyebrow">Catalog</span>
+    <h1>工具目录</h1>
+    <p class="lede">按名称、组学、阶段、类型和封装状态筛选。点击工具查看输入、参数、指标、规则和命令示例。</p>
+  </div>
+  <div class="page-head-stat"><strong>{{ total }}</strong><span>个条目</span></div>
+</section>
+
+<section class="container">
+  <div class="filter-bar">
+    <input id="catalog-search" type="search" placeholder="搜索名称、ID、用途、标签…">
+    <select id="filter-omics">
+      <option value="">全部组学</option>
+      {% for item in omics %}<option value="{{ item.id }}">{{ item.label }}</option>{% endfor %}
+    </select>
+    <select id="filter-stage">
+      <option value="">全部阶段</option>
+      {% for item in stages %}<option value="{{ item.id }}">{{ item.label }}</option>{% endfor %}
+    </select>
+    <select id="filter-type">
+      <option value="">全部类型</option>
+      <option value="cli">CLI</option>
+      <option value="library">Library</option>
+      <option value="workflow">Workflow</option>
+      <option value="web">Web</option>
+      <option value="resource">Resource</option>
+    </select>
+    <select id="filter-wrapper">
+      <option value="">全部封装状态</option>
+      <option value="runnable">可运行</option>
+      <option value="catalog_only">仅目录</option>
+      <option value="planned">计划中</option>
+      <option value="spec">规范</option>
+    </select>
+    <button class="btn btn-small" id="reset-filters" type="button">重置</button>
+  </div>
+  <div class="catalog-count" id="catalog-count">显示 {{ total }} / {{ total }} 个工具</div>
+
+  <div class="table-wrap">
+    <table class="catalog-table" id="catalog-table">
+      <thead>
+        <tr>
+          <th>工具</th>
+          <th>用途</th>
+          <th>组学 / 阶段</th>
+          <th>类型</th>
+          <th>封装</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tool in tools %}
+        <tr class="tool-row"
+            data-id="{{ tool.id }}"
+            data-search="{{ tool.search_text }}"
+            data-omics="{{ tool.omics|join(' ') }}"
+            data-stages="{{ tool.stages|join(' ') }}"
+            data-type="{{ tool.type }}"
+            data-wrapper="{{ tool.wrapper.status }}">
+          <td>
+            <a class="tool-name" href="{{ root }}tools/{{ tool.id }}/">{{ tool.name }}</a>
+            <div class="mono muted">{{ tool.id }}</div>
+          </td>
+          <td class="summary-cell">{{ tool.summary }}</td>
+          <td>
+            <div class="chips">
+              {% for label in tool.omics_display[:2] %}<span class="chip">{{ label }}</span>{% endfor %}
+              {% if tool.omics_display|length > 2 %}<span class="chip chip-more">+{{ tool.omics_display|length - 2 }}</span>{% endif %}
+            </div>
+            <div class="chips chips-stages">
+              {% for label in tool.stages_display[:2] %}<span class="chip chip-stage">{{ label }}</span>{% endfor %}
+            </div>
+          </td>
+          <td><span class="badge">{{ tool.type_label }}</span></td>
+          <td>
+            <span class="badge {% if tool.wrapper.status == 'runnable' %}badge-run{% endif %}">{{ tool.wrapper_label }}</span>
+            <div class="muted small">{{ tool.review_label }}</div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="empty-state" id="catalog-empty" hidden>没有匹配的工具。试试清空筛选条件。</div>
+</section>
+{% endblock %}

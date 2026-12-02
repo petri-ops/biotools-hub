@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "before_filtering": {
+      "total_reads": 1200000,
+      "total_bases": 180000000,
+      "q20_rate": 0.96,
+      "q30_rate": 0.92,
+      "gc_content": 0.48
+    },
+    "after_filtering": {
+      "total_reads": 850000,
+      "total_bases": 125000000,
+      "q20_rate": 0.97,
+      "q30_rate": 0.94,
+      "gc_content": 0.47
+    }
+  },
+  "filtering_result": {
+    "passed_filter_reads": 850000,
+    "low_quality_reads": 120000,
+    "too_many_N_reads": 5000,
+    "too_short_reads": 220000,
+    "too_long_reads": 5000
+  },
+  "duplication": {
+    "rate": 0.62
+  },
+  "command": "fastp (mock fixture for biotools-hub demo)"
+}

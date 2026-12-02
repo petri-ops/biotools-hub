@@ -1,0 +1,71 @@
+schema_version: "1.0"
+id: salmon
+name: Salmon
+version: "1.10.2"
+summary: 基于选择性比对的转录本定量，输出 TPM/NumReads 与 mapping 统计
+homepage: https://combine-lab.github.io/salmon/
+license: GPL-3.0
+omics: [transcriptomics, single_cell]
+stages: [quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      salmon quant -i {inputs.index} -l {params.lib_type} -1 {inputs.r1} -2 {inputs.r2}
+      -p {params.threads} -o {outdir}/quant {flags};
+    else
+      salmon quant -i {inputs.index} -l {params.lib_type} -r {inputs.r1}
+      -p {params.threads} -o {outdir}/quant {flags};
+    fi
+inputs:
+  - {name: index, type: dir, required: true, description: Salmon 转录本索引目录}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "-p", exclude_from_flags: true}
+  - {name: lib_type, type: string, default: A, flag: "-l", exclude_from_flags: true, description: 文库类型，A 为自动推断}
+  - {name: validate_mappings, type: bool, default: true, flag: "--validateMappings"}
+  - {name: gc_bias, type: bool, default: true, flag: "--gcBias"}
+  - {name: seq_bias, type: bool, default: true, flag: "--seqBias"}
+outputs:
+  - {name: quant, type: file, path: "quant/quant.sf"}
+  - {name: meta, type: file, path: "quant/aux_info/meta_info.json"}
+  - {name: lib_counts, type: file, path: "quant/lib_format_counts.json"}
+results:
+  - {id: quant, path: "quant/quant.sf", format: tsv, description: 转录本定量表, primary: true, preview: true}
+  - {id: meta, path: "quant/aux_info/meta_info.json", format: json, description: 定量运行统计}
+  - {id: lib_counts, path: "quant/lib_format_counts.json", format: json, description: 文库格式与比对统计}
+metrics:
+  - id: processed
+    label: 处理片段数
+    type: int
+    source: {kind: json, file: meta, path: num_processed}
+    reference: ">= 1,000,000"
+  - id: mapped
+    label: 比对片段数
+    type: int
+    source: {kind: json, file: meta, path: num_mapped}
+  - id: mapping_rate
+    label: 比对率
+    type: percent
+    source: {kind: json, file: meta, path: percent_mapped}
+    reference: ">= 70%"
+interpretation:
+  rules:
+    - id: low_mapping
+      when: mapping_rate < 70
+      level: warning
+      title: 转录本比对率偏低
+      message: Salmon 比对率为 {mapping_rate}%。
+      suggestion: 检查转录本参考、文库类型、rRNA/污染与读长质量。
+    - id: low_depth
+      when: processed < 1000000
+      level: warning
+      title: 定量深度偏低
+      message: 仅处理 {processed} 个片段。
+      suggestion: 确认表达定量所需深度；低深度会增加 TPM 抽样误差。
+  disclaimer: Salmon 的 mapping rate 依赖转录本索引与文库类型；与基因组比对率不可直接比较。
+report:
+  include_previews: true
+  preview_rows: 5

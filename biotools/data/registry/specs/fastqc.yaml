@@ -1,0 +1,88 @@
+schema_version: "1.0"
+id: fastqc
+name: FastQC
+version: "0.12.1"
+summary: 测序读长质量控制，输出逐碱基质量、GC、接头与过表达序列统计
+homepage: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+license: GPL-3.0
+omics: [genomics, transcriptomics, epigenomics, metagenomics]
+stages: [qc_preprocessing, benchmarking]
+tool_type: cli
+execution:
+  mode: command
+  command: fastqc -t {params.threads} --extract -o {outdir} {inputs.reads} {flags}
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true, description: 线程数}
+  - {name: nogroup, type: bool, default: false, flag: "--nogroup", description: 不合并碱基组}
+  - {name: min_length, type: int, default: null, flag: "--min_length", description: 最小读长}
+outputs:
+  - {name: data, type: file, path: "*_fastqc/fastqc_data.txt", glob: true}
+  - {name: html, type: file, path: "*_fastqc.html", glob: true}
+results:
+  - {id: data, path: "*_fastqc/fastqc_data.txt", format: txt, description: FastQC 文本指标, primary: true}
+  - {id: html, path: "*_fastqc.html", format: html, description: FastQC HTML 报告}
+metrics:
+  - id: total_sequences
+    label: 总序列数
+    type: int
+    source: {kind: regex, file: data, pattern: '^Total Sequences\t(\d+)', group: 1}
+    reference: ">= 1,000,000"
+  - id: gc_percent
+    label: GC 含量
+    type: float
+    unit: "%"
+    source: {kind: regex, file: data, pattern: '^%GC\t(\d+)', group: 1}
+    reference: "20-80%"
+  - id: poor_quality
+    label: 低质量序列数
+    type: int
+    source: {kind: regex, file: data, pattern: '^Sequences flagged as poor quality\t(\d+)', group: 1}
+  - id: sequence_length
+    label: 序列长度
+    type: string
+    source: {kind: regex, file: data, pattern: '^Sequence length\t(.+)$', group: 1}
+  - id: quality_status
+    label: 逐碱基质量判定
+    type: string
+    source: {kind: regex, file: data, pattern: '^Per base sequence quality\t(\w+)', group: 1}
+  - id: adapter_status
+    label: 接头污染判定
+    type: string
+    source: {kind: regex, file: data, pattern: '^Adapter Content\t(\w+)', group: 1}
+interpretation:
+  rules:
+    - id: low_reads
+      when: total_sequences < 1000000
+      level: warning
+      title: 测序深度偏低
+      message: 总序列数仅 {total_sequences}，低于 1,000,000 的经验下限。
+      suggestion: 确认是否为目标测序深度；低深度会限制变异检测、定量与聚类稳定性。
+    - id: gc_extreme
+      when: gc_percent < 20 or gc_percent > 80
+      level: warning
+      title: GC 含量异常
+      message: GC 含量为 {gc_percent}%，超出 20-80% 的常见范围。
+      suggestion: 检查物种、污染、PCR 偏差或序列类型是否与预期一致。
+    - id: adapter_fail
+      when: adapter_status == "FAIL"
+      level: critical
+      title: 接头污染严重
+      message: FastQC 接头含量模块判定为 FAIL。
+      suggestion: 在比对/组装前进行接头修剪（fastp、cutadapt 或 Trimmomatic），并复查。
+    - id: quality_fail
+      when: quality_status == "FAIL"
+      level: warning
+      title: 碱基质量分布异常
+      message: 逐碱基质量模块判定为 FAIL，可能存在末端质量下降或读长偏差。
+      suggestion: 结合质量曲线决定是否修剪；若影响比对率或变异召回，重新建库。
+    - id: many_poor
+      when: poor_quality > total_sequences * 0.1
+      level: warning
+      title: 低质量序列比例偏高
+      message: 低质量序列 {poor_quality}，超过总序列的 10%。
+      suggestion: 评估过滤阈值；保留低质量读长可能增加假阳性。
+  disclaimer: FastQC 判定是启发式规则；阈值需结合物种、建库方式和下游分析目标调整。
+report:
+  include_previews: false

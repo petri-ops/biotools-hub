@@ -1,0 +1,282 @@
+schema_version: "1.0"
+domain: proteomics_metabolomics
+tools:
+  - id: maxquant
+    name: MaxQuant
+    summary: 基于高分辨质谱的蛋白质组定量与 PTM 分析，Andromeda 搜索引擎
+    omics: [proteomics]
+    stages: [proteomics_analysis, quantification, differential_analysis]
+    type: cli
+    lang: C#/.NET
+    license: Custom
+    home: https://www.maxquant.org/
+    install: {url: https://www.maxquant.org/downloads/}
+    io: {in: [raw, mzml, fasta, txt], out: [txt, xml, pdf]}
+    platforms: [windows, linux]
+    tags: [proteomics, label-free, ptm]
+
+  - id: msfragger
+    name: MSFragger
+    summary: 超快肽段搜索与开放搜索工具，FragPipe 生态核心
+    omics: [proteomics]
+    stages: [proteomics_analysis, differential_analysis]
+    type: cli
+    lang: Java
+    license: Custom
+    home: https://msfragger.nesvilab.org/
+    install: {url: https://msfragger.nesvilab.org/}
+    io: {in: [mzml, raw, fasta], out: [tsv, pepxml, txt]}
+    tags: [proteomics, search-engine, open-search]
+
+  - id: fragpipe
+    name: FragPipe
+    summary: 基于 MSFragger 的蛋白质组学图形化/命令行流程
+    omics: [proteomics]
+    stages: [proteomics_analysis, quantification, differential_analysis]
+    type: workflow
+    lang: Java/Python
+    license: Custom
+    home: https://fragpipe.nesvilab.org/
+    install: {url: https://fragpipe.nesvilab.org/}
+    io: {in: [mzml, raw, fasta], out: [tsv, txt, pdf]}
+    tags: [proteomics, pipeline, msfragger]
+
+  - id: comet
+    name: Comet
+    summary: 开源肽段数据库搜索引擎，兼容 SEQUEST 参数与输出
+    omics: [proteomics]
+    stages: [proteomics_analysis]
+    type: cli
+    lang: C++
+    license: Custom
+    home: https://github.com/UWPR/Comet
+    install: {bioconda: comet-ms}
+    io: {in: [mzml, raw, fasta, params], out: [pepXML, txt]}
+    tags: [proteomics, search-engine]
+
+  - id: percolator
+    name: Percolator
+    summary: 基于半监督学习的肽段/PSM 错误发现率控制
+    omics: [proteomics]
+    stages: [proteomics_analysis, statistical_testing]
+    type: cli
+    lang: C++
+    license: Apache-2.0
+    home: https://github.com/percolator/percolator
+    install: {bioconda: percolator}
+    io: {in: [pepXML, pin, tsv], out: [tsv, txt]}
+    tags: [fdr, proteomics, machine-learning]
+
+  - id: openms
+    name: OpenMS
+    summary: 开源质谱数据处理与蛋白质组学算法框架，含大量 CLI 工具
+    omics: [proteomics, metabolomics]
+    stages: [proteomics_analysis, metabolomics_analysis, quantification]
+    type: library
+    lang: C++/Python
+    license: BSD-3-Clause
+    home: https://www.openms.org/
+    repo: https://github.com/OpenMS/OpenMS
+    install: {bioconda: openms, container: quay.io/biocontainers/openms}
+    io: {in: [mzml, mzxml, fasta, tsv], out: [mzml, tsv, csv, pdf]}
+    tags: [mass-spectrometry, proteomics, metabolomics]
+
+  - id: pyopenms
+    name: pyOpenMS
+    summary: OpenMS 的 Python 绑定，用于自定义质谱数据处理流程
+    omics: [proteomics, metabolomics]
+    stages: [proteomics_analysis, metabolomics_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://pyopenms.readthedocs.io/
+    install: {pip: pyopenms, bioconda: pyopenms}
+    io: {in: [mzml, mzxml, tsv], out: [mzml, csv, tsv]}
+    tags: [mass-spectrometry, python, openms]
+
+  - id: searchgui
+    name: SearchGUI
+    summary: 多搜索引擎（X!Tandem/Comet/MS-GF+/OMSSA）统一肽段鉴定界面
+    omics: [proteomics]
+    stages: [proteomics_analysis]
+    type: cli
+    lang: Java
+    license: Apache-2.0
+    home: https://compomics.github.io/projects/searchgui.html
+    install: {bioconda: searchgui}
+    io: {in: [mzml, mgf, fasta], out: [searchgui_out, txt]}
+    tags: [proteomics, search-engine, compomics]
+
+  - id: peptideshaker
+    name: PeptideShaker
+    summary: 肽段/蛋白鉴定结果整合、FDR 控制与可视化
+    omics: [proteomics]
+    stages: [proteomics_analysis, statistical_testing, reporting]
+    type: cli
+    lang: Java
+    license: Apache-2.0
+    home: https://compomics.github.io/projects/peptide-shaker.html
+    install: {bioconda: peptideshaker}
+    io: {in: [searchgui_out, mzid], out: [mzid, txt, html]}
+    tags: [proteomics, fdr, compomics]
+
+  - id: dia-nn
+    name: DIA-NN
+    summary: 数据非依赖采集（DIA）蛋白质组定量与库生成
+    omics: [proteomics]
+    stages: [proteomics_analysis, quantification, differential_analysis]
+    type: cli
+    lang: C++/Python
+    license: Custom
+    home: https://github.com/vdemichev/DiaNN
+    install: {bioconda: dia-nn, container: quay.io/biocontainers/dia-nn}
+    io: {in: [raw, mzml, fasta, tsv], out: [tsv, parquet, pdf]}
+    tags: [dia, proteomics, quantification]
+
+  - id: skyline
+    name: Skyline
+    summary: 靶向蛋白质组/代谢组方法开发、定量与 QA 的桌面工具
+    omics: [proteomics, metabolomics]
+    stages: [proteomics_analysis, quantification, visualization]
+    type: cli
+    lang: C#/.NET
+    license: Apache-2.0
+    home: https://skyline.ms/
+    install: {url: https://skyline.ms/project/home/software/Skyline/begin.view}
+    io: {in: [raw, mzml, fasta, csv], out: [skyline, csv, pdf]}
+    platforms: [windows, linux]
+    tags: [targeted, srm, quantification]
+
+  - id: msconvert
+    name: msconvert / ProteoWizard
+    summary: 质谱原始格式转换、峰拾取与元数据处理的通用工具
+    omics: [proteomics, metabolomics]
+    stages: [data_acquisition, proteomics_analysis, metabolomics_analysis]
+    type: cli
+    lang: C++
+    license: Apache-2.0
+    home: https://proteowizard.sourceforge.io/
+    install: {bioconda: proteowizard}
+    io: {in: [raw, wiff, mzxml], out: [mzml, mgf, txt]}
+    platforms: [windows, linux, macos]
+    tags: [format-conversion, mass-spectrometry, vendor]
+
+  - id: xcms
+    name: XCMS
+    summary: LC-MS 非靶向代谢组峰检测、对齐、分组与统计的 R 框架
+    omics: [metabolomics]
+    stages: [metabolomics_analysis, quantification, differential_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/xcms/
+    install: {conda: bioconductor-xcms}
+    io: {in: [mzml, mzxml, csv], out: [rds, csv, tsv, png]}
+    tags: [lc-ms, untargeted, metabolomics]
+    wrapper: {status: runnable, spec: specs/xcms.yaml}
+
+  - id: mzmine3
+    name: MZmine 3
+    summary: 开源 LC-MS/GC-MS 代谢组数据处理与可视化平台
+    omics: [metabolomics]
+    stages: [metabolomics_analysis, quantification, visualization]
+    type: cli
+    lang: Java
+    license: MIT
+    home: https://mzmine.github.io/
+    repo: https://github.com/mzmine/mzmine
+    install: {url: https://mzmine.github.io/download.html}
+    io: {in: [mzml, mzxml, raw], out: [csv, mzml, png]}
+    tags: [lc-ms, metabolomics, peak-detection]
+
+  - id: msdial
+    name: MS-DIAL
+    summary: 覆盖代谢组、脂质组与蛋白组的质谱数据处理软件
+    omics: [metabolomics, lipidomics, proteomics]
+    stages: [metabolomics_analysis, quantification, visualization]
+    type: cli
+    lang: C#/.NET
+    license: Custom
+    install: {url: https://systemsomicslab.github.io/msdial/main.html}
+    io: {in: [mzml, raw, abf], out: [csv, tsv, mgf]}
+    platforms: [windows]
+    tags: [metabolomics, lipidomics, mass-spectrometry]
+
+  - id: metaboanalyst
+    name: MetaboAnalyst
+    summary: 代谢组统计、通路富集与可视化的 Web 平台
+    omics: [metabolomics]
+    stages: [metabolomics_analysis, statistical_testing, functional_analysis, visualization]
+    type: web
+    lang: R/Java
+    license: Custom
+    home: https://www.metaboanalyst.ca/
+    install: {url: https://www.metaboanalyst.ca/}
+    io: {in: [csv, txt], out: [csv, png, pdf, html]}
+    tags: [metabolomics, statistics, pathway, web]
+
+  - id: metfrag
+    name: MetFrag
+    summary: 基于碎片谱与数据库检索的代谢物结构注释
+    omics: [metabolomics]
+    stages: [metabolomics_analysis, interpretation]
+    type: cli
+    lang: Java
+    license: MIT
+    home: https://github.com/ipb-halle/MetFragRelaunched
+    install: {url: https://github.com/ipb-halle/MetFragRelaunched/releases}
+    io: {in: [mgf, mzml, csv], out: [csv, txt]}
+    tags: [annotation, fragmentation, metabolomics]
+
+  - id: sirius
+    name: SIRIUS
+    summary: 基于同位素模式与碎片树的代谢物分子式与结构预测
+    omics: [metabolomics]
+    stages: [metabolomics_analysis, interpretation]
+    type: cli
+    lang: Java
+    license: GPL-3.0
+    home: https://bio.informatik.uni-jena.de/software/sirius/
+    install: {url: https://bio.informatik.uni-jena.de/software/sirius/}
+    io: {in: [mgf, mzml, csv], out: [csv, tsv, pdf]}
+    tags: [molecular-formula, structure, metabolomics]
+
+  - id: lipidr
+    name: lipidr
+    summary: 脂质组数据预处理、差异分析与脂质类别富集
+    omics: [metabolomics, lipidomics]
+    stages: [metabolomics_analysis, differential_analysis, functional_analysis]
+    type: library
+    lang: R
+    license: MIT
+    home: https://bioconductor.org/packages/lipidr/
+    install: {conda: bioconductor-lipidr}
+    io: {in: [csv, xlsx], out: [csv, rds, png]}
+    tags: [lipidomics, differential-analysis, bioconductor]
+
+  - id: matchms
+    name: matchms
+    summary: 质谱谱图相似度、过滤与谱库匹配的 Python 库
+    omics: [metabolomics, proteomics]
+    stages: [metabolomics_analysis, ml_modeling]
+    type: library
+    lang: Python
+    license: Apache-2.0
+    home: https://matchms.readthedocs.io/
+    repo: https://github.com/matchms/matchms
+    install: {pip: matchms, bioconda: matchms}
+    io: {in: [mgf, mzml, msp], out: [csv, json, png]}
+    tags: [spectral-matching, metabolomics, python]
+
+  - id: pyteomics
+    name: Pyteomics
+    summary: 质谱数据格式解析、肽段计算与搜索结果的 Python 工具包
+    omics: [proteomics, metabolomics]
+    stages: [data_acquisition, proteomics_analysis]
+    type: library
+    lang: Python
+    license: Apache-2.0
+    home: https://pyteomics.readthedocs.io/
+    install: {pip: pyteomics, bioconda: pyteomics}
+    io: {in: [mzml, mzxml, pepxml, mgf], out: [csv, tsv, json]}
+    tags: [mass-spectrometry, parsing, python]

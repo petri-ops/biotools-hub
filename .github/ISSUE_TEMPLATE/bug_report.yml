@@ -1,0 +1,59 @@
+name: Bug report
+description: 运行、spec、门户或文档出错
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认不是工具本身/参考数据/环境问题。
+  - type: input
+    id: version
+    attributes:
+      label: biotools-hub 版本
+      placeholder: "0.1.0 / commit sha"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - CLI / runtime
+        - ToolSpec / validation
+        - Portal
+        - Catalog data
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请粘贴命令、输入类型和完整错误信息（不要包含密钥）
+      placeholder: |
+        1. biotools run ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境
+      description: OS、Python、bash、是否本地/SSH/SLURM
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已移除日志中的 API Key、路径中的敏感信息
+          required: true
+        - label: 这不是第三方工具/参考数据本身的问题
+          required: false

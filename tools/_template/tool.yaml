@@ -1,0 +1,76 @@
+# 示例工具包（模板，不参与加载）
+#
+# 复制到 tools/<id>/ 后：
+# 1. 修改 id/name/version/summary
+# 2. 填写 catalog 元数据与 execution/inputs/params/outputs
+# 3. 在 tests/real_data.yaml 记录真实公开数据
+# 4. 删除所有 example 占位值
+
+schema_version: "1.0"
+id: example-tool
+name: Example Tool
+version: "0.0.0"
+summary: 一句话说明工具用途
+homepage: https://example.org/your-tool
+repo: https://github.com/your-org/your-tool
+license: MIT
+omics: [genomics]
+stages: [qc_preprocessing]
+tool_type: cli
+
+catalog:
+  install:
+    bioconda: your-tool
+    container: quay.io/biocontainers/your-tool
+  io:
+    in: [fastq]
+    out: [json, html]
+  platforms: [linux, macos]
+  maturity: established
+  maintenance: active
+  tags: [qc]
+
+execution:
+  mode: command
+  command: your-tool -i {inputs.reads} -o {outputs.json} {flags}
+
+inputs:
+  - name: reads
+    type: file
+    format: fastq
+    required: true
+
+params:
+  - name: threads
+    type: int
+    default: 4
+    flag: "--threads"
+
+outputs:
+  - name: json
+    type: file
+    path: "{sample}.json"
+
+results:
+  - id: json
+    path: "{sample}.json"
+    format: json
+    description: 工具指标
+    primary: true
+
+metrics:
+  - id: total_reads
+    label: 总 reads
+    type: int
+    source: {kind: json, file: json, path: total_reads}
+    reference: ">= 0"
+
+interpretation:
+  rules:
+    - id: no_reads
+      when: total_reads < 1
+      level: warning
+      title: 未读取到序列
+      message: 总 reads 为 {total_reads}。
+      suggestion: 检查输入文件与格式。
+  disclaimer: 示例模板，不是真实工具。

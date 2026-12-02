@@ -1,0 +1,94 @@
+schema_version: "1.0"
+id: star
+name: STAR
+version: "2.7.11"
+summary: 高精度 RNA-seq 剪接比对，输出排序 BAM、剪接位点与基因计数
+homepage: https://github.com/alexdobin/STAR
+license: GPL-3.0
+omics: [transcriptomics, single_cell]
+stages: [alignment_assembly, quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: >-
+    STAR --runThreadN {params.threads} --genomeDir {inputs.genome_dir}
+    --readFilesIn {inputs.r1} {q:inputs.r2}
+    --readFilesCommand {params.read_command}
+    --outFileNamePrefix {outdir}/
+    --outSAMtype BAM SortedByCoordinate
+    --outSAMattributes NH HI AS NM MD
+    --quantMode GeneCounts {flags}
+  post_commands:
+    - samtools index {outputs.bam}
+inputs:
+  - {name: genome_dir, type: dir, required: true, description: STAR 索引目录}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 8, flag: "--runThreadN", exclude_from_flags: true}
+  - {name: read_command, type: enum, choices: [zcat, cat], default: zcat, flag: "--readFilesCommand", exclude_from_flags: true}
+  - {name: out_filter_type, type: enum, choices: [All, BySJout, None], default: None, flag: "--outFilterType"}
+  - {name: out_filter_multimap_nmax, type: int, default: 10, flag: "--outFilterMultimapNmax"}
+outputs:
+  - {name: bam, type: file, path: "Aligned.sortedByCoord.out.bam"}
+  - {name: log, type: file, path: "Log.final.out"}
+  - {name: sj, type: file, path: "SJ.out.tab"}
+  - {name: counts, type: file, path: "ReadsPerGene.out.tab"}
+results:
+  - {id: bam, path: "Aligned.sortedByCoord.out.bam", format: bam, description: 排序后的比对文件, primary: true}
+  - {id: log, path: "Log.final.out", format: txt, description: STAR 最终统计}
+  - {id: sj, path: "SJ.out.tab", format: tsv, description: 剪接位点}
+  - {id: counts, path: "ReadsPerGene.out.tab", format: tsv, description: 基因计数, preview: true}
+metrics:
+  - id: input_reads
+    label: 输入 reads
+    type: int
+    source: {kind: regex, file: log, pattern: 'Number of input reads \|\s+(\d+)', group: 1}
+    reference: ">= 1,000,000"
+  - id: unique_rate
+    label: 唯一比对率
+    type: percent
+    source: {kind: regex, file: log, pattern: 'Uniquely mapped reads % \|\s+([\d.]+)%', group: 1}
+    reference: ">= 70%"
+  - id: multi_rate
+    label: 多重比对率
+    type: percent
+    source: {kind: regex, file: log, pattern: '% of reads mapped to multiple loci \|\s+([\d.]+)%', group: 1}
+  - id: mismatch_rate
+    label: 错配率
+    type: percent
+    source: {kind: regex, file: log, pattern: '% of mismatched bases \|\s+([\d.]+)%', group: 1}
+  - id: too_short
+    label: 过短未比对 reads
+    type: int
+    source: {kind: regex, file: log, pattern: 'Number of reads unmapped: too short \|\s+(\d+)', group: 1}
+interpretation:
+  rules:
+    - id: low_unique
+      when: unique_rate < 70
+      level: warning
+      title: 唯一比对率偏低
+      message: 唯一比对率为 {unique_rate}%。
+      suggestion: 检查参考基因组/注释版本、rRNA 残留、污染与读长质量。
+    - id: high_multi
+      when: multi_rate > 30
+      level: warning
+      title: 多重比对比例偏高
+      message: 多重比对率为 {multi_rate}%。
+      suggestion: 评估重复家族、rRNA 与注释冗余；必要时调整 multimap 参数。
+    - id: high_mismatch
+      when: mismatch_rate > 2
+      level: warning
+      title: 错配率偏高
+      message: 错配率为 {mismatch_rate}%。
+      suggestion: 检查参考版本、物种/株系差异、测序质量与污染。
+    - id: low_depth
+      when: input_reads < 1000000
+      level: warning
+      title: 输入 reads 偏少
+      message: 输入 reads 为 {input_reads}。
+      suggestion: 确认目标表达量/可变剪接分析所需深度。
+  disclaimer: STAR 指标依赖索引、注释与参数；unique/multi 比例不能直接等同于生物学重复性。
+report:
+  include_previews: true
+  preview_rows: 5

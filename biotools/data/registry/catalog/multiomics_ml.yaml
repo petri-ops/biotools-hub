@@ -1,0 +1,291 @@
+schema_version: "1.0"
+domain: multiomics_ml
+tools:
+  - id: mixomics
+    name: mixOmics
+    summary: 多组学数据整合、稀疏 PLS、DIABLO 与跨组学特征选择
+    omics: [multiomics]
+    stages: [integration, ml_modeling, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://github.com/mixOmicsTeam/mixOmics
+    install: {conda: bioconductor-mixomics}
+    io: {in: [csv, rds, matrix], out: [rds, csv, png, pdf]}
+    tags: [multivariate, diablo, integration]
+
+  - id: mofa2
+    name: MOFA2
+    summary: 多组学因子分析，推断共享与特异潜在因子
+    omics: [multiomics]
+    stages: [integration, ml_modeling, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/MOFA2/
+    install: {conda: bioconductor-mofa2}
+    io: {in: [csv, rds, h5ad], out: [rds, csv, png, pdf]}
+    tags: [factor-analysis, integration, bayesian]
+
+  - id: mofaplus
+    name: MOFA+
+    summary: 面向大规模多组学数据的 GPU 加速因子分析框架
+    omics: [multiomics]
+    stages: [integration, ml_modeling, visualization]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://github.com/bioFAM/MOFA2
+    install: {pip: mofapy2}
+    io: {in: [h5ad, csv, rds], out: [h5, csv, png]}
+    tags: [factor-analysis, gpu, multi-omics]
+    maturity: emerging
+
+  - id: iclusterplus
+    name: iClusterPlus
+    summary: 基于联合潜变量的多组学聚类与亚型发现
+    omics: [multiomics]
+    stages: [integration, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/iClusterPlus/
+    install: {conda: bioconductor-iclusterplus}
+    io: {in: [matrix, csv], out: [rds, csv, png]}
+    tags: [clustering, subtype, multi-omics]
+
+  - id: snf
+    name: SNFtool
+    summary: 相似性网络融合，将多组学相似性矩阵整合为统一网络
+    omics: [multiomics]
+    stages: [integration, network_analysis, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://cran.r-project.org/package=SNFtool
+    install: {conda: r-snftool}
+    io: {in: [csv, matrix], out: [csv, rds, png]}
+    tags: [similarity-network, fusion, clustering]
+
+  - id: wgcna
+    name: WGCNA
+    summary: 加权基因共表达网络构建、模块识别与性状关联
+    omics: [transcriptomics, multiomics, systems_biology]
+    stages: [network_analysis, integration, functional_analysis]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/
+    install: {conda: r-wgcna}
+    io: {in: [csv, matrix, rds], out: [rds, csv, png, pdf]}
+    tags: [coexpression, network, module]
+
+  - id: networkx
+    name: NetworkX
+    summary: Python 通用图论与网络分析库，适合生物网络建模
+    omics: [systems_biology, multiomics]
+    stages: [network_analysis, ml_modeling, visualization]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://networkx.org/
+    repo: https://github.com/networkx/networkx
+    install: {pip: networkx}
+    io: {in: [graphml, gml, csv, json], out: [graphml, csv, json, png]}
+    tags: [graph, network, python]
+
+  - id: igraph
+    name: igraph
+    summary: 高性能图分析与社区发现库，提供 R/Python/C 接口
+    omics: [systems_biology, multiomics]
+    stages: [network_analysis, visualization]
+    type: library
+    lang: C/R/Python
+    license: GPL-2.0
+    home: https://igraph.org/
+    install: {pip: igraph, conda: r-igraph}
+    io: {in: [graphml, gml, csv], out: [graphml, csv, png, pdf]}
+    tags: [graph, community-detection, network]
+
+  - id: cytoscape
+    name: Cytoscape
+    summary: 生物网络可视化与分析的桌面平台，支持大量网络应用
+    omics: [systems_biology, multiomics]
+    stages: [network_analysis, visualization]
+    type: cli
+    lang: Java
+    license: MIT
+    home: https://cytoscape.org/
+    install: {url: https://cytoscape.org/download.html}
+    io: {in: [sif, graphml, csv, xgmml], out: [sif, png, pdf, xgmml]}
+    platforms: [linux, macos, windows]
+    tags: [network, visualization, desktop]
+
+  - id: stringdb
+    name: STRINGdb
+    summary: 蛋白-蛋白互作网络检索、置信度评分与功能富集
+    omics: [proteomics, systems_biology, multiomics]
+    stages: [network_analysis, functional_analysis, data_resource]
+    type: library
+    lang: R/Python
+    license: Custom
+    home: https://string-db.org/
+    install: {conda: bioconductor-stringdb, pip: stringdb}
+    io: {in: [gene_list, protein_list], out: [tsv, png, network]}
+    tags: [ppi, interaction, network]
+
+  - id: gprofiler
+    name: g:Profiler
+    summary: 多物种基因集功能富集与通路分析 Web/API 工具
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [functional_analysis, interpretation, visualization]
+    type: web
+    lang: Python/R
+    license: Custom
+    home: https://biit.cs.ut.ee/gprofiler/
+    install: {pip: gprofiler-official, conda: r-gprofiler2}
+    io: {in: [gene_list, csv], out: [tsv, csv, png]}
+    tags: [enrichment, go, pathway, web]
+
+  - id: enrichr
+    name: Enrichr
+    summary: 多数据库基因集富集分析 Web 服务与 R/Python 客户端
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [functional_analysis, interpretation]
+    type: web
+    lang: Python/R
+    license: Custom
+    home: https://maayanlab.cloud/Enrichr/
+    install: {pip: enrichr, conda: r-enrichr}
+    io: {in: [gene_list, txt], out: [tsv, csv, png]}
+    tags: [enrichment, gene-set, web]
+
+  - id: reactomepa
+    name: ReactomePA
+    summary: 基于 Reactome 通路的富集、网络与可视化分析
+    omics: [multiomics, systems_biology]
+    stages: [functional_analysis, network_analysis, visualization]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/ReactomePA/
+    install: {conda: bioconductor-reactomepa}
+    io: {in: [gene_list, csv], out: [csv, rds, png, pdf]}
+    tags: [reactome, pathway, enrichment]
+
+  - id: fgsea
+    name: fgsea
+    summary: 快速预排序基因集富集分析，支持多通路与多表型
+    omics: [transcriptomics, multiomics]
+    stages: [functional_analysis, statistical_testing]
+    type: library
+    lang: R
+    license: GPL-3.0
+    home: https://bioconductor.org/packages/fgsea/
+    install: {conda: bioconductor-fgsea}
+    io: {in: [ranked_list, gmt, csv], out: [csv, rds, png]}
+    tags: [gsea, enrichment, pathway]
+
+  - id: gsea
+    name: GSEA
+    summary: 基因集富集分析官方桌面/命令行软件
+    omics: [transcriptomics, multiomics]
+    stages: [functional_analysis, statistical_testing, visualization]
+    type: cli
+    lang: Java
+    license: Custom
+    home: https://www.gsea-msigdb.org/gsea/
+    install: {url: https://www.gsea-msigdb.org/gsea/downloads.jsp}
+    io: {in: [gct, cls, gmt], out: [txt, html, png]}
+    tags: [gsea, enrichment, msigdb]
+
+  - id: scikit-learn
+    name: scikit-learn
+    summary: Python 机器学习基础库，覆盖分类、回归、聚类、降维与评估
+    omics: [multiomics, genomics, transcriptomics, proteomics, metabolomics]
+    stages: [ml_modeling, statistical_testing, benchmarking]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://scikit-learn.org/
+    install: {pip: scikit-learn, conda: scikit-learn}
+    io: {in: [csv, npy, parquet], out: [pkl, csv, json, png]}
+    tags: [machine-learning, classification, regression]
+
+  - id: xgboost
+    name: XGBoost
+    summary: 梯度提升树模型，广泛用于组学分类/回归与特征重要性分析
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [ml_modeling, benchmarking]
+    type: library
+    lang: C++/Python/R
+    license: Apache-2.0
+    home: https://xgboost.readthedocs.io/
+    install: {pip: xgboost, conda: xgboost}
+    io: {in: [csv, npy, parquet], out: [json, pkl, csv, png]}
+    tags: [gradient-boosting, machine-learning, tabular]
+
+  - id: lightgbm
+    name: LightGBM
+    summary: 高效梯度提升框架，适合大规模高维组学表格数据
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [ml_modeling, benchmarking]
+    type: library
+    lang: C++/Python
+    license: MIT
+    home: https://lightgbm.readthedocs.io/
+    install: {pip: lightgbm, conda: lightgbm}
+    io: {in: [csv, npy, parquet], out: [txt, pkl, csv, png]}
+    tags: [gradient-boosting, machine-learning, scalable]
+
+  - id: shap
+    name: SHAP
+    summary: 基于博弈论的特征归因，解释组学预测模型
+    omics: [multiomics, genomics, transcriptomics]
+    stages: [ml_modeling, interpretation, visualization]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://shap.readthedocs.io/
+    install: {pip: shap, conda: shap}
+    io: {in: [pkl, csv, npy], out: [csv, png, json]}
+    tags: [interpretability, feature-attribution, machine-learning]
+
+  - id: lifelines
+    name: lifelines
+    summary: Python 生存分析库，支持 Kaplan-Meier、Cox 与参数模型
+    omics: [clinical_genomics, multiomics]
+    stages: [ml_modeling, statistical_testing, visualization]
+    type: library
+    lang: Python
+    license: MIT
+    home: https://lifelines.readthedocs.io/
+    install: {pip: lifelines, conda: lifelines}
+    io: {in: [csv, parquet], out: [csv, png, json]}
+    tags: [survival, cox, kaplan-meier]
+
+  - id: survival
+    name: survival
+    summary: R 生存分析核心包，Cox 模型、KM 与竞争风险
+    omics: [clinical_genomics, multiomics]
+    stages: [statistical_testing, ml_modeling]
+    type: library
+    lang: R
+    license: GPL-2.0
+    home: https://cran.r-project.org/package=survival
+    install: {conda: r-survival}
+    io: {in: [csv, rds], out: [rds, csv, png]}
+    tags: [survival, cox, clinical]
+
+  - id: statsmodels
+    name: statsmodels
+    summary: Python 统计建模与检验库，覆盖 GLM、混合模型与多重校正
+    omics: [multiomics, clinical_genomics]
+    stages: [statistical_testing, ml_modeling]
+    type: library
+    lang: Python
+    license: BSD-3-Clause
+    home: https://www.statsmodels.org/
+    install: {pip: statsmodels, conda: statsmodels}
+    io: {in: [csv, npy, parquet], out: [csv, json, png]}
+    tags: [statistics, glm, mixed-model]

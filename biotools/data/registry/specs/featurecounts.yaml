@@ -1,0 +1,78 @@
+schema_version: "1.0"
+id: featurecounts
+name: featureCounts
+version: "2.0.6"
+summary: Subread 的高效 read-level 基因计数，输出计数矩阵与 assignment 汇总
+homepage: https://subread.sourceforge.net/
+license: GPL-3.0
+omics: [transcriptomics, epigenomics]
+stages: [quantification]
+tool_type: cli
+execution:
+  mode: command
+  command: featureCounts -T {params.threads} -a {inputs.gtf} -o {outputs.counts} {flags} {inputs.bams}
+inputs:
+  - {name: bams, type: files, format: bam, required: true, description: 一个或多个排序 BAM}
+  - {name: gtf, type: file, format: gtf, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "-T", exclude_from_flags: true}
+  - {name: strandedness, type: enum, choices: ["0", "1", "2"], default: "0", flag: "-s", description: 0 非链特异，1 正向，2 反向}
+  - {name: paired, type: bool, default: false, flag: "-p"}
+  - {name: count_multi, type: bool, default: false, flag: "-M"}
+  - {name: fraction, type: bool, default: false, flag: "--fraction"}
+  - {name: feature_type, type: string, default: exon, flag: "-t"}
+  - {name: group_by, type: string, default: gene_id, flag: "-g"}
+outputs:
+  - {name: counts, type: file, path: "featurecounts.txt"}
+  - {name: summary, type: file, path: "featurecounts.txt.summary"}
+results:
+  - {id: counts, path: "featurecounts.txt", format: tsv, description: 基因计数矩阵, primary: true, preview: true}
+  - {id: summary, path: "featurecounts.txt.summary", format: tsv, description: assignment 汇总}
+metrics:
+  - id: assigned
+    label: 已分配 reads
+    type: int
+    source: {kind: regex, file: summary, pattern: '^Assigned\t(\d+)', group: 1}
+    reference: ">= 1,000,000"
+  - id: unmapped
+    label: 未比对 reads
+    type: int
+    source: {kind: regex, file: summary, pattern: '^Unassigned_Unmapped\t(\d+)', group: 1}
+  - id: no_feature
+    label: 未命中 feature
+    type: int
+    source: {kind: regex, file: summary, pattern: '^Unassigned_NoFeatures\t(\d+)', group: 1}
+  - id: ambiguity
+    label: 模糊分配
+    type: int
+    source: {kind: regex, file: summary, pattern: '^Unassigned_Ambiguity\t(\d+)', group: 1}
+interpretation:
+  rules:
+    - id: low_assigned
+      when: assigned < 1000000
+      level: warning
+      title: 有效计数 reads 偏少
+      message: 仅 {assigned} 条 reads 被分配到基因。
+      suggestion: 检查 BAM/GTF 版本一致性、链特异性与注释类型。
+    - id: high_unmapped
+      when: unmapped > assigned * 0.5
+      level: warning
+      title: 未比对 reads 比例偏高
+      message: 未比对 reads {unmapped}，超过已分配 reads 的 50%。
+      suggestion: 回到比对步骤检查参考版本、污染与读长质量。
+    - id: high_no_feature
+      when: no_feature > assigned * 0.3
+      level: warning
+      title: 未命中注释比例偏高
+      message: 未命中 feature 的 reads 为 {no_feature}。
+      suggestion: 确认 GTF 与参考版本匹配，并检查是否有大量 intergenic/重复序列。
+    - id: high_ambiguity
+      when: ambiguity > assigned * 0.3
+      level: warning
+      title: 模糊分配比例偏高
+      message: 模糊分配 reads 为 {ambiguity}。
+      suggestion: 评估基因家族冗余与重叠注释；可考虑 `-O` 或 adjusted assignment 策略。
+  disclaimer: featureCounts 计数依赖 GTF 注释、链特异性和配对设置；不同设置的结果不可直接比较。
+report:
+  include_previews: true
+  preview_rows: 5

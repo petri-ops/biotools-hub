@@ -1,0 +1,80 @@
+schema_version: "1.0"
+id: quast
+name: QUAST
+version: "5.2.0"
+summary: 基因组组装质量评估，统计 contig/N50/GC/错配等指标
+homepage: https://github.com/ablab/quast
+license: GPL-3.0
+omics: [genomics, metagenomics]
+stages: [benchmarking, qc_preprocessing]
+tool_type: cli
+execution:
+  mode: command
+  command: quast {inputs.assembly} -o {outdir} -t {params.threads} --min-contig {params.min_contig} {flags}
+inputs:
+  - {name: assembly, type: file, format: fasta, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "-t", exclude_from_flags: true}
+  - {name: min_contig, type: int, default: 500, flag: "--min-contig", exclude_from_flags: true}
+  - {name: large, type: bool, default: false, flag: "--large", description: 大基因组模式}
+outputs:
+  - {name: report_txt, type: file, path: "report.txt"}
+  - {name: report_tsv, type: file, path: "report.tsv"}
+  - {name: html, type: file, path: "report.html"}
+results:
+  - {id: report_txt, path: "report.txt", format: txt, description: 组装统计文本, primary: true}
+  - {id: report_tsv, path: "report.tsv", format: tsv, description: 组装统计表}
+  - {id: html, path: "report.html", format: html, description: QUAST HTML 报告}
+metrics:
+  - id: contigs
+    label: contig 数
+    type: int
+    source: {kind: regex, file: report_txt, pattern: '^# contigs \(>= 0 bp\)\s+(\d+)', group: 1}
+  - id: total_length
+    label: 总长度
+    type: int
+    unit: bp
+    source: {kind: regex, file: report_txt, pattern: '^Total length \(>= 0 bp\)\s+(\d+)', group: 1}
+  - id: n50
+    label: N50
+    type: int
+    unit: bp
+    source: {kind: regex, file: report_txt, pattern: '^N50\s+(\d+)', group: 1}
+  - id: gc
+    label: GC 含量
+    type: percent
+    source: {kind: regex, file: report_txt, pattern: '^GC \(%\)\s+([\d.]+)', group: 1}
+  - id: ns_per_100k
+    label: 每 100 kbp N 数
+    type: float
+    source: {kind: regex, file: report_txt, pattern: '^# N''s per 100 kbp\s+([\d.]+)', group: 1}
+    reference: "< 100"
+interpretation:
+  rules:
+    - id: few_contigs
+      when: contigs < 10
+      level: warning
+      title: contig 数偏少
+      message: 仅 {contigs} 条 contig。
+      suggestion: 检查组装参数与数据量；若目标是完整基因组，需评估连续性。
+    - id: low_n50
+      when: n50 < 1000
+      level: warning
+      title: N50 偏低
+      message: N50 为 {n50} bp。
+      suggestion: 评估组装碎片化、重复区与测序读长。
+    - id: extreme_gc
+      when: gc < 20 or gc > 80
+      level: warning
+      title: GC 含量异常
+      message: GC 含量为 {gc}%。
+      suggestion: 检查物种、污染与组装错误。
+    - id: many_ns
+      when: ns_per_100k > 100
+      level: warning
+      title: N 碱基比例偏高
+      message: 每 100 kbp 含 {ns_per_100k} 个 N。
+      suggestion: 评估 gap、scaffolding 与参考污染。
+  disclaimer: QUAST 连续性指标不等于生物学完整性；必须结合 BUSCO/merqury 与参考比对。
+report:
+  include_previews: false

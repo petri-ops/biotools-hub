@@ -1,0 +1,60 @@
+schema_version: "1.0"
+id: prokka
+name: Prokka
+version: "1.14.6"
+summary: 快速原核基因组/contig 注释，输出 GFF、蛋白序列与统计
+homepage: https://github.com/tseemann/prokka
+license: GPL-3.0
+omics: [metagenomics, genomics]
+stages: [variant_annotation, functional_analysis]
+tool_type: cli
+execution:
+  mode: command
+  command: prokka --outdir {outdir} --prefix {sample} --cpus {params.threads} {flags} {inputs.contigs}
+inputs:
+  - {name: contigs, type: file, format: fasta, required: true}
+params:
+  - {name: threads, type: int, default: 8, flag: "--cpus", exclude_from_flags: true}
+  - {name: kingdom, type: enum, choices: [bacteria, archaea, viruses, mitochondria], default: bacteria, flag: "--kingdom"}
+  - {name: genus, type: string, default: null, flag: "--genus"}
+  - {name: species, type: string, default: null, flag: "--species"}
+  - {name: compliant, type: bool, default: false, flag: "--compliant", description: 输出 NCBI 合规格式}
+outputs:
+  - {name: gff, type: file, path: "{sample}.gff"}
+  - {name: faa, type: file, path: "{sample}.faa"}
+  - {name: txt, type: file, path: "{sample}.txt"}
+results:
+  - {id: gff, path: "{sample}.gff", format: gff, description: 基因注释 GFF, primary: true}
+  - {id: faa, path: "{sample}.faa", format: fasta, description: 蛋白序列}
+  - {id: txt, path: "{sample}.txt", format: txt, description: 注释统计}
+metrics:
+  - id: cds
+    label: CDS 数
+    type: int
+    source: {kind: regex, file: txt, pattern: '^CDS:\s+(\d+)', group: 1}
+    reference: ">= 100"
+  - id: rrna
+    label: rRNA 数
+    type: int
+    source: {kind: regex, file: txt, pattern: '^rRNA:\s+(\d+)', group: 1}
+  - id: trna
+    label: tRNA 数
+    type: int
+    source: {kind: regex, file: txt, pattern: '^tRNA:\s+(\d+)', group: 1}
+interpretation:
+  rules:
+    - id: few_cds
+      when: cds < 100
+      level: warning
+      title: 注释 CDS 偏少
+      message: 仅注释到 {cds} 个 CDS。
+      suggestion: 检查 contig 长度、物种/遗传密码、污染与 Prokka 数据库版本。
+    - id: many_cds
+      when: cds > 10000
+      level: warning
+      title: 注释 CDS 异常偏多
+      message: 注释到 {cds} 个 CDS。
+      suggestion: 检查是否混入真核/污染序列或重复区；Prokka 面向原核基因组。
+  disclaimer: Prokka 注释是自动预测；关键基因需 BLAST/HMM/实验验证，且数据库版本影响结果。
+report:
+  include_previews: false
