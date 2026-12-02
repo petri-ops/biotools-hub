@@ -64,8 +64,11 @@
 
 <section class="container section">
   <div class="section-head">
-    <div><h2>快速运行</h2><p class="muted">填写输入后生成当前 CLI 命令；也可以直接看下方参数表。</p></div>
-    {% if tool.spec %}<span class="badge badge-run">{{ tool.spec.execution.mode }}</span>{% endif %}
+    <div>
+      <h2>生成运行命令</h2>
+      <p class="muted">本站是静态目录，<strong>不会在浏览器里执行工具</strong>。填写输入后复制命令，在本机或服务器运行。</p>
+    </div>
+    {% if tool.spec %}<span class="badge">{{ tool.spec.execution.mode }}</span>{% endif %}
   </div>
   {% if tool.spec %}
   <div class="run-grid">
@@ -105,7 +108,7 @@
         <button class="btn btn-small" type="button" data-copy-target="command-output">复制</button>
       </div>
       <pre id="command-output" class="code"><code>{{ tool.example_command }}</code></pre>
-      <p class="muted small">先在 dry-run 中确认路径与参数：在命令末尾加 <code>--dry-run</code>。</p>
+      <p class="muted small">本站不执行分析。复制命令到本地/服务器运行；先加 <code>--dry-run</code> 确认路径与参数。</p>
       <script type="application/json" id="tool-data">{{ tool_json | safe }}</script>
     </div>
   </div>

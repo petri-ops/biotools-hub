@@ -135,6 +135,8 @@ site/
 GitHub Actions 会在 `main` 分支更新后自动构建并部署到 GitHub Pages：
 `https://petri-ops.github.io/biotools-hub/`
 
+**门户定位**：静态目录 + 命令生成器，**不在浏览器里执行生信工具**。实际执行通过本地/SSH/SLURM 后端完成；这样不需要云端计算、上传数据或维护执行服务。页面上的“生成运行命令”只输出可复制命令。
+
 ### 1.5 真实练习数据
 
 工具练习**只允许真实公开小数据**，禁止自己合成 FASTQ/BAM/VCF/JSON 冒充工具输出。数据不进 Git，只保存可审计清单：
