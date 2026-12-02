@@ -41,8 +41,11 @@ def test_portal_build(settings, tmp_path: Path):
     assert "biotools practice run fastp" in tool_page
     assert "mybinder.org" in tool_page
     assert "colab.research.google.com" in tool_page
-    assert "查看报告与解读" in tool_page
+    assert "查看完整报告与解读" in tool_page
     assert "../../tools/fastp/report/" in tool_page
+    assert 'class="tool-nav"' in tool_page
+    assert 'class="tool-report"' in tool_page
+    assert "结果 · 指标含义" in tool_page
     assert "原理 · 结果 · 应用" not in tool_page
     assert "运行后会看到什么（报告预览）" not in tool_page
     assert "ghcr.io/petri-ops/biotools-hub:latest" in tool_page
@@ -81,9 +84,8 @@ def test_portal_build(settings, tmp_path: Path):
     assert "colab.research.google.com" not in colabfold_page
 
     seqkit_page = (out / "tools" / "seqkit" / "index.html").read_text(encoding="utf-8")
-    assert 'id="report-drawer"' in seqkit_page
-    assert 'data-report-open' in seqkit_page
-    assert "独立页面打开" in seqkit_page
+    assert 'class="report-panel"' in seqkit_page
+    assert "查看完整报告与解读" in seqkit_page
     seqkit_report = (out / "tools" / "seqkit" / "report" / "index.html").read_text(encoding="utf-8")
     assert "已有真实运行实例" in seqkit_report
     assert "../../../reports/seqkit/report.html" in seqkit_report

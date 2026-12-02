@@ -17,15 +17,47 @@
         {% if tool.license %}<span class="badge">{{ tool.license }}</span>{% endif %}
       </div>
     </div>
-    <div class="tool-hero-actions">
-      {% if tool.spec %}<a class="btn btn-primary" href="#run">生成运行命令</a>{% endif %}
-      {% if tool.spec %}<a class="btn" href="{{ root }}tools/{{ tool.id }}/report/">查看报告与解读 →</a>{% endif %}
-      {% if tool.practice %}<a class="btn" href="#practice">真实数据练习</a>{% endif %}
-    </div>
   </div>
 </section>
 
 <div class="container tool-layout">
+  <aside class="tool-nav">
+    <div class="side-card toc-card">
+      <div class="side-title">本页导航</div>
+      <nav class="toc">
+        {% if tool.spec %}<a href="#run" class="toc-link">01 运行与安装</a>{% endif %}
+        {% if tool.practice %}<a href="#practice" class="toc-link">02 真实数据练习</a>{% endif %}
+        {% if tool.spec %}<a href="#spec" class="toc-link">03 封装定义</a>{% endif %}
+      </nav>
+    </div>
+    <div class="side-card">
+      <div class="side-title">工具信息</div>
+      <div class="kv"><span>类型</span><strong>{{ tool.type_label }}</strong></div>
+      <div class="kv"><span>封装</span><strong>{{ tool.wrapper_label }}</strong></div>
+      <div class="kv"><span>成熟度</span><strong>{{ tool.maturity_label }}</strong></div>
+      <div class="kv"><span>维护</span><strong>{{ tool.maintenance }}</strong></div>
+      {% if tool.spec %}
+      <div class="kv"><span>指标</span><strong>{{ tool.metrics_count }}</strong></div>
+      <div class="kv"><span>规则</span><strong>{{ tool.rules_count }}</strong></div>
+      {% endif %}
+      {% if tool.tags %}
+      <div class="chips side-chips">{% for tag in tool.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
+      {% endif %}
+    </div>
+    <div class="side-card">
+      <div class="side-title">链接</div>
+      {% if tool.home %}<a href="{{ tool.home }}" target="_blank" rel="noopener">主页 ↗</a>{% endif %}
+      {% if tool.repo %}<a href="{{ tool.repo }}" target="_blank" rel="noopener">代码仓库 ↗</a>{% endif %}
+      {% if tool.docs %}<a href="{{ tool.docs }}" target="_blank" rel="noopener">官方文档 ↗</a>{% endif %}
+      <a href="{{ repo_url }}/blob/main/docs/SPEC.md" target="_blank" rel="noopener">封装规范 ↗</a>
+    </div>
+    <div class="side-card side-note">
+      <div class="side-title">测试策略</div>
+      <p>只用真实公开小数据，记录 URL、sha256、license 与 provenance。</p>
+      <a class="text-link" href="{{ root }}docs/testing/">查看测试规范 →</a>
+    </div>
+  </aside>
+
   <main class="tool-main">
 
     {% if tool.spec %}
@@ -217,74 +249,49 @@
 
   </main>
 
-  <aside class="tool-aside">
-    {% if tool.spec %}
-    <div class="side-card report-card" id="report-card">
-      <div class="side-title">结果报告</div>
-      <p class="report-snapshot">{{ tool.explanation.principle.positioning if tool.explanation else tool.summary }}</p>
-      <div class="report-card-meta">
-        <span>{{ tool.metrics_count }} 指标</span>
-        <span>{{ tool.rules_count }} 规则</span>
-        {% if tool.example_report %}<span class="badge">{{ tool.example_report.grade }}</span>{% endif %}
+  <aside class="tool-report">
+    {% if tool.spec and tool.explanation %}
+    <div class="report-panel">
+      <div class="report-panel-head">
+        <span class="eyebrow">Report &amp; interpretation</span>
+        <h2>结果报告</h2>
+        <p class="muted">{{ tool.explanation.principle.positioning }}</p>
       </div>
-      <button class="btn btn-primary btn-block" type="button" data-report-open aria-label="展开结果报告">查看报告与解读 →</button>
-      <a class="text-link small" href="{{ root }}tools/{{ tool.id }}/report/">独立页面打开 ↗</a>
+
+      <section class="report-panel-section">
+        <h3>1. 原理</h3>
+        <p>{{ tool.explanation.principle.problem }}</p>
+        <p class="muted small">{{ tool.explanation.principle.mechanism }}</p>
+      </section>
+
+      <section class="report-panel-section">
+        <h3>2. 结果 · 指标含义</h3>
+        <div class="report-mini-table">
+          {% for metric in tool.spec.metrics[:6] %}
+          <div class="report-mini-row">
+            <span class="report-mini-label">{{ metric.label }}</span>
+            <span class="report-mini-value">运行后填充</span>
+            <span class="report-mini-note">{{ tool.explanation.metric_notes.get(metric.id, '-') }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% if tool.example_report %}
+        <p class="muted small">真实实例：数据集 <code>{{ tool.example_report.dataset }}</code> · 质控 {{ tool.example_report.grade }}</p>
+        {% endif %}
+      </section>
+
+      <section class="report-panel-section">
+        <h3>3. 应用</h3>
+        <ul class="report-mini-list">
+          {% for item in tool.explanation.application.use_cases[:3] %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="muted small">{{ tool.explanation.application.upstream_downstream }}</p>
+      </section>
+
+      <a class="btn btn-primary btn-block" href="{{ root }}tools/{{ tool.id }}/report/">查看完整报告与解读 →</a>
     </div>
     {% endif %}
-    <div class="side-card toc-card">
-      <div class="side-title">本页导航</div>
-      <nav class="toc">
-        {% if tool.spec %}<a href="#run" class="toc-link">01 运行与安装</a>{% endif %}
-        {% if tool.practice %}<a href="#practice" class="toc-link">02 真实数据练习</a>{% endif %}
-        {% if tool.spec %}<a href="#spec" class="toc-link">03 封装定义</a>{% endif %}
-      </nav>
-    </div>
-    <div class="side-card">
-      <div class="side-title">工具信息</div>
-      <div class="kv"><span>类型</span><strong>{{ tool.type_label }}</strong></div>
-      <div class="kv"><span>封装</span><strong>{{ tool.wrapper_label }}</strong></div>
-      <div class="kv"><span>成熟度</span><strong>{{ tool.maturity_label }}</strong></div>
-      <div class="kv"><span>维护</span><strong>{{ tool.maintenance }}</strong></div>
-      {% if tool.spec %}
-      <div class="kv"><span>指标</span><strong>{{ tool.metrics_count }}</strong></div>
-      <div class="kv"><span>规则</span><strong>{{ tool.rules_count }}</strong></div>
-      {% endif %}
-      {% if tool.tags %}
-      <div class="chips side-chips">{% for tag in tool.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
-      {% endif %}
-    </div>
-    <div class="side-card">
-      <div class="side-title">链接</div>
-      {% if tool.home %}<a href="{{ tool.home }}" target="_blank" rel="noopener">主页 ↗</a>{% endif %}
-      {% if tool.repo %}<a href="{{ tool.repo }}" target="_blank" rel="noopener">代码仓库 ↗</a>{% endif %}
-      {% if tool.docs %}<a href="{{ tool.docs }}" target="_blank" rel="noopener">官方文档 ↗</a>{% endif %}
-      <a href="{{ repo_url }}/blob/main/docs/SPEC.md" target="_blank" rel="noopener">封装规范 ↗</a>
-    </div>
-    <div class="side-card side-note">
-      <div class="side-title">测试策略</div>
-      <p>只用真实公开小数据，记录 URL、sha256、license 与 provenance。</p>
-      <a class="text-link" href="{{ root }}docs/testing/">查看测试规范 →</a>
-    </div>
   </aside>
 </div>
-
-{% if tool.spec %}
-<div class="report-drawer" id="report-drawer" hidden aria-hidden="true">
-  <div class="report-drawer-backdrop" data-report-close></div>
-  <section class="report-drawer-panel" role="dialog" aria-modal="true" aria-label="{{ tool.name }} 报告与解读">
-    <header class="report-drawer-head">
-      <div>
-        <span class="eyebrow">Report &amp; interpretation</span>
-        <strong>{{ tool.name }} · 报告与解读</strong>
-      </div>
-      <div class="report-drawer-actions">
-        <a class="btn btn-small" href="{{ root }}tools/{{ tool.id }}/report/" target="_blank" rel="noopener">新窗口打开 ↗</a>
-        <button class="btn btn-small" type="button" data-report-close aria-label="关闭">✕</button>
-      </div>
-    </header>
-    <iframe class="report-drawer-frame" id="report-drawer-frame" title="{{ tool.name }} 报告与解读" loading="lazy"></iframe>
-  </section>
-</div>
-{% endif %}
 
 {% endblock %}
