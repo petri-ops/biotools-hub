@@ -9,6 +9,8 @@ omics: [epigenomics]
 stages: [alignment_assembly, epigenomic_analysis, quantification]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/bismark:0.24.2--hdfd78af_0
+  container_runtime: docker
   mode: command
   command: >-
     if [ -n {q:inputs.r2} ]; then

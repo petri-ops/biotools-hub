@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics, epigenomics, microbiomics]
 stages: [qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/cutadapt:4.8--py39hff71179_1
+  container_runtime: docker
   mode: command
   command: >-
     if [ -n {q:inputs.r2} ]; then

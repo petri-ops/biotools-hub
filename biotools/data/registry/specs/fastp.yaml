@@ -9,14 +9,14 @@ omics: [genomics, transcriptomics, epigenomics, metagenomics]
 stages: [qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/fastp:0.23.4--h125f33a_5
+  container_runtime: docker
   mode: command
   command: >-
     if [ -n {q:inputs.r2} ]; then
-      fastp -i {inputs.r1} -I {inputs.r2} -o {outputs.r1} -O {outputs.r2}
-      --json {outputs.json} --html {outputs.html} {flags};
+      fastp -i {inputs.r1} -I {inputs.r2} -o {outputs.r1} -O {outputs.r2} --json {outputs.json} --html {outputs.html} {flags};
     else
-      fastp -i {inputs.r1} -o {outputs.r1}
-      --json {outputs.json} --html {outputs.html} {flags};
+      fastp -i {inputs.r1} -o {outputs.r1} --json {outputs.json} --html {outputs.html} {flags};
     fi
 inputs:
   - {name: r1, type: file, format: fastq, required: true}

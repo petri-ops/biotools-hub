@@ -9,6 +9,8 @@ omics: [genomics, epigenomics, transcriptomics]
 stages: [alignment_assembly, epigenomic_analysis, variant_annotation]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/bedtools:2.31.1--h13024bc_3
+  container_runtime: docker
   mode: command
   command: bedtools intersect -a {inputs.a} -b {inputs.b} {flags} > {outdir}/intersect.tsv
 inputs:

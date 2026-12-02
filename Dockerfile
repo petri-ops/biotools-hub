@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 
-ARG BIOTOOLS_TOOLS="fastp seqkit samtools subread"
+ARG BIOTOOLS_TOOLS="seqkit"
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
@@ -21,4 +21,7 @@ RUN micromamba create -y -p /opt/conda \
     && micromamba clean --all --yes
 
 ENV PATH=/opt/conda/bin:$PATH
+# Inside this image tools are preinstalled; do not wrap commands in a second
+# docker run (there is no Docker daemon inside the image).
+ENV BIOTOOLS_DISABLE_CONTAINER=1
 ENTRYPOINT ["biotools"]

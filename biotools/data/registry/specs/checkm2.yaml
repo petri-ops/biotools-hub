@@ -9,6 +9,8 @@ omics: [metagenomics]
 stages: [benchmarking, microbiome_analysis]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/checkm2:1.0.2--pyh7cba7a3_0
+  container_runtime: docker
   mode: command
   command: checkm2 predict --input {inputs.bins_dir} --output-directory {outdir} --threads {params.threads} {flags}
 inputs:

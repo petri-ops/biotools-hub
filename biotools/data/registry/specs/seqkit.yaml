@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics, metagenomics]
 stages: [qc_preprocessing, data_acquisition]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/seqkit:2.8.2--h9ee0642_1
+  container_runtime: docker
   mode: command
   command: seqkit stats -a -T {inputs.reads} -o {outputs.stats} {flags}
 inputs:

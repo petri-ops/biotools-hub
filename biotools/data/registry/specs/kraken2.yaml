@@ -9,6 +9,8 @@ omics: [metagenomics, microbiomics]
 stages: [microbiome_analysis, quantification, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/kraken2:2.1.3--pl5321h077b44d_4
+  container_runtime: docker
   mode: command
   command: >-
     kraken2 --db {inputs.db} --threads {params.threads}

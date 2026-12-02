@@ -47,8 +47,9 @@ biotools run fastp \
 
 **方式 A：直接拉取已发布镜像（推荐）**
 
-镜像由 CI 自动发布到 GHCR：`ghcr.io/petri-ops/biotools-hub:latest`，默认内置
-`fastp seqkit samtools subread`。
+镜像由 CI 自动发布到 GHCR：`ghcr.io/petri-ops/biotools-hub:latest`。这是**瘦核心镜像**：
+只含 Python、biotools CLI 和一个用于开箱演示的 `seqkit`，不会随工具数量增长。
+其他工具通过 spec 的 `execution.container` 按需调用 biocontainers 镜像。
 
 ```bash
 docker pull ghcr.io/petri-ops/biotools-hub:latest
@@ -73,10 +74,30 @@ docker compose run --rm biotools run fastp \
 
 - `./data` 以只读方式挂载到 `/data`；
 - `./runs` 挂载到 `/runs`（容器工作目录，输出写这里）；
-- 默认镜像包含 `fastp seqkit samtools subread`，通过 `BIOTOOLS_TOOLS` 构建参数增加工具；
+- 默认镜像只含 `seqkit`，通过 `BIOTOOLS_TOOLS` 构建参数可增加内置工具（不建议，见下方分层策略）；
 - Windows/macOS 需要 Docker Desktop，Linux 用 Docker Engine；Windows 也可在 WSL2 里直接使用 Linux Docker。
 - `.github/workflows/docker.yml` 在每次 push/PR 上构建镜像并跑 `doctor` / `spec validate` / `catalog stats` 烟雾测试，确保 Dockerfile 不会悄悄失效。
 - `.github/workflows/ghcr.yml` 在 main 分支 push、版本 tag 和 Release 时自动构建并推送镜像到 GHCR。
+
+### 3.1 工具容器分层（为什么核心镜像不装所有工具）
+
+把所有生信工具塞进一个镜像会导致体积膨胀、依赖冲突、构建缓慢，数据库型工具更是无法打包。
+本项目采用四层策略：
+
+| 层 | 内容 | 谁维护 | 例子 |
+|---|---|---|---|
+| 核心镜像 | Python + CLI + 演示工具 seqkit | 本项目（GHCR） | `ghcr.io/petri-ops/biotools-hub:latest` |
+| 工具镜像 | 单个工具的 biocontainers 镜像 | 上游 biocontainers | `quay.io/biocontainers/fastp:0.23.4--h125f33a_5` |
+| 领域 flavor（可选） | 按领域裁剪的工具组合 | 自行构建 | `BIOTOOLS_TOOLS="fastp samtools subread"` |
+| 数据库 | 挂载卷，不进镜像 | 用户按 dataset 清单准备 | Kraken2/BUSCO 库 |
+
+31 个工具的 spec 已声明 `execution.container` + `container_runtime: docker`，版本与镜像 tag 精确匹配。
+运行这些工具时，CLI 会自动把命令包进 `docker run`，并挂载 workdir、outdir 和所有输入路径。
+在 HPC 上把 `container_runtime` 改为 `singularity` 或 `apptainer` 即可复用同一套 spec。
+
+镜像内部设置 `BIOTOOLS_DISABLE_CONTAINER=1`，避免在容器内嵌套 `docker run`；此时直接使用镜像预装的工具。
+19 个未匹配到精确版本的工具（如 gatk、deseq2、scanpy）保持本地/Conda 安装；
+用 `python scripts/sync_biocontainers.py` 可重新查询并补齐，脚本只做精确匹配，不会用近似版本冒充。
 
 ## 4. SSH / SLURM（HPC 生产）
 

@@ -9,6 +9,8 @@ omics: [transcriptomics]
 stages: [alignment_assembly]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/hisat2:2.2.1--h503566f_8
+  container_runtime: docker
   mode: command
   command: >-
     hisat2 -p {params.threads} -x {inputs.index} -1 {inputs.r1} {q:inputs.r2}

@@ -14,8 +14,9 @@ def _spec(settings, name: str):
     return load_spec_file(settings.specs_dir / f"{name}.yaml")
 
 
-def test_fastp_single_end_rendering(settings):
+def test_fastp_single_end_rendering(settings, monkeypatch):
     spec = _spec(settings, "fastp")
+    monkeypatch.setenv("BIOTOOLS_DISABLE_CONTAINER", "1")
     params = coerce_params(spec, {"threads": 8})
     assert params["detect_adapter_for_pe"] is False
     ctx = make_context(
@@ -34,8 +35,9 @@ def test_fastp_single_end_rendering(settings):
     assert str(ctx.outputs["json"]).endswith("sample.fastp.json")
 
 
-def test_fastp_paired_end_rendering(settings):
+def test_fastp_paired_end_rendering(settings, monkeypatch):
     spec = _spec(settings, "fastp")
+    monkeypatch.setenv("BIOTOOLS_DISABLE_CONTAINER", "1")
     ctx = make_context(
         spec,
         {"r1": "/data/R1.fq.gz", "r2": "/data/R2.fq.gz"},

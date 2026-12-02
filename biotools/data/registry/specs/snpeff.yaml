@@ -9,6 +9,8 @@ omics: [genomics, clinical_genomics]
 stages: [variant_annotation]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/snpeff:5.2--hdfd78af_3
+  container_runtime: docker
   mode: command
   command: snpEff ann -v -csvStats {outputs.csv} {params.database} {inputs.vcf} > {outputs.vcf}
   post_commands:

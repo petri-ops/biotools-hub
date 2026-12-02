@@ -22,7 +22,7 @@ jobs:
           load: true
           tags: biotools-hub:ci
           build-args: |
-            BIOTOOLS_TOOLS=fastp seqkit samtools subread
+            BIOTOOLS_TOOLS=seqkit
       - name: Smoke test
         run: |
           docker run --rm biotools-hub:ci doctor

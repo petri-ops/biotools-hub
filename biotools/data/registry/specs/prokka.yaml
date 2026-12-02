@@ -9,6 +9,8 @@ omics: [metagenomics, genomics]
 stages: [variant_annotation, functional_analysis]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/prokka:1.14.6--pl5321hdfd78af_5
+  container_runtime: docker
   mode: command
   command: prokka --outdir {outdir} --prefix {sample} --cpus {params.threads} {flags} {inputs.contigs}
 inputs:

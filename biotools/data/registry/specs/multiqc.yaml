@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics, epigenomics, proteomics, metabolomics, metage
 stages: [qc_preprocessing, reporting, benchmarking]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/multiqc:1.21--pyhdfd78af_0
+  container_runtime: docker
   mode: command
   command: multiqc {inputs.analysis_dir} -o {outdir} -n {params.filename} {flags}
 inputs:

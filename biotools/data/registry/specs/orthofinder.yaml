@@ -9,6 +9,8 @@ omics: [phylogenomics, genomics]
 stages: [phylogenetic_analysis, integration, functional_analysis]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/orthofinder:2.5.5--hdfd78af_2
+  container_runtime: docker
   mode: command
   command: orthofinder -f {inputs.proteomes} -t {params.threads} -o {outdir} -S {params.search_program} -M {params.msa_program} {flags}
 inputs:

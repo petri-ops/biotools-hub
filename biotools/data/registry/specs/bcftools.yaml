@@ -9,6 +9,8 @@ omics: [genomics, clinical_genomics, population_genomics]
 stages: [variant_calling, variant_annotation, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/bcftools:1.21--h3a4d415_1
+  container_runtime: docker
   mode: command
   command: >-
     bcftools mpileup -f {inputs.reference} --threads {params.threads}

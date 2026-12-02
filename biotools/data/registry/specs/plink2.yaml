@@ -9,6 +9,8 @@ omics: [population_genomics, genomics]
 stages: [gwas_analysis, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/plink2:2.00a5--h4ac6f70_0
+  container_runtime: docker
   mode: command
   command: plink2 --bfile {inputs.bfile} --glm allow-no-covars --out {outdir}/gwas --threads {params.threads} {flags}
 inputs:

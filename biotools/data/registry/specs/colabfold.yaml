@@ -9,6 +9,8 @@ omics: [structural_biology, proteomics]
 stages: [structure_analysis, ml_modeling]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/colabfold:1.5.5--pyh7cba7a3_2
+  container_runtime: docker
   mode: command
   command: colabfold_batch {inputs.fasta} {outdir} --num-recycle {params.num_recycle} --num-models {params.num_models} {flags}
 inputs:

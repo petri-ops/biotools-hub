@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics, epigenomics, metagenomics]
 stages: [qc_preprocessing, benchmarking]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0
+  container_runtime: docker
   mode: command
   command: fastqc -t {params.threads} --extract -o {outdir} {inputs.reads} {flags}
 inputs:

@@ -9,6 +9,8 @@ omics: [transcriptomics, single_cell]
 stages: [quantification]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/salmon:1.10.2--hecfa306_0
+  container_runtime: docker
   mode: command
   command: >-
     if [ -n {q:inputs.r2} ]; then

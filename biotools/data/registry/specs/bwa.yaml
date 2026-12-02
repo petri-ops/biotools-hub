@@ -9,6 +9,8 @@ omics: [genomics, clinical_genomics, population_genomics]
 stages: [alignment_assembly]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/bwa:0.7.18--h577a1d6_2
+  container_runtime: docker
   mode: command
   command: >-
     bwa mem -t {params.threads} {flags} {inputs.reference} {inputs.r1} {q:inputs.r2}

@@ -9,6 +9,8 @@ omics: [epigenomics, transcriptomics]
 stages: [epigenomic_analysis, visualization, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/deeptools:3.5.5--pyhdfd78af_0
+  container_runtime: docker
   mode: command
   command: >-
     bamCoverage -b {inputs.bam} -o {outputs.bw} -p {params.threads}

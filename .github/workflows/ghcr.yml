@@ -46,4 +46,4 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            BIOTOOLS_TOOLS=fastp seqkit samtools subread
+            BIOTOOLS_TOOLS=seqkit

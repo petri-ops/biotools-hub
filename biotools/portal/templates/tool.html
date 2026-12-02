@@ -171,9 +171,12 @@
       <button class="btn btn-small" type="button" data-copy-text="{{ tool.docker_run }}">复制</button>
     </div>
     <p class="muted small">
-      镜像 <code>{{ tool.ghcr_image }}</code> 包含轻量 QC/统计工具；默认工具集：
-      <code>fastp seqkit samtools subread</code>。其他工具请以本地/Conda 安装为主，
-      或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
+      镜像 <code>{{ tool.ghcr_image }}</code> 是瘦核心：CLI + 演示工具 seqkit。
+      {% if tool.spec and tool.spec.execution.container %}
+      本工具的 spec 已声明容器镜像 <code>{{ tool.spec.execution.container }}</code>，本地运行会自动调用对应工具容器。
+      {% else %}
+      本工具暂无精确匹配的 biocontainers 镜像，请用本地/Conda 安装，或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
+      {% endif %}
     </p>
   </div>
   {% if tool.install_items %}

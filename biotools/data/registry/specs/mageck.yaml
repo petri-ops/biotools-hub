@@ -9,6 +9,8 @@ omics: [crispr_screens, genomics]
 stages: [differential_analysis, functional_analysis, interpretation]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/mageck:0.5.9.5--py310hc52dbad_9
+  container_runtime: docker
   mode: command
   command: mageck test -k {inputs.counts} -t {params.treatment} -c {params.control} -n {sample} --output-dir {outdir} {flags}
 inputs:

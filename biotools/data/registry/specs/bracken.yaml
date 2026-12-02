@@ -9,6 +9,8 @@ omics: [metagenomics, microbiomics]
 stages: [microbiome_analysis, quantification]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/bracken:2.9--py39h9e0f934_1
+  container_runtime: docker
   mode: command
   command: bracken -d {inputs.db} -i {inputs.report} -o {outputs.abundance} -r {params.read_length} -l {params.level} {flags}
 inputs:

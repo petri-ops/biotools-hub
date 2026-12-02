@@ -9,6 +9,8 @@ omics: [genomics]
 stages: [alignment_assembly]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/hifiasm:0.20.0--h43eeafb_0
+  container_runtime: docker
   mode: command
   command: hifiasm -o {outdir}/{sample} -t {params.threads} {flags} {inputs.reads}
   post_commands:

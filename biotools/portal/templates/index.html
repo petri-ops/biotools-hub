@@ -112,7 +112,7 @@ runs/&lt;run_id&gt;/report.html</code></pre>
   {{ ghcr_image }} \
   practice run seqkit</code></pre>
     <p class="muted small">
-      镜像内置 <code>fastp seqkit samtools subread</code>；其他工具见对应工具页的 Docker 标签或自行构建镜像。
+      镜像是瘦核心（CLI + seqkit 演示）；其他工具由 spec 按需调用 biocontainers 镜像，核心不会随工具数量膨胀。详见 <a href="{{ root }}docs/deployment/">部署文档</a>。
     </p>
   </div>
 </section>

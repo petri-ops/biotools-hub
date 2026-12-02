@@ -9,6 +9,8 @@ omics: [epigenomics, genomics]
 stages: [epigenomic_analysis, variant_calling]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/macs3:3.0.2--py310h397c9d8_2
+  container_runtime: docker
   mode: command
   command: >-
     if [ -n {q:inputs.control} ]; then

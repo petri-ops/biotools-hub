@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics]
 stages: [qc_preprocessing, visualization]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/nanoplot:1.42.0--pyhdfd78af_0
+  container_runtime: docker
   mode: command
   command: NanoPlot --fastq {inputs.reads} -o {outdir} -t {params.threads} --prefix nanoplot {flags}
 inputs:

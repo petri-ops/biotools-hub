@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics]
 stages: [benchmarking, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/busco:5.7.1--pyhdfd78af_1
+  container_runtime: docker
   mode: command
   command: busco -i {inputs.assembly} -o {sample} -m {params.mode} -l {params.lineage} -c {params.threads} --out_path {outdir} {flags}
 inputs:

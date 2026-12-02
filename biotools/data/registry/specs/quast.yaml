@@ -9,6 +9,8 @@ omics: [genomics, metagenomics]
 stages: [benchmarking, qc_preprocessing]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/quast:5.2.0--py312pl5321hc60241a_4
+  container_runtime: docker
   mode: command
   command: quast {inputs.assembly} -o {outdir} -t {params.threads} --min-contig {params.min_contig} {flags}
 inputs:

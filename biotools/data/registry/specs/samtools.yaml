@@ -9,6 +9,8 @@ omics: [genomics, transcriptomics, epigenomics, metagenomics]
 stages: [alignment_assembly, qc_preprocessing, benchmarking]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/samtools:1.21--h96c455f_1
+  container_runtime: docker
   mode: command
   command: samtools flagstat -@ {params.threads} {inputs.bam} > {outdir}/flagstat.txt
 inputs:

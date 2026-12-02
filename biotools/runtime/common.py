@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shlex
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,22 +84,51 @@ def build_shell_wrapper(
     return "\n".join(lines) + "\n"
 
 
-def _wrap_container(command: str, spec: ToolSpec, workdir: str) -> str:
+def _container_binds(spec: ToolSpec, ctx: RenderContext) -> list[str]:
+    """Paths that must be visible inside the tool container.
+
+    Workdir is always bound. Input paths are bound as well because practice
+    fixtures live outside the run directory; without this the rendered command
+    points at files the container cannot see.
+    """
+    paths = [ctx.workdir, ctx.outdir]
+    for value in ctx.inputs.values():
+        if value is None:
+            continue
+        items = value if isinstance(value, (list, tuple)) else [value]
+        for item in items:
+            text = str(item)
+            if text:
+                paths.append(text)
+    unique: list[str] = []
+    for path in paths:
+        if path not in unique:
+            unique.append(path)
+    return unique
+
+
+def _wrap_container(command: str, spec: ToolSpec, ctx: RenderContext) -> str:
     container = spec.execution.container
     runtime = spec.execution.container_runtime
-    if not container:
+    if not container or os.environ.get("BIOTOOLS_DISABLE_CONTAINER") == "1":
         return command
+    binds = _container_binds(spec, ctx)
     if runtime in ("singularity", "apptainer"):
         binary = "singularity" if runtime == "singularity" else "apptainer"
-        bind = f"{workdir}:{workdir}"
+        bind_args = " ".join(
+            f"--bind {shlex.quote(f'{path}:{path}')}" for path in binds
+        )
         return (
-            f"{binary} exec --bind {shlex.quote(bind)} {shlex.quote(container)} "
+            f"{binary} exec {bind_args} {shlex.quote(container)} "
             f"bash -lc {shlex.quote(command)}"
         )
     if runtime == "docker":
+        volume_args = " ".join(
+            f"-v {shlex.quote(f'{path}:{path}')}" for path in binds
+        )
         return (
-            f"docker run --rm -v {shlex.quote(workdir + ':' + workdir)} "
-            f"-w {shlex.quote(workdir)} {shlex.quote(container)} "
+            f"docker run --rm {volume_args} "
+            f"-w {shlex.quote(ctx.workdir)} {shlex.quote(container)} "
             f"bash -lc {shlex.quote(command)}"
         )
     raise BackendError(f"unsupported container runtime: {runtime}")
@@ -131,7 +161,7 @@ def render_execution(
             for item in spec.execution.post_commands
         ]
         run_command = " && ".join([command, *post])
-        run_command = _wrap_container(run_command, spec, ctx.workdir)
+        run_command = _wrap_container(run_command, spec, ctx)
         shell_script = build_shell_wrapper(
             spec, run_command, workdir=ctx.workdir, extra_env=runtime_env
         )
@@ -160,7 +190,7 @@ def render_execution(
             for item in spec.execution.post_commands
         ]
         run_command = " && ".join([command, *post])
-        run_command = _wrap_container(run_command, spec, ctx.workdir)
+        run_command = _wrap_container(run_command, spec, ctx)
         shell_script = build_shell_wrapper(
             spec, run_command, workdir=ctx.workdir, extra_env=runtime_env
         )
