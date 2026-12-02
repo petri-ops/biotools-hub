@@ -396,6 +396,22 @@ def build_portal(
             out / "tools" / tool["id"] / "index.html",
             context,
         )
+        if tool.get("explanation"):
+            report_context = _base_context(
+                config,
+                stats,
+                root="../../../",
+                page="tool_report",
+                title=f"{tool['name']} 报告与解读 · {config.site_name}",
+                description=tool.get("summary") or config.description,
+            )
+            report_context.update(common_nav, tool=tool)
+            _write_html(
+                env,
+                "tool_report.html",
+                out / "tools" / tool["id"] / "report" / "index.html",
+                report_context,
+            )
 
     # Datasets
     datasets_context = _base_context(
@@ -573,6 +589,11 @@ def build_portal(
             f"{base}/datasets/",
         ]
         urls.extend(f"{base}/tools/{tool['id']}/" for tool in tools)
+        urls.extend(
+            f"{base}/tools/{tool['id']}/report/"
+            for tool in tools
+            if tool.get("explanation")
+        )
         urls.extend(f"{base}/datasets/{dataset_id}/" for dataset_id in dataset_views)
         urls.extend(f"{base}/docs/{doc['slug']}/" for doc in docs_pages)
         sitemap = [

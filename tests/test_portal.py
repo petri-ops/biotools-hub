@@ -26,6 +26,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert (out / "api" / "datasets.json").is_file()
     assert (out / "search-index.json").is_file()
     assert (out / "sitemap.xml").is_file()
+    assert "/tools/fastp/report/" in (out / "sitemap.xml").read_text(encoding="utf-8")
     assert (out / ".nojekyll").is_file()
 
     tool_page = (out / "tools" / "fastp" / "index.html").read_text(encoding="utf-8")
@@ -37,15 +38,21 @@ def test_portal_build(settings, tmp_path: Path):
     assert "biotools practice run fastp" in tool_page
     assert "mybinder.org" in tool_page
     assert "colab.research.google.com" in tool_page
-    assert "原理 · 结果 · 应用" in tool_page
-    assert "一体化 FASTQ 质控与修剪工具" in tool_page
-    assert "k-mer" in tool_page
-    assert "运行后会看到什么（报告预览）" in tool_page
-    assert "运行后填充" in tool_page
-    assert "结果层 · 规则解读" in tool_page
+    assert "查看报告与解读" in tool_page
+    assert "../../tools/fastp/report/" in tool_page
+    assert "原理 · 结果 · 应用" not in tool_page
+    assert "运行后会看到什么（报告预览）" not in tool_page
     assert "ghcr.io/petri-ops/biotools-hub:latest" in tool_page
     assert "docker run --rm" in tool_page
     assert "不会自动拉它" in tool_page
+
+    report_page = (out / "tools" / "fastp" / "report" / "index.html").read_text(encoding="utf-8")
+    assert "fastp · 报告与解读" in report_page
+    assert "一体化 FASTQ 质控与修剪工具" in report_page
+    assert "k-mer" in report_page
+    assert "运行后填充" in report_page
+    assert "解读规则" in report_page
+    assert "核心指标与含义" in report_page
 
     home_page = (out / "index.html").read_text(encoding="utf-8")
     assert "一条命令启动本地运行环境" in home_page
@@ -61,7 +68,9 @@ def test_portal_build(settings, tmp_path: Path):
 
     seqkit_page = (out / "tools" / "seqkit" / "index.html").read_text(encoding="utf-8")
     assert "已有真实运行实例" in seqkit_page
-    assert "../../reports/seqkit/report.html" in seqkit_page
+    seqkit_report = (out / "tools" / "seqkit" / "report" / "index.html").read_text(encoding="utf-8")
+    assert "已有真实运行实例" in seqkit_report
+    assert "../../../reports/seqkit/report.html" in seqkit_report
 
     api = json.loads((out / "api" / "tools.json").read_text(encoding="utf-8"))
     assert len(api["tools"]) >= 350
