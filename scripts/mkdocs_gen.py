@@ -78,7 +78,7 @@ def write_catalog() -> None:
         "|---|---|---|---|---|",
     ]
     for tool in tools:
-        name = f"[{tool.name}](tools/{tool.id}/)"
+        name = f"[{tool.name}](../tools/{tool.id}/)"
         omics = "、".join(omics_labels.get(item, item) for item in tool.omics[:3]) or "-"
         stages = "、".join(stage_labels.get(item, item) for item in tool.stages[:3]) or "-"
         spec = specs.get(tool.id)
@@ -103,7 +103,7 @@ def write_runnable() -> None:
         practice = "有" if tool_id in practices else "-"
         container = spec.execution.container or "-"
         lines.append(
-            f"| [{tool_id}](tools/{tool_id}/) | v{spec.version} | {practice} | `{container}` |"
+            f"| [{tool_id}](../tools/{tool_id}/) | v{spec.version} | {practice} | `{container}` |"
         )
     write("runnable.md", "\n".join(lines))
 
@@ -146,11 +146,23 @@ def write_tool_page(tool_id: str, spec: Any | None) -> None:
             "",
             f"- 输入：{len(spec.inputs)} · 参数：{len(spec.params)} · 输出：{len(spec.outputs)} · 指标：{len(spec.metrics)}",
             "",
-            f"[查看完整报告与解读]({tool_id}/report/)",
+            "[查看完整报告与解读](report/)",
             "",
         ]
     else:
-        lines += ["该条目目前只有目录元数据，尚未提供可运行 spec。", ""]
+        lines += [
+            "## 目录条目",
+            "",
+            "该条目目前只有目录元数据，尚未提供可运行 spec。",
+            "",
+            f"- 类型：{tool.tool_type} · 封装状态：{tool.wrapper.status}",
+            f"- 组学：{'、'.join(tool.omics) or '-'}",
+            f"- 阶段：{'、'.join(tool.stages) or '-'}",
+            f"- 主页：{tool.homepage or '-'}",
+            "",
+            "可参考 [封装规范](../../docs/spec/) 补齐 spec 后纳入统一运行时。",
+            "",
+        ]
 
     if example_report:
         lines += [
@@ -219,7 +231,7 @@ def write_datasets() -> None:
     lines = ["# 真实练习数据", "", "只用真实公开小数据，保留 URL、sha256、license 与 provenance。", ""]
     for dataset_id, dataset in sorted(datasets.items()):
         lines += [
-            f"## [{dataset.title}](datasets/{dataset_id}/)",
+            f"## [{dataset.title}](../datasets/{dataset_id}/)",
             "",
             f"- ID：`{dataset.id}` · 格式：`{dataset.format}` · 来源：{dataset.source.provenance}",
             f"- License：{dataset.source.license}",
@@ -270,12 +282,15 @@ def write_docs() -> None:
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
-        text = text.replace("](DATA.md)", "](data/)")
-        text = text.replace("](SPEC.md)", "](spec/)")
+        text = text.replace("](DATA.md)", "](../data/)")
+        text = text.replace("](SPEC.md)", "](../spec/)")
         text = text.replace("](CODE_OF_CONDUCT.md)", "](https://github.com/petri-ops/biotools-hub/blob/main/CODE_OF_CONDUCT.md)")
-        text = text.replace("](CONTRIBUTING.md)", "](contributing/)")
+        text = text.replace("](CONTRIBUTING.md)", "](../contributing/)")
+        text = text.replace("](DEPLOYMENT.md)", "](../deployment/)")
+        text = text.replace("](TESTING.md)", "](../testing/)")
+        text = text.replace("](SURVEY.md)", "](../survey/)")
         write(f"docs/{slug}.md", text)
-        lines.append(f"- [{title}](docs/{slug}/)")
+        lines.append(f"- [{title}](../docs/{slug}/)")
     write("docs/index.md", "\n".join(lines))
 
 
@@ -284,6 +299,8 @@ write_catalog()
 write_runnable()
 write_datasets()
 write_docs()
-for tool_id, spec in sorted(specs.items()):
+for tool_id, tool in sorted(catalog.tools.items()):
+    spec = specs.get(tool_id)
     write_tool_page(tool_id, spec)
-    write_report_page(tool_id, spec)
+    if spec:
+        write_report_page(tool_id, spec)

@@ -64,6 +64,8 @@ jobs:
         run: |
           mkdir -p .mkdocs-src
           mkdocs build --strict
+      - name: Check internal links
+        run: python scripts/check_site_links.py
 
   real-data:
     runs-on: ubuntu-latest
