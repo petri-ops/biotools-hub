@@ -99,6 +99,7 @@ class PracticeInput(BaseModel):
     name: str
     path: str
     type: Literal["file", "dir"] = "file"
+    dataset: str | None = None
     description: str = ""
 
     @field_validator("path")

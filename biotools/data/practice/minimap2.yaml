@@ -10,6 +10,7 @@ inputs:
 - name: reads
   path: R1.fastq.gz
   type: file
+  dataset: fastq-pe-ecoli
 params:
   threads: 2
   preset: sr

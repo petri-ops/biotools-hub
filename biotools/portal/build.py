@@ -155,7 +155,10 @@ def _dataset_view(dataset: DatasetSpec, practices: dict[str, PracticeSpec]) -> d
     data["total_size_human"] = _human_size(dataset.total_size)
     data["fetch_command"] = f"biotools data fetch {dataset.id}"
     data["tools"] = sorted(
-        tool for tool, practice in practices.items() if practice.dataset == dataset.id
+        tool
+        for tool, practice in practices.items()
+        if practice.dataset == dataset.id
+        or any((slot.dataset or practice.dataset) == dataset.id for slot in practice.inputs)
     )
     return data
 
@@ -163,6 +166,9 @@ def _dataset_view(dataset: DatasetSpec, practices: dict[str, PracticeSpec]) -> d
 def _practice_view(practice: PracticeSpec, dataset: DatasetSpec) -> dict[str, Any]:
     return {
         **practice.model_dump(),
+        "datasets": sorted(
+            {slot.dataset or practice.dataset for slot in practice.inputs}
+        ),
         "dataset_title": dataset.title,
         "dataset_format": dataset.format,
         "dataset_license": dataset.source.license,
@@ -262,7 +268,8 @@ def build_portal(
     practice_by_dataset: dict[str, list[dict[str, Any]]] = {}
     for tool in tools:
         if tool.get("practice"):
-            practice_by_dataset.setdefault(tool["practice"]["dataset"], []).append(tool)
+            for dataset_id in tool["practice"]["datasets"]:
+                practice_by_dataset.setdefault(dataset_id, []).append(tool)
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),

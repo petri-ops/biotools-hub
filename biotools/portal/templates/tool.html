@@ -136,6 +136,7 @@
       <div class="chips">
         <span class="chip">{{ tool.practice.dataset_format }}</span>
         <span class="chip chip-stage">runtime: {{ tool.practice.runtime }}</span>
+        {% for dataset_id in tool.practice.datasets %}<a class="chip" href="{{ root }}datasets/{{ dataset_id }}/">{{ dataset_id }}</a>{% endfor %}
         {% for metric in tool.practice.expect.metrics.keys() %}<span class="chip">{{ metric }}</span>{% endfor %}
       </div>
       <div class="practice-commands">

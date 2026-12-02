@@ -101,10 +101,12 @@ def load_practices(settings: Settings) -> dict[str, PracticeSpec]:
         practices[spec.tool] = spec
     datasets = load_datasets(settings)
     for tool, practice in practices.items():
-        if practice.dataset not in datasets:
-            raise ValidationError(
-                f"practice {tool}: unknown dataset {practice.dataset!r}"
-            )
+        used = {slot.dataset or practice.dataset for slot in practice.inputs}
+        for dataset_id in used:
+            if dataset_id not in datasets:
+                raise ValidationError(
+                    f"practice {tool}: unknown dataset {dataset_id!r}"
+                )
     return practices
 
 
@@ -181,9 +183,10 @@ class DatasetManager:
     ) -> PracticeWorkspace:
         practice = self.practice(tool_id)
         dataset = self.dataset(practice.dataset)
+        used_datasets = {slot.dataset or practice.dataset for slot in practice.inputs}
         if fetch:
-            self.fetch(dataset.id)
-        dataset_root = self.dataset_root(dataset.id)
+            for dataset_id in sorted(used_datasets):
+                self.fetch(dataset_id)
         out = Path(out_dir).expanduser() if out_dir else Path.cwd() / "practice_runs" / tool_id
         if out.exists() and force:
             shutil.rmtree(out)
@@ -194,13 +197,15 @@ class DatasetManager:
         inputs_dir.mkdir(exist_ok=True)
         inputs: dict[str, Any] = {}
         for slot in practice.inputs:
+            dataset_id = slot.dataset or practice.dataset
+            dataset_root = self.dataset_root(dataset_id)
             source = (dataset_root / slot.path).resolve()
             if not _within(source, dataset_root.resolve()):
                 raise BioToolsError(f"practice input escapes dataset root: {slot.path}")
             if not source.exists():
                 raise BioToolsError(
                     f"practice input missing after fetch: {source}; "
-                    f"run `biotools data fetch {dataset.id}`"
+                    f"run `biotools data fetch {dataset_id}`"
                 )
             target = inputs_dir / slot.name / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -431,11 +436,12 @@ def _write_readme(
         "",
         "## Inputs",
         "",
-        "| slot | local file |",
-        "|---|---|",
+        "| slot | dataset | local file |",
+        "|---|---|---|",
     ]
     for slot in practice.inputs:
-        lines.append(f"| `{slot.name}` | `{inputs[slot.name]}` |")
+        dataset_id = slot.dataset or practice.dataset
+        lines.append(f"| `{slot.name}` | `{dataset_id}` | `{inputs[slot.name]}` |")
     lines.extend(
         [
             "",
