@@ -48,6 +48,11 @@ def test_portal_build(settings, tmp_path: Path):
     assert "封装定义（spec）" in tool_page
     assert "ParamType.INT" not in tool_page
     assert "<th>必填</th>" not in tool_page
+    assert 'class="container tool-hero"' in tool_page
+    assert 'class="container tool-layout"' in tool_page
+    assert "toc-link" in tool_page
+    assert 'id="run"' in tool_page
+    assert 'id="install"' in tool_page
 
     report_page = (out / "tools" / "fastp" / "report" / "index.html").read_text(encoding="utf-8")
     assert "fastp · 报告与解读" in report_page

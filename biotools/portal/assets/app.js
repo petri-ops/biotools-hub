@@ -64,6 +64,29 @@
     installButtons[0].classList.add("active");
   }
 
+  // Tool page TOC active state
+  const tocLinks = $$(".toc-link[href^='#']");
+  if (tocLinks.length) {
+    const sections = tocLinks
+      .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    const updateToc = () => {
+      const marker = window.scrollY + 120;
+      let active = sections[0];
+      sections.forEach((section) => {
+        if (section.offsetTop <= marker) active = section;
+      });
+      tocLinks.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          active && link.getAttribute("href") === `#${active.id}`
+        );
+      });
+    };
+    window.addEventListener("scroll", updateToc, { passive: true });
+    updateToc();
+  }
+
   // Catalog filters
   const table = document.getElementById("catalog-table");
   if (table) {
