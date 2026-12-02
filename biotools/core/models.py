@@ -125,6 +125,7 @@ class MetricSpec(BaseModel):
     id: str
     label: str
     description: str = ""
+    meaning: str = ""
     unit: str = ""
     type: Literal["int", "float", "percent", "string", "bool"] = "float"
     source: MetricSource
@@ -236,6 +237,27 @@ class ExecutionSpec(BaseModel):
         return self
 
 
+class ExplanationSpec(BaseModel):
+    """Optional curated overrides for the three-layer report explanation.
+
+    Every field is optional. When a field is empty, the reporting layer derives
+    the same section deterministically from existing trusted spec fields, so
+    tools without curated text still get a complete principle/result/application
+    narrative without any LLM call.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    positioning: str = ""
+    problem: str = ""
+    mechanism: str = ""
+    workflow: list[str] = Field(default_factory=list)
+    use_cases: list[str] = Field(default_factory=list)
+    boundaries: list[str] = Field(default_factory=list)
+    upstream_downstream: str = ""
+    caveats: list[str] = Field(default_factory=list)
+
+
 class ToolSpec(BaseModel):
     """The standard wrapper specification for one tool."""
 
@@ -262,6 +284,7 @@ class ToolSpec(BaseModel):
     results: list[ResultFileSpec] = Field(default_factory=list)
     metrics: list[MetricSpec] = Field(default_factory=list)
     interpretation: InterpretationSpec = Field(default_factory=InterpretationSpec)
+    explanation: ExplanationSpec = Field(default_factory=ExplanationSpec)
     report: ReportSpec = Field(default_factory=ReportSpec)
     backend_defaults: dict[str, Any] = Field(default_factory=dict)
     notes: str = ""

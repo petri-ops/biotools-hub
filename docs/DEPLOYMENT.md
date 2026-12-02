@@ -97,3 +97,31 @@ biotools run fastp -i r1=/scratch/R1.fq.gz -i r2=/scratch/R2.fq.gz --backend slu
 - 云端只使用公开真实小数据；不上传私有数据。
 - 本地/Docker 用 volume 挂载数据，不复制进镜像。
 - 网站是静态目录，不执行分析；执行只发生在 Binder/Colab、本地或 HPC。
+
+## 7. 发布真实运行实例报告
+
+门户的「实例报告」页展示**真实跑通**的报告，而不是模板或模拟结果。流程：
+
+```bash
+# 1. 本地安装工具（二进制放在 .local/bin，已 gitignore）
+#    seqkit 示例：官方 GitHub Release 下载并校验 sha256
+# 2. 用真实公开数据跑练习（数据自动下载到 .cache/datasets 并校验）
+biotools practice run seqkit --force
+
+# 3. 脱敏后发布到 biotools/data/reports/<tool>/
+biotools practice publish seqkit \
+  --tool-url https://github.com/shenwei356/seqkit/releases/download/v2.8.2/seqkit_windows_amd64.exe.tar.gz \
+  --tool-sha256 980d7075a24cfb09da832d12b7bbc0901aba0343e774b08f4fa38412691cfc84 \
+  --tool-size 8239190
+
+# 4. 重建门户
+biotools portal build --out site
+```
+
+`practice publish` 只复制 `report.md`、`report.html`、脱敏后的 `run.json` 与
+`manifest.json`。所有本机绝对路径会被替换为 `<workspace>` / `<run_dir>` /
+`<local>` 等占位符；原始数据与 `runs/` 目录不入库。发布前会要求运行状态为
+`success`，并在 manifest 中记录数据集 ID、工具版本、发布时间与二进制来源。
+
+这也同时验证了本地部署链路：CLI → PATH 上的真实工具 → Git Bash 执行后端 →
+指标提取 → 三层报告 → 门户发布。

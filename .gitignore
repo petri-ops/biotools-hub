@@ -18,3 +18,4 @@ site/
 survey/test_out/
 
 practice_runs/
+.local/

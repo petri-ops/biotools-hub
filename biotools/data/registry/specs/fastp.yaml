@@ -57,17 +57,20 @@ metrics:
     scale: 100
     source: {kind: json, file: json, path: summary.after_filtering.q30_rate}
     reference: ">= 80%"
+    meaning: "过滤后质量值 ≥30 的碱基占比，直接反映清洗后 reads 的准确性；偏低会降低比对率与变异检测的可信度。"
   - id: gc_after
     label: 过滤后 GC
     type: percent
     scale: 100
     source: {kind: json, file: json, path: summary.after_filtering.gc_content}
+    meaning: "过滤后碱基中 G+C 的占比；与物种预期 GC 偏差过大时提示污染或建库偏好。"
   - id: duplication_rate
     label: 重复率
     type: percent
     scale: 100
     source: {kind: json, file: json, path: duplication.rate}
     reference: "< 50%"
+    meaning: "基于 k-mer 估计的重复读数比例，反映文库复杂度；偏高常来自 PCR 过度扩增或低起始量，不等同于生物学重复。"
 interpretation:
   rules:
     - id: low_q30
@@ -95,5 +98,29 @@ interpretation:
       message: 过滤后仅 {after_reads} 条 reads。
       suggestion: 确认目标分析所需深度；低深度会影响变异检测与定量精度。
   disclaimer: fastp 指标用于建库与测序质控，阈值需按物种、文库类型与目标深度调整。
+explanation:
+  positioning: "fastp：一体化 FASTQ 质控与修剪工具，在比对或定量前清洗原始 reads。"
+  problem: >-
+    面向测序产生的单端或双端 FASTQ，解决接头污染、低质量碱基、poly-G 尾部与重复读数问题，
+    输出可直接用于下游分析的高质量 reads 与质控报告。
+  mechanism: >-
+    fastp 在一次扫描中完成碱基质量统计、接头识别与修剪、滑动窗口质量过滤、最短长度过滤与可选去重，
+    同时输出 JSON 与 HTML 原生报告。合格碱基质量阈值与最短保留读长决定过滤强度。
+  workflow:
+    - "输入：原始 FASTQ（单端或双端）"
+    - "处理：按 spec 命令模板调用 fastp，执行修剪与质量过滤"
+    - "输出：清洗后 FASTQ、JSON 指标文件与 HTML 原生报告"
+    - "结果文件：json 用于指标提取，html 为工具原生质控报告，r1/r2 为清洗后 reads"
+  use_cases:
+    - "测序下机后的第一站质控与修剪，输出可直接进入比对、组装或定量流程。"
+    - "适用于基因组、转录组与宏基因组等以 FASTQ 为输入的项目。"
+  boundaries:
+    - "质量阈值与最短长度需按物种、文库类型与目标深度调整，过度修剪会造成有效数据量损失。"
+    - "重复率为 k-mer 估计值，低复杂度文库中需谨慎解释。"
+  upstream_downstream: >-
+    上游为测序仪或公共数据库提供的原始 FASTQ；清洗后的 reads 可直接作为 bwa、minimap2、STAR、HISAT2、salmon 等比对或定量工具的输入。
+  caveats:
+    - "fastp 原生 HTML/JSON 报告作为结果文件保留，本报告的指标由该 JSON 自动提取，二者互为印证。"
+    - "规则阈值是经验值，不构成生物学结论。"
 report:
   include_previews: false

@@ -1,4 +1,4 @@
-recursive-include biotools/data *.yaml *.yml *.json *.txt *.html *.R *.py *.sh *.tsv *.csv *.fa *.fastq *.gz
+recursive-include biotools/data *.yaml *.yml *.json *.txt *.html *.md *.R *.py *.sh *.tsv *.csv *.fa *.fastq *.gz
 recursive-include biotools/templates *.j2
 recursive-include biotools/portal *.html *.css *.js
 include README.md

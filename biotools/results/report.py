@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from ..core.models import ToolSpec
 from ..core.util import atomic_write, human_size, iso_now
+from .explain import build_explanation
 from .metrics import MetricResult, ResultRecord
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
@@ -62,6 +63,7 @@ def build_context(
         "run": manifest,
         "metrics": metrics,
         "results": results,
+        "explanation": build_explanation(spec),
         "triggered": rule_outcome.triggered,
         "rule_errors": rule_outcome.errors,
         "grade": rule_outcome.grade,

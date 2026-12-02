@@ -25,6 +25,11 @@ class LocalBackend:
 
     def _bash(self) -> str:
         candidate = self.config.bash or shutil.which("bash")
+        # WindowsApps ships a WSL launcher named bash.exe which shadows Git Bash
+        # in PATH on many machines. It cannot consume Windows-style script paths
+        # (backslashes are stripped), so prefer Git Bash when available.
+        if candidate and os.name == "nt" and _is_wsl_shim(candidate):
+            candidate = _find_git_bash() or candidate
         if not candidate:
             raise BackendError(
                 "bash not found. Install Git Bash/WSL or set backends.local.bash "
@@ -135,6 +140,37 @@ class LocalBackend:
             finished_at=iso_now(),
             duration_sec=round(time.time() - t0, 3),
         )
+
+
+def _is_wsl_shim(path: str) -> bool:
+    normalized = str(path).replace("\\", "/").lower()
+    return "windowsapps" in normalized and normalized.endswith("/bash.exe")
+
+
+def _find_git_bash() -> str | None:
+    roots = [
+        os.environ.get("ProgramFiles"),
+        os.environ.get("ProgramFiles(x86)"),
+        r"C:\Program Files",
+        r"C:\Program Files (x86)",
+    ]
+    for entry in os.environ.get("PATH", "").split(os.pathsep):
+        if not entry:
+            continue
+        parts = Path(entry).parts
+        lowered = [part.lower() for part in parts]
+        if "git" in lowered:
+            roots.append(str(Path(*parts[: lowered.index("git") + 1])))
+    checked: set[str] = set()
+    for root in roots:
+        if not root or root in checked:
+            continue
+        checked.add(root)
+        for relative in ("Git/bin/bash.exe", "Git/usr/bin/bash.exe", "bin/bash.exe"):
+            candidate = Path(root) / relative
+            if candidate.is_file():
+                return str(candidate)
+    return None
 
 
 def _decode(value: bytes | str | None) -> str:

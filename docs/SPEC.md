@@ -263,6 +263,7 @@ metrics:
     required: false
     reference: ">= 80%"
     higher_is_better: true
+    meaning: "过滤后质量值 ≥30 的碱基占比，反映清洗后 reads 的准确性。"  # 可选，覆盖自动生成的指标含义
     source:
       kind: json
       file: json          # results[].id，或相对 outdir 的 glob
@@ -333,7 +334,7 @@ interpretation:
 
 ---
 
-## 8. report
+## 8. report 与三层报告格式
 
 ```yaml
 report:
@@ -343,7 +344,36 @@ report:
   language: zh
 ```
 
-报告固定包含：结论摘要、运行信息、核心指标、规则解读、结果文件、数据预览、LLM 辅助解读、复现方式、说明与限制。
+每次运行生成 `report.md` 与 `report.html`，统一采用**原理 → 结果 → 应用**三层结构：
+
+```text
+0. 一页速览      状态、质控结论、关键指标、主要规则结论
+1. 原理层        工具定位 / 解决什么问题 / 核心原理 / 输入→处理→输出 / 适用组学与阶段
+2. 结果层        运行信息 / 核心指标（含含义）/ 规则解读 / 结果文件 / 数据预览 / LLM 辅助解读
+3. 应用层        适用场景 / 使用边界 / 上下游衔接 / 注意事项
+4. 复现与追溯    命令、环境、stdout/stderr
+5. 说明与限制    免责声明与阈值说明
+```
+
+**解释内容的来源**：默认由规则引擎从 spec 的 `summary`、`omics`、`stages`、
+inputs/outputs、`params`、`metrics`、`rules`、`disclaimer` 确定性拼装，不调用 LLM，
+也不编造生物学结论。需要更精确的表述时，可在 spec 中用 `explanation` 覆盖任意字段
+（未覆盖的字段仍由规则引擎生成）：
+
+```yaml
+explanation:
+  positioning: "fastp：一体化 FASTQ 质控与修剪工具。"
+  problem: "解决接头污染、低质量碱基与重复读数问题。"
+  mechanism: "单次扫描完成质量统计、接头识别、滑动窗口过滤与可选去重。"
+  workflow: ["输入：原始 FASTQ", "处理：fastp 修剪与过滤", "输出：清洗后 FASTQ + JSON/HTML 报告"]
+  use_cases: ["测序下机后的第一站质控与修剪。"]
+  boundaries: ["阈值需按物种、文库类型与目标深度调整。"]
+  upstream_downstream: "清洗后的 reads 可作为 bwa/STAR/salmon 的输入。"
+  caveats: ["规则阈值是经验值，不构成生物学结论。"]
+```
+
+覆盖文本必须依据工具官方文档或论文人工审核；spec 中已有的 `homepage` / `docs` /
+`citation` 会作为报告中的参考来源展示。门户工具页复用同一份三层解释，保证报告与目录一致。
 
 ---
 

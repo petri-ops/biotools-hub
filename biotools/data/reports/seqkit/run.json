@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261202_142109_seqkit_seqkit",
+  "tool": {
+    "id": "seqkit",
+    "name": "SeqKit",
+    "version": "2.8.2",
+    "summary": "FASTA/FASTQ 序列统计、过滤、转换与抽样工具包"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "seqkit",
+  "started_at": "2026-12-02T06:21:09+00:00",
+  "finished_at": "2026-12-02T06:21:09+00:00",
+  "duration_sec": 0.134,
+  "outdir": "<run_dir>\\outputs",
+  "run_dir": "<run_dir>",
+  "inputs": [
+    {
+      "name": "reads",
+      "path": "<workspace>\\inputs\\reads\\R1.fastq.gz",
+      "format": "fasta/fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2,
+    "line_width": null
+  },
+  "command": "seqkit stats -a -T <workspace>/inputs/reads/R1.fastq.gz -o <run_dir>/outputs/seqkit_stats.tsv -j 2",
+  "script": null,
+  "reproduce": "biotools run seqkit -i reads=<workspace>\\inputs\\reads\\R1.fastq.gz -p threads=2 --sample seqkit --backend local --outdir <runs>",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "<run_dir>\\stdout.log",
+    "stderr_path": "<run_dir>\\stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "stats",
+      "path": "<run_dir>\\outputs\\seqkit_stats.tsv",
+      "description": "序列统计表",
+      "format": "tsv",
+      "exists": true,
+      "size": 271,
+      "size_human": "271 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "num_seqs",
+      "label": "序列数",
+      "value": 11563,
+      "display": "11,563",
+      "unit": "",
+      "reference": ">= 1,000,000",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "sum_len",
+      "label": "总长度",
+      "value": 2097127,
+      "display": "2,097,127",
+      "unit": "bp",
+      "reference": null,
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "avg_len",
+      "label": "平均长度",
+      "value": 181.4,
+      "display": "181.4 bp",
+      "unit": "bp",
+      "reference": null,
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "n50",
+      "label": "N50",
+      "value": 222,
+      "display": "222",
+      "unit": "bp",
+      "reference": null,
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "q30",
+      "label": "Q30 比例",
+      "value": 94.41,
+      "display": "94.41%",
+      "unit": "",
+      "reference": ">= 80%",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "gc",
+      "label": "GC 比例",
+      "value": 51.64,
+      "display": "51.64%",
+      "unit": "",
+      "reference": null,
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "warn",
+    "triggered": [
+      {
+        "id": "low_sequences",
+        "level": "warning",
+        "title": "序列数偏低",
+        "message": "仅 11563 条序列。",
+        "suggestion": "确认测序深度与目标分析需求；低深度会影响检测灵敏度。"
+      }
+    ],
+    "errors": []
+  },
+  "grade": "warn",
+  "environment": {
+    "python": "3.14.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}

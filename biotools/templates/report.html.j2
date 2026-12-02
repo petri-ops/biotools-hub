@@ -18,30 +18,37 @@
                 color: #fff; border-radius: 16px; padding: 28px 32px; }
   header.hero h1 { margin: 0 0 8px; font-size: 30px; }
   header.hero .meta { color: #d6e4f7; font-size: 14px; }
+  header.hero .lede { margin: 12px 0 0; font-size: 15px; color: #eaf2ff; }
   .badges { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
   .badge { display: inline-block; padding: 4px 12px; border-radius: 999px;
            font-size: 13px; font-weight: 600; background: rgba(255,255,255,.16); }
   .badge.pass { background: var(--pass); } .badge.warn { background: var(--warn); }
   .badge.fail, .badge.error { background: var(--fail); } .badge.info { background: var(--info); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
           gap: 14px; margin: 20px 0; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
   .stat .value { font-size: 20px; font-weight: 700; margin-top: 4px; word-break: break-all; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
             padding: 22px 24px; margin-top: 18px; }
+  section.layer-1 { border-top: 4px solid #1565c0; }
+  section.layer-2 { border-top: 4px solid #1b7f4b; }
+  section.layer-3 { border-top: 4px solid #b26a00; }
   h2 { font-size: 19px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   h3 { font-size: 15px; margin: 18px 0 8px; }
+  p { margin: 8px 0; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; background: #fafbfc; }
   code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
   pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
         overflow-x: auto; font-size: 12.5px; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
   .rule { border-left: 4px solid var(--line); padding: 8px 14px; margin: 10px 0; background: #fafbfc; }
   .rule.warning { border-color: var(--warn); } .rule.critical { border-color: var(--fail); }
   .rule.good { border-color: var(--pass); } .rule.info { border-color: var(--info); }
   .muted { color: var(--muted); }
+  .note { background: #f0f6ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
   footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; }
 </style>
 </head>
@@ -51,10 +58,12 @@
     <h1>{{ spec.name }} 分析报告</h1>
     <div class="meta">Run ID <code style="background:rgba(255,255,255,.15);color:#fff">{{ run.run_id }}</code>
       · 样本 {{ run.sample }} · 后端 {{ run.backend }} · {{ generated_at }}</div>
+    <p class="lede">{{ explanation.principle.positioning }}</p>
     <div class="badges">
       <span class="badge {{ grade }}">质控：{{ grade | grade_label }}</span>
       <span class="badge">{{ run.status | status_label }}</span>
       <span class="badge">{{ spec.id }} v{{ spec.version }}</span>
+      <span class="badge">解释来源：{{ explanation.source }}</span>
     </div>
   </header>
 
@@ -66,9 +75,17 @@
   </div>
 
   <section>
-    <h2>结论摘要</h2>
+    <h2>0. 一页速览</h2>
+    {% if metrics %}
+    <table>
+      <tr><th>关键指标</th><th>数值</th><th>参考阈值</th></tr>
+      {% for metric in metrics[:4] %}
+      <tr><td>{{ metric.label }}</td><td><strong>{{ metric.display }}</strong></td><td>{{ metric.reference or "-" }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
     {% if run.status == "failed" %}
-      <p><strong>运行失败。</strong> 工具未以预期退出码结束，指标可能不可用。请优先检查 stderr、输入路径、工具安装与参数。</p>
+      <p class="note"><strong>运行失败。</strong> 请优先检查 stderr、输入路径、工具安装与参数。</p>
     {% elif triggered %}
       <p>共触发 <strong>{{ triggered|length }}</strong> 条规则，最高等级 <strong>{{ grade | grade_label }}</strong>。</p>
       {% for rule in triggered[:5] %}
@@ -77,11 +94,33 @@
     {% else %}
       <p class="muted">未触发警告或严重规则。请结合核心指标与结果文件综合判断。</p>
     {% endif %}
-    {% if llm and llm.summary %}<h3>LLM 辅助解读</h3><p>{{ llm.summary }}</p>{% endif %}
   </section>
 
-  <section>
-    <h2>运行信息</h2>
+  <section class="layer-1">
+    <h2>1. 原理层：这个工具是什么、怎么工作</h2>
+    <h3>1.1 工具定位</h3>
+    <p>{{ explanation.principle.positioning }}</p>
+    <h3>1.2 解决什么问题</h3>
+    <p>{{ explanation.principle.problem }}</p>
+    <h3>1.3 核心原理</h3>
+    <p>{{ explanation.principle.mechanism }}</p>
+    <h3>1.4 输入 → 处理 → 输出</h3>
+    <ol>{% for step in explanation.principle.workflow %}<li>{{ step }}</li>{% endfor %}</ol>
+    <h3>1.5 适用组学与分析阶段</h3>
+    <table>
+      <tr><th>组学</th><td>{{ explanation.principle.domains.omics | join("、") if explanation.principle.domains.omics else "-" }}</td></tr>
+      <tr><th>分析阶段</th><td>{{ explanation.principle.domains.stages | join("、") if explanation.principle.domains.stages else "-" }}</td></tr>
+      <tr><th>工具类型</th><td>{{ explanation.principle.tool_type }}</td></tr>
+    </table>
+    {% if explanation.principle.references %}
+    <h3>参考来源</h3>
+    <ul>{% for ref in explanation.principle.references %}<li><a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.label }} ↗</a></li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  <section class="layer-2">
+    <h2>2. 结果层：本次运行得到了什么</h2>
+    <h3>2.1 运行信息</h3>
     <table>
       <tr><th>工具</th><td>{{ spec.name }} <code>{{ spec.id }}</code> v{{ spec.version }}</td></tr>
       <tr><th>开始 / 结束</th><td>{{ run.started_at }} → {{ run.finished_at }}</td></tr>
@@ -102,25 +141,22 @@
       <tr><td><code>{{ key }}</code></td><td>{{ value if value is not none else "-" }}</td></tr>
       {% endfor %}
     </table>
-  </section>
 
-  <section>
-    <h2>核心指标</h2>
+    <h3>2.2 核心指标</h3>
     <table>
-      <tr><th>指标</th><th>数值</th><th>参考/阈值</th><th>说明</th></tr>
+      <tr><th>指标</th><th>数值</th><th>参考/阈值</th><th>含义</th><th>说明</th></tr>
       {% for metric in metrics %}
       <tr>
         <td>{{ metric.label }} <code>{{ metric.id }}</code></td>
         <td><strong>{{ metric.display }}</strong></td>
         <td>{{ metric.reference or "-" }}</td>
+        <td>{{ explanation.metric_notes.get(metric.id, metric.description or "-") }}</td>
         <td>{% if metric.error %}<span class="muted">未提取：{{ metric.error }}</span>{% else %}{{ metric.unit or "-" }}{% endif %}</td>
       </tr>
       {% endfor %}
     </table>
-  </section>
 
-  <section>
-    <h2>规则解读</h2>
+    <h3>2.3 规则解读</h3>
     {% if triggered %}
       {% for rule in triggered %}
       <div class="rule {{ rule.level }}">
@@ -132,10 +168,8 @@
       <p class="muted">所有内置规则均未触发。阈值是通用经验值，不应替代人工审查。</p>
     {% endif %}
     {% if rule_errors %}<p class="muted">规则求值问题：{{ rule_errors | join("; ") }}</p>{% endif %}
-  </section>
 
-  <section>
-    <h2>结果文件</h2>
+    <h3>2.4 结果文件</h3>
     <table>
       <tr><th>结果</th><th>文件</th><th>格式</th><th>大小</th><th>说明</th></tr>
       {% for result in results %}
@@ -146,13 +180,11 @@
       </tr>
       {% endfor %}
     </table>
-  </section>
 
-  <section>
-    <h2>数据预览</h2>
+    <h3>2.5 数据预览</h3>
     {% if previews %}
       {% for result_id, preview in previews.items() %}
-      <h3><code>{{ result_id }}</code></h3>
+      <h4><code>{{ result_id }}</code></h4>
       {% if preview.note %}<p class="muted">{{ preview.note }}</p>
       {% elif preview.columns %}
       <table>
@@ -167,26 +199,36 @@
     {% else %}
       <p class="muted">本次运行未配置表格预览，或结果文件为空。</p>
     {% endif %}
-  </section>
 
-  <section>
-    <h2>LLM 辅助解读</h2>
+    <h3>2.6 LLM 辅助解读</h3>
     {% if llm %}
       <p>{{ llm.summary }}</p>
       {% if llm.key_findings %}
-      <h3>关键发现</h3>
+      <h4>关键发现</h4>
       <ul>{% for finding in llm.key_findings %}<li>{{ finding.finding }}{% if finding.evidence %}（证据：{{ finding.evidence }}）{% endif %}</li>{% endfor %}</ul>
       {% endif %}
-      {% if llm.caveats %}<h3>注意事项</h3><ul>{% for caveat in llm.caveats %}<li>{{ caveat }}</li>{% endfor %}</ul>{% endif %}
-      {% if llm.next_steps %}<h3>建议下一步</h3><ul>{% for step in llm.next_steps %}<li>{{ step }}</li>{% endfor %}</ul>{% endif %}
+      {% if llm.caveats %}<h4>注意事项</h4><ul>{% for caveat in llm.caveats %}<li>{{ caveat }}</li>{% endfor %}</ul>{% endif %}
+      {% if llm.next_steps %}<h4>建议下一步</h4><ul>{% for step in llm.next_steps %}<li>{{ step }}</li>{% endfor %}</ul>{% endif %}
       <p class="muted">模型：{{ llm.model or "unknown" }}；仅基于本报告指标与规则生成。</p>
     {% else %}
       <p class="muted">未启用 LLM 辅助解读。可使用 <code>biotools report {{ run.run_id }} --llm</code> 重新生成。</p>
     {% endif %}
   </section>
 
+  <section class="layer-3">
+    <h2>3. 应用层：什么时候用、边界在哪</h2>
+    <h3>3.1 适用场景</h3>
+    <ul>{% for item in explanation.application.use_cases %}<li>{{ item }}</li>{% endfor %}</ul>
+    <h3>3.2 使用边界</h3>
+    <ul>{% for item in explanation.application.boundaries %}<li>{{ item }}</li>{% endfor %}</ul>
+    <h3>3.3 上下游衔接</h3>
+    <p>{{ explanation.application.upstream_downstream }}</p>
+    <h3>3.4 注意事项</h3>
+    <ul>{% for item in explanation.application.caveats %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
+
   <section>
-    <h2>复现方式</h2>
+    <h2>4. 复现与追溯</h2>
     <pre>{{ run.reproduce }}</pre>
     <p class="muted">原始执行命令：</p>
     <pre>{{ run.command }}</pre>
@@ -194,11 +236,11 @@
   </section>
 
   <section>
-    <h2>说明与限制</h2>
+    <h2>5. 说明与限制</h2>
     <p class="muted">{{ spec.interpretation.disclaimer }}</p>
     <ul class="muted">
       <li>指标由 {{ spec.id }} 的输出文件自动解析；输入、参考版本或参数变化可能使阈值解释失效。</li>
-      <li>规则阈值是通用经验值，正式分析应参考官方文档、领域指南与项目 SOP。</li>
+      <li>原理、场景与边界由规则引擎从 spec 已有字段拼装，或采用人工审核的覆盖文本，不含模型生成的生物学结论。</li>
       <li>本报告用于质量控制与结果概览，不替代统计审阅、实验验证或临床诊断。</li>
     </ul>
   </section>

@@ -17,6 +17,7 @@ from ..core.util import atomic_write, dump_json, iso_now, load_yaml
 from ..datasets.manager import load_datasets, load_practices
 from ..datasets.models import DatasetSpec, PracticeSpec
 from ..registry.loader import load_catalog, load_specs, load_taxonomy
+from ..results.explain import build_explanation
 
 PORTAL_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = PORTAL_DIR / "templates"
@@ -179,6 +180,21 @@ def _practice_view(practice: PracticeSpec, dataset: DatasetSpec) -> dict[str, An
     }
 
 
+def load_reports(settings: Settings) -> dict[str, dict[str, Any]]:
+    """Load published, sanitized real-run example reports."""
+    root = settings.reports_dir
+    reports: dict[str, dict[str, Any]] = {}
+    if not root.is_dir():
+        return reports
+    for path in sorted(root.glob("*/manifest.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        tool_id = data.get("tool") or path.parent.name
+        data["dir"] = f"reports/{tool_id}"
+        data["report_url"] = f"reports/{tool_id}/report.html"
+        reports[tool_id] = data
+    return reports
+
+
 def _human_size(num_bytes: int | float) -> str:
     size = float(num_bytes)
     for unit in ("B", "KB", "MB", "GB", "TB"):
@@ -248,8 +264,10 @@ def build_portal(
     stats["runnable"] = stats["by_wrapper"].get("runnable", 0)
     datasets = load_datasets(settings)
     practices = load_practices(settings)
+    reports = load_reports(settings)
     stats["datasets"] = len(datasets)
     stats["practice_kits"] = len(practices)
+    stats["example_reports"] = len(reports)
     omics_items = [item.model_dump() for item in sorted(taxonomy.omics, key=lambda x: x.order)]
     stage_items = [item.model_dump() for item in sorted(taxonomy.stages, key=lambda x: x.order)]
     omics_labels = {item["id"]: item["label"] for item in omics_items}
@@ -263,6 +281,9 @@ def build_portal(
         tool["practice"] = (
             _practice_view(practice, datasets[practice.dataset]) if practice else None
         )
+        spec = specs.get(tool["id"])
+        tool["explanation"] = build_explanation(spec) if spec else None
+        tool["example_report"] = reports.get(tool["id"])
     dataset_views = {
         dataset_id: _dataset_view(dataset, practices)
         for dataset_id, dataset in sorted(datasets.items())
@@ -405,6 +426,29 @@ def build_portal(
             context,
         )
 
+    # Published real-run example reports
+    reports_context = _base_context(
+        config,
+        stats,
+        root="../",
+        page="reports",
+        title=f"真实运行实例报告 · {config.site_name}",
+    )
+    reports_context.update(
+        common_nav, reports=[reports[key] for key in sorted(reports)]
+    )
+    _write_html(
+        env, "reports_index.html", out / "reports" / "index.html", reports_context
+    )
+    for tool_id in sorted(reports):
+        source = settings.reports_dir / tool_id
+        target = out / "reports" / tool_id
+        target.mkdir(parents=True, exist_ok=True)
+        for name in ("report.html", "report.md", "run.json", "manifest.json"):
+            path = source / name
+            if path.is_file():
+                shutil.copy2(path, target / name)
+
     # Matrix
     matrix = catalog_obj.coverage_matrix()
     max_value = max(
@@ -495,6 +539,16 @@ def build_portal(
             }
         ),
     )
+    atomic_write(
+        out / "api" / "reports.json",
+        dump_json(
+            {
+                "schema_version": "1.0",
+                "generated_at": iso_now(),
+                "reports": [reports[key] for key in sorted(reports)],
+            }
+        ),
+    )
 
     # Search index
     search_index = [
@@ -522,6 +576,7 @@ def build_portal(
             f"{base}/matrix/",
             f"{base}/docs/",
             f"{base}/datasets/",
+            f"{base}/reports/",
         ]
         urls.extend(f"{base}/tools/{tool['id']}/" for tool in tools)
         urls.extend(f"{base}/datasets/{dataset_id}/" for dataset_id in dataset_views)

@@ -44,6 +44,7 @@ include = ["biotools*"]
   "*.json",
   "*.txt",
   "*.html",
+  "*.md",
   "*.css",
   "*.js",
   "*.j2",

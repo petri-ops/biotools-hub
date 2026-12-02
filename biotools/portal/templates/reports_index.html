@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-head">
+  <div>
+    <span class="eyebrow">Real runs</span>
+    <h1>真实运行实例报告</h1>
+    <p class="lede">这些报告来自公开真实数据的实际运行，不是模板或模拟结果。文件已脱敏，只保留指标、规则结论与可复现命令。</p>
+  </div>
+  <div class="page-head-stat"><strong>{{ reports|length }}</strong><span>份实例报告</span></div>
+</section>
+
+<section class="container section">
+  {% if reports %}
+  <div class="dataset-grid">
+    {% for report in reports %}
+    <a class="dataset-card" href="{{ root }}{{ report.report_url }}">
+      <div class="tool-card-head">
+        <strong>{{ report.tool }}</strong>
+        <span class="badge">{{ report.grade or '-' }}</span>
+      </div>
+      <p>数据集 <code>{{ report.dataset or '-' }}</code> · 工具 v{{ report.tool_version or '-' }} · 状态 {{ report.source_status or '-' }}</p>
+      <div class="chips">
+        {% for metric in report.metrics[:4] %}
+        <span class="chip">{{ metric.label }}：{{ metric.display }}</span>
+        {% endfor %}
+      </div>
+      <div class="tool-card-foot">
+        <span class="muted">发布于 {{ report.published_at }}</span>
+        <span class="text-link">查看报告 →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="notice">还没有已发布的实例报告。可先运行 <code>biotools practice run &lt;tool&gt;</code>，再用 <code>biotools practice publish &lt;tool&gt;</code> 发布。</div>
+  {% endif %}
+</section>
+
+<section class="container section">
+  <div class="notice">
+    <strong>发布原则：</strong>只用真实、公开、可追溯的小数据；原始数据与 <code>runs/</code> 不入库。
+    发布前会替换所有本机绝对路径，报告中的数值来自工具真实输出，不含随机或手写结果。
+    完整命令、stdout/stderr 路径和 run.json 均可在报告里查看。
+  </div>
+</section>
+{% endblock %}

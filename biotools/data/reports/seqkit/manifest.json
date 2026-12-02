@@ -1,0 +1,67 @@
+{
+  "tool": "seqkit",
+  "dataset": "fastq-pe-ecoli",
+  "source_run_id": "20261202_142109_seqkit_seqkit",
+  "source_status": "success",
+  "started_at": "2026-12-02T06:21:09+00:00",
+  "published_at": "2026-12-02T06:21:09+00:00",
+  "tool_version": "2.8.2",
+  "grade": "warn",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "num_seqs": "num_seqs > 0",
+      "sum_len": "sum_len > 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "num_seqs",
+      "label": "序列数",
+      "value": 11563,
+      "display": "11,563",
+      "unit": ""
+    },
+    {
+      "id": "sum_len",
+      "label": "总长度",
+      "value": 2097127,
+      "display": "2,097,127",
+      "unit": "bp"
+    },
+    {
+      "id": "avg_len",
+      "label": "平均长度",
+      "value": 181.4,
+      "display": "181.4 bp",
+      "unit": "bp"
+    },
+    {
+      "id": "n50",
+      "label": "N50",
+      "value": 222,
+      "display": "222",
+      "unit": "bp"
+    },
+    {
+      "id": "q30",
+      "label": "Q30 比例",
+      "value": 94.41,
+      "display": "94.41%",
+      "unit": ""
+    },
+    {
+      "id": "gc",
+      "label": "GC 比例",
+      "value": 51.64,
+      "display": "51.64%",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": "https://github.com/shenwei356/seqkit/releases/download/v2.8.2/seqkit_windows_amd64.exe.tar.gz",
+    "sha256": "980d7075a24cfb09da832d12b7bbc0901aba0343e774b08f4fa38412691cfc84",
+    "size_bytes": 8239190
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}

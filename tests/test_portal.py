@@ -20,6 +20,9 @@ def test_portal_build(settings, tmp_path: Path):
     assert (out / "docs" / "spec" / "index.html").is_file()
     assert (out / "datasets" / "index.html").is_file()
     assert (out / "datasets" / "fastq-pe-ecoli" / "index.html").is_file()
+    assert (out / "reports" / "index.html").is_file()
+    assert (out / "reports" / "seqkit" / "report.html").is_file()
+    assert (out / "api" / "reports.json").is_file()
     assert (out / "api" / "tools.json").is_file()
     assert (out / "api" / "datasets.json").is_file()
     assert (out / "search-index.json").is_file()
@@ -35,6 +38,12 @@ def test_portal_build(settings, tmp_path: Path):
     assert "biotools practice run fastp" in tool_page
     assert "mybinder.org" in tool_page
     assert "colab.research.google.com" in tool_page
+    assert "原理 · 结果 · 应用" in tool_page
+    assert "一体化 FASTQ 质控与修剪工具" in tool_page
+    assert "k-mer" in tool_page
+    assert "运行后会看到什么（报告预览）" in tool_page
+    assert "运行后填充" in tool_page
+    assert "结果层 · 规则解读" in tool_page
 
     scanpy_page = (out / "tools" / "scanpy" / "index.html").read_text(encoding="utf-8")
     assert "colab.research.google.com" in scanpy_page
@@ -44,13 +53,22 @@ def test_portal_build(settings, tmp_path: Path):
     assert "mybinder.org" not in colabfold_page
     assert "colab.research.google.com" not in colabfold_page
 
+    seqkit_page = (out / "tools" / "seqkit" / "index.html").read_text(encoding="utf-8")
+    assert "已有真实运行实例" in seqkit_page
+    assert "../../reports/seqkit/report.html" in seqkit_page
+
     api = json.loads((out / "api" / "tools.json").read_text(encoding="utf-8"))
     assert len(api["tools"]) >= 350
-    assert any(tool["id"] == "fastp" for tool in api["tools"])
+    fastp = next(tool for tool in api["tools"] if tool["id"] == "fastp")
+    assert fastp["explanation"]["source"] == "curated"
+    assert "q30_after" in fastp["explanation"]["metric_notes"]
 
     datasets_api = json.loads((out / "api" / "datasets.json").read_text(encoding="utf-8"))
     assert "fastq-pe-ecoli" in datasets_api["datasets"]
     assert "fastp" in datasets_api["practices"]
+
+    reports_api = json.loads((out / "api" / "reports.json").read_text(encoding="utf-8"))
+    assert any(item["tool"] == "seqkit" for item in reports_api["reports"])
 
     catalog = (out / "catalog" / "index.html").read_text(encoding="utf-8")
     assert "filter-omics" in catalog

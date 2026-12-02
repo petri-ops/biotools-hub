@@ -1110,6 +1110,46 @@ def practice_run(
         raise SystemExit(1)
 
 
+@practice.command("publish")
+@click.argument("tool_id")
+@click.option("--run", "run_dir", type=click.Path(file_okay=False), default=None, help="指定已完成的 run 目录")
+@click.option("--out", type=click.Path(file_okay=False), default=None, help="输出目录（默认 data/reports/<tool>）")
+@click.option("--tool-url", default=None, help="工具二进制的官方下载地址")
+@click.option("--tool-sha256", default=None, help="工具二进制 sha256")
+@click.option("--tool-size", type=int, default=None, help="工具二进制大小（字节）")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def practice_publish(
+    ctx: click.Context,
+    tool_id: str,
+    run_dir: str | None,
+    out: str | None,
+    tool_url: str | None,
+    tool_sha256: str | None,
+    tool_size: int | None,
+    as_json: bool,
+) -> None:
+    """把真实练习运行的报告脱敏后发布到 data/reports/<tool>。"""
+    from .reports import publish_practice_report
+
+    settings = _settings(ctx)
+    dest = publish_practice_report(
+        settings,
+        tool_id,
+        run_dir=Path(run_dir) if run_dir else None,
+        out_dir=Path(out) if out else None,
+        tool_url=tool_url,
+        tool_sha256=tool_sha256,
+        tool_size_bytes=tool_size,
+    )
+    if as_json:
+        click.echo(dump_json({"tool": tool_id, "output": str(dest)}))
+    else:
+        click.echo(f"published: {tool_id} → {dest}")
+        click.echo("  report.md · report.html · run.json · manifest.json（已脱敏）")
+
+
 @main.group()
 def docs() -> None:
     """文档生成。"""
