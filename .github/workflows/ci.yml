@@ -60,8 +60,10 @@ jobs:
           pip install -e ".[docs]"
       - name: Build MkDocs site
         env:
-          DISABLE_MKDOCS_2_WARNING: "true"
-        run: mkdocs build --strict
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          mkdir -p .mkdocs-src
+          mkdocs build --strict
 
   real-data:
     runs-on: ubuntu-latest

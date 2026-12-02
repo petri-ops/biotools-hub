@@ -16,7 +16,8 @@ survey/out/
 
 site/
 site-mkdocs/
-.mkdocs-src/
+.mkdocs-src/*
+!.mkdocs-src/.gitkeep
 survey/test_out/
 
 practice_runs/
