@@ -133,9 +133,9 @@
               {% for choice in param.choices %}<option value="{{ choice }}" {% if param.default == choice %}selected{% endif %}>{{ choice }}</option>{% endfor %}
             </select>
             {% else %}
-            <input id="param-{{ param.name }}" data-param="{{ param.name }}" data-param-type="{{ param.type }}" data-default="{{ param.default if param.default is not none else '' }}" value="{{ param.default if param.default is not none else '' }}" autocomplete="off">
+            <input id="param-{{ param.name }}" data-param="{{ param.name }}" data-param-type="{{ param.type | string | replace('ParamType.', '') | lower }}" data-default="{{ param.default if param.default is not none else '' }}" value="{{ param.default if param.default is not none else '' }}" autocomplete="off">
             {% endif %}
-            <small>{{ param.description or param.type }}</small>
+            <small>{{ param.description or '使用默认值即可' }}</small>
           </label>
           {% endfor %}
         </div>
@@ -235,64 +235,51 @@
 
 {% if tool.spec %}
 <section class="container section">
-  <div class="section-head"><h2>输入</h2><span class="muted">{{ tool.spec.inputs|length }} 个槽位</span></div>
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead><tr><th>名称</th><th>类型</th><th>格式</th><th>必填</th><th>说明</th></tr></thead>
-      <tbody>
+  <details class="spec-details">
+    <summary>
+      <span class="spec-summary-title">封装定义（spec）</span>
+      <span class="spec-summary-meta">
+        {{ tool.spec.inputs|length }} 输入 · {{ tool.spec.params|length }} 参数 ·
+        {{ tool.spec.outputs|length }} 输出 · {{ tool.spec.metrics|length }} 指标
+      </span>
+      <span class="spec-summary-hint">供编排/二次开发查阅，普通使用看上方命令生成器与<a href="{{ root }}tools/{{ tool.id }}/report/">报告页</a></span>
+    </summary>
+    <div class="spec-details-body">
+      {% if tool.spec.inputs %}
+      <h3>输入</h3>
+      <p class="muted small">名称后 * 表示必填；格式用于命令渲染与文件检查。</p>
+      <div class="chip-list">
         {% for input in tool.spec.inputs %}
-        <tr><td class="mono">{{ input.name }}</td><td>{{ input.type }}</td><td>{{ input.format or '-' }}</td><td>{{ '是' if input.required else '否' }}</td><td>{{ input.description or '-' }}</td></tr>
+        <span class="chip"><strong>{{ input.name }}</strong>{% if input.required %} *{% endif %}{% if input.format %} · {{ input.format }}{% endif %}{% if input.description %} — {{ input.description }}{% endif %}</span>
         {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+      </div>
+      {% endif %}
 
-<section class="container section">
-  <div class="section-head"><h2>参数</h2><span class="muted">{{ tool.spec.params|length }} 个参数</span></div>
-  <div class="table-wrap">
-    <table class="data-table">
-      <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
-      <tbody>
+      {% if tool.spec.params %}
+      <h3>参数</h3>
+      <p class="muted small">默认值已填入上方命令生成器；此处列出完整参数名与取值。</p>
+      <div class="chip-list">
         {% for param in tool.spec.params %}
-        <tr><td class="mono">{{ param.name }}</td><td>{{ param.type }}{% if param.choices %} ({{ param.choices|join(' / ') }}){% endif %}</td><td>{{ param.default if param.default is not none else '-' }}</td><td>{{ param.description or '-' }}</td></tr>
+        <span class="chip">{{ param.name }}{% if param.choices %} = {{ param.choices|join('/') }}{% elif param.default is not none %} = {{ param.default }}{% endif %}{% if param.description %} — {{ param.description }}{% endif %}</span>
         {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+      </div>
+      {% endif %}
 
-<section class="container section">
-  <div class="section-head"><h2>输出与指标</h2><span class="muted">指标来自真实结果文件</span></div>
-  <div class="two-col">
-    <div>
+      {% if tool.spec.outputs %}
       <h3>输出文件</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>名称</th><th>路径</th><th>格式</th></tr></thead>
-          <tbody>
-            {% for output in tool.spec.outputs %}
-            <tr><td class="mono">{{ output.name }}</td><td class="mono">{{ output.path }}</td><td>{{ output.format or '-' }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
+      <div class="chip-list">
+        {% for output in tool.spec.outputs %}
+        <span class="chip mono">{{ output.name }} → {{ output.path }}</span>
+        {% endfor %}
       </div>
-    </div>
-    <div>
-      <h3>核心指标</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>指标</th><th>类型</th><th>参考</th></tr></thead>
-          <tbody>
-            {% for metric in tool.spec.metrics %}
-            <tr><td><strong>{{ metric.label }}</strong><div class="mono muted">{{ metric.id }}</div></td><td>{{ metric.type }}{% if metric.unit %} / {{ metric.unit }}{% endif %}</td><td>{{ metric.reference or '-' }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
+      {% endif %}
 
+      <p class="muted small">
+        指标定义、阈值与含义见 <a href="{{ root }}tools/{{ tool.id }}/report/">报告与解读 →</a>；
+        完整字段见 <a href="{{ root }}docs/spec/">ToolSpec 规范</a>。
+      </p>
+    </div>
+  </details>
+</section>
 {% endif %}
 {% endblock %}

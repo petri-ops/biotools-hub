@@ -253,6 +253,20 @@ table { width: 100%; border-collapse: collapse; }
 .run-output .code { min-height: 130px; }
 .notice { background: #fff8e8; border: 1px solid #f0d69a; color: #6b4d0f; border-radius: 11px; padding: 16px; }
 
+/* Collapsible spec definition */
+.spec-details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+.spec-details summary { cursor: pointer; padding: 16px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; list-style: none; }
+.spec-details summary::-webkit-details-marker { display: none; }
+.spec-details summary::before { content: '+'; color: var(--accent); font-weight: 700; font-size: 16px; }
+.spec-details[open] summary::before { content: '\2212'; }
+.spec-summary-title { font-weight: 700; font-size: 15px; }
+.spec-summary-meta { color: var(--muted); font-size: 12.5px; }
+.spec-summary-hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+.spec-details-body { padding: 4px 20px 20px; border-top: 1px solid var(--line); }
+.spec-details-body h3 { font-size: 14px; margin: 16px 0 6px; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-list .chip { font-size: 12px; line-height: 1.5; }
+
 /* Tool sub-navigation and report entry */
 .subnav { display: flex; gap: 8px; margin: 4px 0 16px; flex-wrap: wrap; }
 .subnav a { display: inline-block; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
