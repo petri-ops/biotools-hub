@@ -75,7 +75,9 @@ def test_portal_build(settings, tmp_path: Path):
     assert "colab.research.google.com" not in colabfold_page
 
     seqkit_page = (out / "tools" / "seqkit" / "index.html").read_text(encoding="utf-8")
-    assert "已有真实运行实例" in seqkit_page
+    assert 'id="report-drawer"' in seqkit_page
+    assert 'data-report-open' in seqkit_page
+    assert "独立页面打开" in seqkit_page
     seqkit_report = (out / "tools" / "seqkit" / "report" / "index.html").read_text(encoding="utf-8")
     assert "已有真实运行实例" in seqkit_report
     assert "../../../reports/seqkit/report.html" in seqkit_report

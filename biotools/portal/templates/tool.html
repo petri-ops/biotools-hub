@@ -191,25 +191,6 @@
     </section>
 
     {% if tool.spec %}
-    <section id="report" class="tool-block">
-      <div class="block-head">
-        <span class="block-num">04</span>
-        <div>
-          <h2>结果报告</h2>
-          <p class="muted">原理、结果、应用三层解读与指标含义在独立报告页。</p>
-        </div>
-      </div>
-      <div class="report-entry">
-        <div>
-          {% if tool.example_report %}
-          <p class="muted small">已有真实运行实例：数据集 <code>{{ tool.example_report.dataset }}</code> · 质控结论 {{ tool.example_report.grade }}</p>
-          {% endif %}
-          <p class="muted">跑完会生成 <code>report.md</code> / <code>report.html</code> / <code>run.json</code>。</p>
-        </div>
-        <a class="btn btn-primary" href="{{ root }}tools/{{ tool.id }}/report/">查看报告与解读 →</a>
-      </div>
-    </section>
-
     <section id="spec" class="tool-block">
       <details class="spec-details">
         <summary>
@@ -254,14 +235,26 @@
   </main>
 
   <aside class="tool-aside">
+    {% if tool.spec %}
+    <div class="side-card report-card" id="report-card">
+      <div class="side-title">结果报告</div>
+      <p class="report-snapshot">{{ tool.explanation.principle.positioning if tool.explanation else tool.summary }}</p>
+      <div class="report-card-meta">
+        <span>{{ tool.metrics_count }} 指标</span>
+        <span>{{ tool.rules_count }} 规则</span>
+        {% if tool.example_report %}<span class="badge">{{ tool.example_report.grade }}</span>{% endif %}
+      </div>
+      <button class="btn btn-primary btn-block" type="button" data-report-open aria-label="展开结果报告">查看报告与解读 →</button>
+      <a class="text-link small" href="{{ root }}tools/{{ tool.id }}/report/">独立页面打开 ↗</a>
+    </div>
+    {% endif %}
     <div class="side-card toc-card">
       <div class="side-title">本页导航</div>
       <nav class="toc">
         {% if tool.spec %}<a href="#run" class="toc-link">01 生成运行命令</a>{% endif %}
         {% if tool.practice %}<a href="#practice" class="toc-link">02 真实数据练习</a>{% endif %}
         <a href="#install" class="toc-link">03 安装与部署</a>
-        {% if tool.spec %}<a href="#report" class="toc-link">04 结果报告</a>{% endif %}
-        {% if tool.spec %}<a href="{{ root }}tools/{{ tool.id }}/report/" class="toc-link">报告与解读 ↗</a>{% endif %}
+        {% if tool.spec %}<a href="#spec" class="toc-link">04 封装定义</a>{% endif %}
       </nav>
     </div>
     <div class="side-card">
@@ -292,5 +285,24 @@
     </div>
   </aside>
 </div>
+
+{% if tool.spec %}
+<div class="report-drawer" id="report-drawer" hidden aria-hidden="true">
+  <div class="report-drawer-backdrop" data-report-close></div>
+  <section class="report-drawer-panel" role="dialog" aria-modal="true" aria-label="{{ tool.name }} 报告与解读">
+    <header class="report-drawer-head">
+      <div>
+        <span class="eyebrow">Report &amp; interpretation</span>
+        <strong>{{ tool.name }} · 报告与解读</strong>
+      </div>
+      <div class="report-drawer-actions">
+        <a class="btn btn-small" href="{{ root }}tools/{{ tool.id }}/report/" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <button class="btn btn-small" type="button" data-report-close aria-label="关闭">✕</button>
+      </div>
+    </header>
+    <iframe class="report-drawer-frame" id="report-drawer-frame" title="{{ tool.name }} 报告与解读" loading="lazy"></iframe>
+  </section>
+</div>
+{% endif %}
 
 {% endblock %}

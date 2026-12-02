@@ -64,6 +64,33 @@
     installButtons[0].classList.add("active");
   }
 
+  // Tool page report drawer
+  const reportDrawer = document.getElementById("report-drawer");
+  if (reportDrawer) {
+    const frame = document.getElementById("report-drawer-frame");
+    const openButton = $("[data-report-open]");
+    const standalone = $("#report-card .text-link");
+    const open = () => {
+      if (!frame || !standalone) return;
+      if (!frame.src) frame.src = standalone.href;
+      reportDrawer.hidden = false;
+      reportDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+    const close = () => {
+      reportDrawer.hidden = true;
+      reportDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    if (openButton) openButton.addEventListener("click", open);
+    $$("[data-report-close]", reportDrawer).forEach((el) =>
+      el.addEventListener("click", close)
+    );
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !reportDrawer.hidden) close();
+    });
+  }
+
   // Tool page TOC active state
   const tocLinks = $$(".toc-link[href^='#']");
   if (tocLinks.length) {
