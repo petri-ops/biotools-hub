@@ -42,7 +42,19 @@
     </select>
     <button class="btn btn-small" id="reset-filters" type="button">重置</button>
   </div>
-  <div class="catalog-count" id="catalog-count">显示 {{ total }} / {{ total }} 个工具</div>
+  <div class="catalog-toolbar">
+    <div class="catalog-count" id="catalog-count">显示 {{ total }} / {{ total }} 个工具</div>
+    <label class="page-size">
+      每页
+      <select id="catalog-page-size">
+        <option value="25">25</option>
+        <option value="50" selected>50</option>
+        <option value="100">100</option>
+        <option value="0">全部</option>
+      </select>
+      条
+    </label>
+  </div>
 
   <div class="table-wrap">
     <table class="catalog-table" id="catalog-table">
@@ -91,5 +103,10 @@
     </table>
   </div>
   <div class="empty-state" id="catalog-empty" hidden>没有匹配的工具。试试清空筛选条件。</div>
+  <div class="pagination" id="catalog-pagination" hidden>
+    <button class="btn btn-small" id="catalog-prev" type="button">上一页</button>
+    <span class="page-info" id="catalog-page-info"></span>
+    <button class="btn btn-small" id="catalog-next" type="button">下一页</button>
+  </div>
 </section>
 {% endblock %}

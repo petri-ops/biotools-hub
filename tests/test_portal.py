@@ -79,6 +79,10 @@ def test_portal_build(settings, tmp_path: Path):
     catalog = (out / "catalog" / "index.html").read_text(encoding="utf-8")
     assert "filter-omics" in catalog
     assert "fastp" in catalog
+    assert "catalog-page-size" in catalog
+    assert "catalog-pagination" in catalog
+    assert "catalog-prev" in catalog
+    assert "catalog-next" in catalog
 
     matrix = (out / "matrix" / "index.html").read_text(encoding="utf-8")
     assert "组学 × 分析阶段" in matrix

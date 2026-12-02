@@ -75,7 +75,13 @@
     const practice = document.getElementById("filter-practice");
     const count = document.getElementById("catalog-count");
     const empty = document.getElementById("catalog-empty");
+    const pageSize = document.getElementById("catalog-page-size");
+    const pagination = document.getElementById("catalog-pagination");
+    const pageInfo = document.getElementById("catalog-page-info");
+    const prev = document.getElementById("catalog-prev");
+    const next = document.getElementById("catalog-next");
     const rows = $$(".tool-row", table);
+    let currentPage = 1;
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("q")) search.value = params.get("q");
@@ -89,29 +95,41 @@
       const needle = (search.value || "").trim().toLowerCase();
       const omicsValue = omics.value;
       const stageValue = stage.value;
-    const typeValue = type.value;
-    const wrapperValue = wrapper.value;
-    const practiceValue = practice.value;
-    let visible = 0;
-      rows.forEach((row) => {
-        const ok =
-          (!needle || row.dataset.search.includes(needle)) &&
-          (!omicsValue || row.dataset.omics.split(" ").includes(omicsValue)) &&
-          (!stageValue || row.dataset.stages.split(" ").includes(stageValue)) &&
-          (!typeValue || row.dataset.type === typeValue) &&
-          (!wrapperValue || row.dataset.wrapper === wrapperValue) &&
-          (!practiceValue || row.dataset.practice === practiceValue);
-        row.hidden = !ok;
-        if (ok) visible += 1;
-      });
-      count.textContent = `显示 ${visible} / ${rows.length} 个工具`;
-      empty.hidden = visible !== 0;
+      const typeValue = type.value;
+      const wrapperValue = wrapper.value;
+      const practiceValue = practice.value;
+      const matched = rows.filter((row) =>
+        (!needle || row.dataset.search.includes(needle)) &&
+        (!omicsValue || row.dataset.omics.split(" ").includes(omicsValue)) &&
+        (!stageValue || row.dataset.stages.split(" ").includes(stageValue)) &&
+        (!typeValue || row.dataset.type === typeValue) &&
+        (!wrapperValue || row.dataset.wrapper === wrapperValue) &&
+        (!practiceValue || row.dataset.practice === practiceValue)
+      );
+      const size = Number(pageSize.value) || 0;
+      const totalPages = size ? Math.max(1, Math.ceil(matched.length / size)) : 1;
+      currentPage = Math.min(currentPage, totalPages);
+      const start = size ? (currentPage - 1) * size : 0;
+      const end = size ? start + size : matched.length;
+      const visibleIds = new Set(matched.slice(start, end));
+      rows.forEach((row) => { row.hidden = !visibleIds.has(row); });
+      count.textContent = `显示 ${matched.length} / ${rows.length} 个工具`;
+      empty.hidden = matched.length !== 0;
+      pagination.hidden = matched.length === 0 || totalPages <= 1;
+      pageInfo.textContent = size
+        ? `第 ${currentPage} / ${totalPages} 页 · ${start + 1}-${Math.min(end, matched.length)} 条`
+        : `全部 ${matched.length} 条`;
+      prev.disabled = currentPage <= 1;
+      next.disabled = currentPage >= totalPages;
     }
 
     [search, omics, stage, type, wrapper, practice].forEach((element) => {
-      element.addEventListener("input", apply);
-      element.addEventListener("change", apply);
+      element.addEventListener("input", () => { currentPage = 1; apply(); });
+      element.addEventListener("change", () => { currentPage = 1; apply(); });
     });
+    pageSize.addEventListener("change", () => { currentPage = 1; apply(); });
+    prev.addEventListener("click", () => { if (currentPage > 1) { currentPage -= 1; apply(); } });
+    next.addEventListener("click", () => { currentPage += 1; apply(); });
     const reset = document.getElementById("reset-filters");
     if (reset) {
       reset.addEventListener("click", () => {
@@ -121,6 +139,7 @@
         type.value = "";
         wrapper.value = "";
         practice.value = "";
+        currentPage = 1;
         apply();
       });
     }
