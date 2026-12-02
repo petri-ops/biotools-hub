@@ -35,6 +35,11 @@
       <option value="planned">计划中</option>
       <option value="spec">规范</option>
     </select>
+    <select id="filter-practice">
+      <option value="">全部练习状态</option>
+      <option value="yes">有真实练习包</option>
+      <option value="no">练习待补</option>
+    </select>
     <button class="btn btn-small" id="reset-filters" type="button">重置</button>
   </div>
   <div class="catalog-count" id="catalog-count">显示 {{ total }} / {{ total }} 个工具</div>
@@ -58,7 +63,8 @@
             data-omics="{{ tool.omics|join(' ') }}"
             data-stages="{{ tool.stages|join(' ') }}"
             data-type="{{ tool.type }}"
-            data-wrapper="{{ tool.wrapper.status }}">
+            data-wrapper="{{ tool.wrapper.status }}"
+            data-practice="{{ 'yes' if tool.practice else 'no' }}">
           <td>
             <a class="tool-name" href="{{ root }}tools/{{ tool.id }}/">{{ tool.name }}</a>
             <div class="mono muted">{{ tool.id }}</div>
@@ -76,6 +82,7 @@
           <td><span class="badge">{{ tool.type_label }}</span></td>
           <td>
             <span class="badge {% if tool.wrapper.status == 'runnable' %}badge-run{% endif %}">{{ tool.wrapper_label }}</span>
+            {% if tool.practice %}<span class="badge badge-run">练习</span>{% endif %}
             <div class="muted small">{{ tool.review_label }}</div>
           </td>
         </tr>

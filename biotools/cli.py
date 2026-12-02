@@ -946,6 +946,36 @@ def practice_list(ctx: click.Context, as_json: bool) -> None:
     _print_table(["工具", "数据集", "耗时", "预期指标", "练习"], rows)
 
 
+@practice.command("coverage")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def practice_coverage(ctx: click.Context, as_json: bool) -> None:
+    """列出有/缺少真实练习包的可运行工具。"""
+    from .datasets.manager import load_practices
+    from .registry.loader import load_catalog, load_specs, load_taxonomy
+
+    settings = _settings(ctx)
+    catalog_obj = load_catalog(settings, load_taxonomy(settings))
+    specs = load_specs(settings, catalog_obj)
+    practices = load_practices(settings)
+    real_specs = set(specs) - {"demo_qc"}
+    covered = sorted(real_specs & set(practices))
+    missing = sorted(real_specs - set(practices))
+    payload = {
+        "runnable": len(real_specs),
+        "with_practice": covered,
+        "missing_practice": missing,
+        "coverage": round(len(covered) / len(real_specs), 4) if real_specs else 0,
+    }
+    if as_json:
+        click.echo(dump_json(payload))
+        return
+    click.echo(f"runnable: {len(real_specs)} · practice: {len(covered)} · missing: {len(missing)}")
+    click.echo("covered: " + ", ".join(covered))
+    click.echo("missing: " + ", ".join(missing))
+
+
 @practice.command("show")
 @click.argument("tool_id")
 @click.option("--json", "as_json", is_flag=True)

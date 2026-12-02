@@ -133,9 +133,29 @@ notes: ...
 
 - 8 个真实公开数据集
 - 13 个工具练习包：fastqc、fastp、seqkit、cutadapt、minimap2、quast、megahit、prokka、samtools、featurecounts、scanpy、mmseqs2、colabfold
+- 覆盖 50 个真实可运行工具中的 13 个（`demo_qc` 不计）
 - 已用真实 E. coli 数据实际跑通 `seqkit`（`num_seqs > 0`, `sum_len > 0`）
 
-下一步：把 51 个可运行工具逐步补齐练习单；没有可公开小数据的工具标记为 `dry_run_only`，并说明原因。
+```bash
+biotools practice coverage
+```
+
+剩余 37 个工具按数据依赖分四类补齐：
+
+| 类型 | 工具示例 | 需要补充 |
+|---|---|---|
+| 已有格式可复用 | bwa, hisat2, star, salmon, bedtools, multiqc, nanoplot | 复用 FASTQ/参考/BAM；需要真实输出目录或索引 |
+| 需要 count matrix / coldata | deseq2, edger, clusterprofiler, gseapy | 真实公共 RNA-seq 计数矩阵 + 分组表 |
+| 需要 VCF / 变异数据 | bcftools, gatk, vep, snpeff, plink2, mageck | 小型真实 BAM/VCF/基因型/筛选计数 |
+| 需要专用小数据或数据库 | bismark, methylkit, macs3, squidpy, xcms, kraken2, bracken, metaphlan, busco, cellranger, starsolo, flye, hifiasm, orthofinder | 甲基化/ChIP/空间/质谱/长读长/10x 数据，或最小参考数据库 |
+
+数据库型工具（Kraken2、MetaPhlAn、BUSCO 等）即使输入数据很小，也需要较大的参考库。这类练习会分成：
+
+- `data`: 真实输入小数据；
+- `database`: 数据源、版本、大小、下载方式；
+- `smoke`: 是否只需要最小数据库做格式/流程验证。
+
+没有可公开小数据的工具不会伪造数据，会在练习状态中明确标记为 `dry_run_only` 或 `database_required`。
 
 ## 7. 常用命令
 

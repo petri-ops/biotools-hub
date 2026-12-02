@@ -153,8 +153,9 @@ biotools practice run fastp
 当前内置：
 
 - 8 个真实公开数据集：E. coli WGS/参考基因组、SARS-CoV-2 序列、spike 蛋白、酵母 GTF、10x PBMC3k、airway BAM+GTF、PDB 1CRN。
-- 13 个工具练习包：fastqc、fastp、seqkit、cutadapt、minimap2、quast、megahit、prokka、samtools、featurecounts、scanpy、mmseqs2、colabfold。
+- 13 个工具练习包（覆盖 50 个真实可运行工具中的 13 个）：fastqc、fastp、seqkit、cutadapt、minimap2、quast、megahit、prokka、samtools、featurecounts、scanpy、mmseqs2、colabfold。
 - 已用真实 E. coli 数据实际跑通 `seqkit`（`num_seqs > 0`、`sum_len > 0`）。
+- 查看覆盖率：`biotools practice coverage`；剩余工具按数据依赖逐个补真实数据/数据库。
 
 ```bash
 # 政策检查：URL、sha256、license、provenance、是否混入原始数据

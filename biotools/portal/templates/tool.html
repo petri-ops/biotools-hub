@@ -118,6 +118,15 @@
   {% endif %}
 </section>
 
+{% if tool.spec and not tool.practice %}
+<section class="container section">
+  <div class="notice">
+    该工具有可运行 spec，但还没有真实数据练习包。练习包需要公开真实小数据 + 预期指标；
+    欢迎参考 <a href="{{ root }}docs/data/">数据规范</a> 补充。
+  </div>
+</section>
+{% endif %}
+
 {% if tool.practice %}
 <section class="container section">
   <div class="section-head">

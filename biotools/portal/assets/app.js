@@ -72,6 +72,7 @@
     const stage = document.getElementById("filter-stage");
     const type = document.getElementById("filter-type");
     const wrapper = document.getElementById("filter-wrapper");
+    const practice = document.getElementById("filter-practice");
     const count = document.getElementById("catalog-count");
     const empty = document.getElementById("catalog-empty");
     const rows = $$(".tool-row", table);
@@ -82,21 +83,24 @@
     if (params.get("stage")) stage.value = params.get("stage");
     if (params.get("type")) type.value = params.get("type");
     if (params.get("wrapper")) wrapper.value = params.get("wrapper");
+    if (params.get("practice")) practice.value = params.get("practice");
 
     function apply() {
       const needle = (search.value || "").trim().toLowerCase();
       const omicsValue = omics.value;
       const stageValue = stage.value;
-      const typeValue = type.value;
-      const wrapperValue = wrapper.value;
-      let visible = 0;
+    const typeValue = type.value;
+    const wrapperValue = wrapper.value;
+    const practiceValue = practice.value;
+    let visible = 0;
       rows.forEach((row) => {
         const ok =
           (!needle || row.dataset.search.includes(needle)) &&
           (!omicsValue || row.dataset.omics.split(" ").includes(omicsValue)) &&
           (!stageValue || row.dataset.stages.split(" ").includes(stageValue)) &&
           (!typeValue || row.dataset.type === typeValue) &&
-          (!wrapperValue || row.dataset.wrapper === wrapperValue);
+          (!wrapperValue || row.dataset.wrapper === wrapperValue) &&
+          (!practiceValue || row.dataset.practice === practiceValue);
         row.hidden = !ok;
         if (ok) visible += 1;
       });
@@ -104,7 +108,7 @@
       empty.hidden = visible !== 0;
     }
 
-    [search, omics, stage, type, wrapper].forEach((element) => {
+    [search, omics, stage, type, wrapper, practice].forEach((element) => {
       element.addEventListener("input", apply);
       element.addEventListener("change", apply);
     });
@@ -116,6 +120,7 @@
         stage.value = "";
         type.value = "";
         wrapper.value = "";
+        practice.value = "";
         apply();
       });
     }
