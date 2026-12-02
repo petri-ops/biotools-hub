@@ -20,6 +20,11 @@ dependencies = [
   "markdown>=3.5",
 ]
 
+[project.urls]
+Homepage = "https://petri-ops.github.io/biotools-hub/"
+Repository = "https://github.com/petri-ops/biotools-hub"
+Issues = "https://github.com/petri-ops/biotools-hub/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "build>=1.2"]
 

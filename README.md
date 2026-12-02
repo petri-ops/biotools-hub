@@ -176,7 +176,7 @@ biotools portal build --out site
 | 可运行封装 | **51**（50 个真实工具 + 1 个 demo） |
 | 目录文件 | 18 个领域 YAML |
 
-`docs/CATALOG.md` 是完整清单，`docs/catalog.html` 是可搜索/筛选的静态仪表盘。组学覆盖包括基因组、转录组、单细胞、空间、表观、蛋白、代谢/脂质、宏基因组、微生物组、多组学、免疫、药物基因组、群体遗传、CRISPR、系统发育、结构生物学、临床、农业、表观转录、互作等。
+`docs/CATALOG.md` 是完整清单；运行 `biotools portal build --out site` 可生成多页静态门户（首页、目录、单工具页、矩阵、文档、API），部署地址为 <https://petri-ops.github.io/biotools-hub/>。组学覆盖包括基因组、转录组、单细胞、空间、表观、蛋白、代谢/脂质、宏基因组、微生物组、多组学、免疫、药物基因组、群体遗传、CRISPR、系统发育、结构生物学、临床、农业、表观转录、互作等。
 
 ### 已实现的 50 个真实工具
 
