@@ -56,6 +56,7 @@ docker compose run --rm biotools run fastp \
 - `./runs` 挂载到 `/runs`（容器工作目录，输出写这里）；
 - 默认镜像包含 `fastp seqkit samtools subread`，通过 `BIOTOOLS_TOOLS` 构建参数增加工具；
 - Windows/macOS 需要 Docker Desktop，Linux 用 Docker Engine。
+- `.github/workflows/docker.yml` 在每次 push/PR 上构建镜像并跑 `doctor` / `spec validate` / `catalog stats` 烟雾测试，确保 Dockerfile 不会悄悄失效。
 
 ## 4. SSH / SLURM（HPC 生产）
 
