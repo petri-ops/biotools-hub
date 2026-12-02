@@ -173,10 +173,12 @@
     <p class="muted small">
       镜像 <code>{{ tool.ghcr_image }}</code> 是瘦核心：CLI + 演示工具 seqkit。
       {% if tool.spec and tool.spec.execution.container %}
-      本工具的 spec 已声明容器镜像 <code>{{ tool.spec.execution.container }}</code>，本地运行会自动调用对应工具容器。
+      <br>本工具 spec 声明了容器镜像 <code>{{ tool.spec.execution.container }}</code>：
+      在宿主机安装 CLI 后执行 <code>biotools practice run {{ tool.id }}</code> 会自动拉起该工具容器（上面的 docker run 命令本身不会自动拉它）。
       {% else %}
-      本工具暂无精确匹配的 biocontainers 镜像，请用本地/Conda 安装，或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
+      <br>本工具暂无精确匹配的 biocontainers 镜像，请用本地/Conda 安装，或按 <a href="{{ root }}docs/deployment/">部署文档</a> 自建镜像。
       {% endif %}
+      高级用法（挂载 docker.sock 的 dod 变体）见 <a href="{{ root }}docs/deployment/">部署文档</a>。
     </p>
   </div>
   {% if tool.install_items %}

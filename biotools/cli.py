@@ -447,6 +447,8 @@ def run_command(
         click.echo(f"dir:    {result.run_dir}")
         if dry_run:
             click.echo(f"command:\n{manifest['command']}")
+            for warning in manifest.get("warnings") or []:
+                click.echo(f"warning: {warning}")
         else:
             metrics = manifest.get("metrics") or []
             if metrics:
@@ -1104,6 +1106,8 @@ def practice_run(
         click.echo(f"status:    {result.run_result.status} · checks: {'PASS' if result.passed else 'FAIL'}")
         for check in result.checks:
             click.echo(f"  {'OK' if check['ok'] else 'FAIL'} {check['check']}: {check['detail']}")
+        for warning in manifest.get("warnings") or []:
+            click.echo(f"  WARN {warning}")
         if result.run_result.report_md:
             click.echo(f"report:    {result.run_result.report_md}")
     if not result.passed:

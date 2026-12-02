@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
+import re
 import shlex
 import socket
 import sys
+from shutil import which
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -64,6 +67,37 @@ def _unique_run_dir(root: Path, run_id: str) -> Path:
         if not candidate.exists():
             return candidate
     raise ExecutionError(f"cannot allocate a unique run directory for {run_id}")
+
+
+def _dry_run_warnings(spec: ToolSpec, backend_name: str) -> list[str]:
+    """Warn when a dry-run would succeed in rendering but fail in execution."""
+    warnings: list[str] = []
+    if backend_name not in ("local", "mock"):
+        return warnings
+    container_active = bool(spec.execution.container) and (
+        os.environ.get("BIOTOOLS_DISABLE_CONTAINER") != "1"
+    )
+    if container_active:
+        if which("docker") is None:
+            warnings.append(
+                "spec 声明了工具容器但本机没有 docker；实际运行会失败"
+            )
+        return warnings
+    tools = list(spec.execution.require_tools)
+    if not tools and spec.execution.mode == "command" and spec.execution.command:
+        # Heuristic: look for the spec id (or a close variant) as a command word.
+        command = spec.execution.command
+        candidates = [spec.id, spec.name.lower()]
+        if spec.id == "featurecounts":
+            candidates.insert(0, "featureCounts")
+        for candidate in candidates:
+            if re.search(rf"\b{re.escape(candidate)}\b", command, re.IGNORECASE):
+                tools = [candidate if candidate != spec.name.lower() else spec.id]
+                break
+    for tool in tools:
+        if which(tool) is None:
+            warnings.append(f"工具 {tool} 不在 PATH，实际运行会失败")
+    return warnings
 
 
 def _default_run_id(spec: ToolSpec, sample: str) -> str:
@@ -398,6 +432,8 @@ class Runner:
         )
 
         if execution.dry_run:
+            warnings = _dry_run_warnings(spec, backend.name)
+            manifest["warnings"] = warnings
             manifest["outputs"] = []
             manifest["metrics"] = []
             manifest["rules"] = {"grade": "pass", "triggered": [], "errors": []}

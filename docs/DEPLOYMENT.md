@@ -63,7 +63,45 @@ docker run --rm \
 Windows PowerShell 把 `$PWD` 换成 `${PWD}` 对应的绝对路径，例如
 `-v D:/myproject/data:/data:ro`。
 
-**方式 B：本地 compose 构建（自定义工具集）**
+**这条命令只能跑核心镜像内置的 seqkit。** 其他工具不会自动安装进这个镜像；
+它们的容器由 spec 声明，需要 CLI 在宿主机或有 Docker CLI 的容器里发起。
+
+**方式 A2：纯 Docker 跑所有工具（高级，有安全权衡）**
+
+若你希望仍然只用一个 `docker run` 就能跑所有工具，可用支持 docker-outside-of-docker 的镜像变体：
+
+```bash
+docker build --target dod -t biotools-hub-dod:local .
+docker run --rm \
+  -v $PWD/data:/data:ro \
+  -v $PWD/runs:/runs \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -e BIOTOOLS_DISABLE_CONTAINER=0 \
+  biotools-hub-dod:local \
+  practice run fastp
+```
+
+`dod` 变体在瘦核心基础上加了 Docker CLI，会把 spec 声明的 biocontainers 镜像按需拉起。
+**注意 1**：挂载 `/var/run/docker.sock` 等价于把宿主机 root 级权限交给容器，只建议在可信的本地环境使用；
+生产/多用户环境请用方式 B（宿主机 CLI）。
+**注意 2（实验性）**：嵌套 Docker 的卷路径会发生映射错位——外层容器里的 `/workspace/...` 在内层容器看来是宿主机路径 `/workspace/...`，
+而实际文件位于宿主机的真实路径（如 `/mnt/d/...`）。因此 dod 变体目前只保证能构建、Docker CLI 可用，
+端到端跑带输入的容器化工具会因路径映射失败。需要稳定使用时，请采用方式 B 并把数据放在宿主机与容器一致的绝对路径下，
+或在外层容器用与宿主机相同的挂载路径（例如统一用 `/mnt/data`）。
+
+**方式 B：宿主机 CLI + Docker（推荐用于所有工具）**
+
+在宿主机安装 `biotools-hub` 并确保 `docker` 在 PATH：
+
+```bash
+pip install biotools-hub
+biotools practice run fastp
+```
+
+CLI 读取 fastp spec 的 `container` 字段，自动生成 `docker run quay.io/biocontainers/fastp:...`
+并挂载输入、输出与工作目录；工具镜像按版本精确匹配，不会撑大核心镜像。
+
+**方式 B2：本地 compose 构建（自定义工具集）**
 
 ```bash
 docker compose build

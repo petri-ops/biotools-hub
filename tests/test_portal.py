@@ -45,6 +45,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert "结果层 · 规则解读" in tool_page
     assert "ghcr.io/petri-ops/biotools-hub:latest" in tool_page
     assert "docker run --rm" in tool_page
+    assert "不会自动拉它" in tool_page
 
     home_page = (out / "index.html").read_text(encoding="utf-8")
     assert "一条命令启动本地运行环境" in home_page

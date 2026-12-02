@@ -112,7 +112,7 @@ runs/&lt;run_id&gt;/report.html</code></pre>
   {{ ghcr_image }} \
   practice run seqkit</code></pre>
     <p class="muted small">
-      镜像是瘦核心（CLI + seqkit 演示）；其他工具由 spec 按需调用 biocontainers 镜像，核心不会随工具数量膨胀。详见 <a href="{{ root }}docs/deployment/">部署文档</a>。
+      这条命令演示核心镜像内置的 seqkit。<strong>跑其他工具</strong>请在宿主机安装 CLI（<code>pip install biotools-hub</code>）并执行 <code>biotools practice run &lt;tool&gt;</code>，CLI 会按 spec 自动调用对应 biocontainers 镜像；也可用 <code>--target dod</code> 构建带 Docker CLI 的变体挂载 socket（实验性，有安全与路径映射限制）。详见 <a href="{{ root }}docs/deployment/">部署文档</a>。
     </p>
   </div>
 </section>
