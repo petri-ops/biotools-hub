@@ -43,7 +43,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert "colab.research.google.com" in tool_page
     assert "打开完整报告" in tool_page
     assert "../../tools/fastp/report/" in tool_page
-    assert 'class="tool-nav"' in tool_page
+    assert 'class="tool-nav"' not in tool_page
     assert 'class="tool-report"' in tool_page
     assert "结果 · 指标含义" in tool_page
     assert "原理 · 结果 · 应用" not in tool_page
@@ -55,7 +55,7 @@ def test_portal_build(settings, tmp_path: Path):
     assert "<th>必填</th>" not in tool_page
     assert 'class="container tool-hero"' in tool_page
     assert 'class="container tool-layout"' in tool_page
-    assert "toc-link" in tool_page
+    assert "toc-link" not in tool_page
     assert 'id="run"' in tool_page
     assert "运行与安装" in tool_page
     assert "安装方式（Docker / Conda / pip…）" in tool_page

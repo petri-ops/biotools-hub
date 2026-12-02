@@ -10,54 +10,11 @@
         <span class="version-pill mono">{{ tool.id }}{% if tool.spec %} · v{{ tool.spec.version }}{% endif %}</span>
       </div>
       <p class="lede">{{ tool.summary }}</p>
-      <div class="tool-hero-chips">
-        {% for label in tool.omics_display %}<span class="chip">{{ label }}</span>{% endfor %}
-        {% for label in tool.stages_display %}<span class="chip chip-stage">{{ label }}</span>{% endfor %}
-        <span class="badge">{{ tool.wrapper_label }}</span>
-        {% if tool.license %}<span class="badge">{{ tool.license }}</span>{% endif %}
-      </div>
     </div>
   </div>
 </section>
 
 <div class="container tool-layout">
-  <aside class="tool-nav">
-    <div class="side-card toc-card">
-      <div class="side-title">本页导航</div>
-      <nav class="toc">
-        {% if tool.spec %}<a href="#run" class="toc-link">01 运行与安装</a>{% endif %}
-        {% if tool.practice %}<a href="#practice" class="toc-link">02 真实数据练习</a>{% endif %}
-        {% if tool.spec %}<a href="#spec" class="toc-link">03 封装定义</a>{% endif %}
-      </nav>
-    </div>
-    <div class="side-card">
-      <div class="side-title">工具信息</div>
-      <div class="kv"><span>类型</span><strong>{{ tool.type_label }}</strong></div>
-      <div class="kv"><span>封装</span><strong>{{ tool.wrapper_label }}</strong></div>
-      <div class="kv"><span>成熟度</span><strong>{{ tool.maturity_label }}</strong></div>
-      <div class="kv"><span>维护</span><strong>{{ tool.maintenance }}</strong></div>
-      {% if tool.spec %}
-      <div class="kv"><span>指标</span><strong>{{ tool.metrics_count }}</strong></div>
-      <div class="kv"><span>规则</span><strong>{{ tool.rules_count }}</strong></div>
-      {% endif %}
-      {% if tool.tags %}
-      <div class="chips side-chips">{% for tag in tool.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
-      {% endif %}
-    </div>
-    <div class="side-card">
-      <div class="side-title">链接</div>
-      {% if tool.home %}<a href="{{ tool.home }}" target="_blank" rel="noopener">主页 ↗</a>{% endif %}
-      {% if tool.repo %}<a href="{{ tool.repo }}" target="_blank" rel="noopener">代码仓库 ↗</a>{% endif %}
-      {% if tool.docs %}<a href="{{ tool.docs }}" target="_blank" rel="noopener">官方文档 ↗</a>{% endif %}
-      <a href="{{ repo_url }}/blob/main/docs/SPEC.md" target="_blank" rel="noopener">封装规范 ↗</a>
-    </div>
-    <div class="side-card side-note">
-      <div class="side-title">测试策略</div>
-      <p>只用真实公开小数据，记录 URL、sha256、license 与 provenance。</p>
-      <a class="text-link" href="{{ root }}docs/testing/">查看测试规范 →</a>
-    </div>
-  </aside>
-
   <main class="tool-main">
 
     {% if tool.spec %}
@@ -152,40 +109,28 @@
           <h3>{{ tool.practice.title }}</h3>
           <p>{{ tool.practice.description }}</p>
           <div class="chips">
-            <span class="chip">{{ tool.practice.dataset_format }}</span>
-            <span class="chip chip-stage">runtime: {{ tool.practice.runtime }}</span>
             {% for dataset_id in tool.practice.datasets %}<a class="chip" href="{{ root }}datasets/{{ dataset_id }}/">{{ dataset_id }}</a>{% endfor %}
-            {% for metric in tool.practice.expect.metrics.keys() %}<span class="chip">{{ metric }}</span>{% endfor %}
+            <span class="chip chip-stage">{{ tool.practice.runtime }}</span>
           </div>
           <div class="cloud-actions">
             {% if 'binder' in tool.practice.cloud_targets %}
-            <a class="btn" href="https://mybinder.org/v2/gh/{{ repo_slug }}/main?labpath=practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">在 Binder 运行</a>
+            <a class="btn" href="https://mybinder.org/v2/gh/{{ repo_slug }}/main?labpath=practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">Binder</a>
             {% endif %}
             {% if 'colab' in tool.practice.cloud_targets %}
-            <a class="btn btn-primary" href="https://colab.research.google.com/github/{{ repo_slug }}/blob/main/practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">在 Colab 打开</a>
+            <a class="btn btn-primary" href="https://colab.research.google.com/github/{{ repo_slug }}/blob/main/practice/notebooks/{{ tool.id }}.ipynb" target="_blank" rel="noopener">Colab</a>
             {% endif %}
-            <span class="muted small">云端 Linux；Binder 免账号但临时，Colab 需 Google 账号</span>
-          </div>
-          <div class="practice-commands">
-            <div class="copy-line">
-              <span class="code-title">准备数据</span>
-              <button class="btn btn-small" type="button" data-copy-text="{{ tool.practice.prepare_command }}">复制</button>
-            </div>
-            <pre class="code"><code>{{ tool.practice.prepare_command }}</code></pre>
-            <div class="copy-line">
-              <span class="code-title">运行并检查</span>
-              <button class="btn btn-small" type="button" data-copy-text="{{ tool.practice.run_command }}">复制</button>
-            </div>
-            <pre class="code"><code>{{ tool.practice.run_command }}</code></pre>
+            <span class="muted small">云端运行，无需本地安装</span>
           </div>
           {% if tool.practice.steps %}
-          <ol class="practice-steps">
-            {% for step in tool.practice.steps %}
-            <li><strong>{{ step.title }}</strong> — {{ step.text }}</li>
-            {% endfor %}
-          </ol>
+          <details class="practice-steps-details">
+            <summary>练习步骤（{{ tool.practice.steps|length }}）</summary>
+            <ol class="practice-steps">
+              {% for step in tool.practice.steps %}
+              <li><strong>{{ step.title }}</strong> — {{ step.text }}</li>
+              {% endfor %}
+            </ol>
+          </details>
           {% endif %}
-          {% if tool.practice.notes %}<p class="muted small">{{ tool.practice.notes }}</p>{% endif %}
         </div>
         <aside class="practice-aside">
           <div class="side-title">预期检查</div>
