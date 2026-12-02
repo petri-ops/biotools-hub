@@ -1,0 +1,21 @@
+schema_version: "1.0"
+id: structure-1crn
+title: Crambin structure (PDB 1CRN)
+description: 真实实验解析的 crambin 蛋白结构，用于结构查看、比对与格式练习。
+format: pdb
+omics: [structural_biology]
+stages: [structure_analysis]
+source:
+  type: rcsb
+  accession: 1CRN
+  url: https://www.rcsb.org/structure/1CRN
+  license: "CC0 1.0"
+  provenance: "RCSB PDB 1CRN, crambin from Crambe abyssinica"
+  citation: "10.2210/pdb1CRN/pdb"
+files:
+  - name: 1CRN.pdb
+    url: https://files.rcsb.org/download/1CRN.pdb
+    sha256: 42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811
+    size_bytes: 49491
+    unpack: none
+tags: [pdb, structure, protein]

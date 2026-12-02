@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool: samtools
+dataset: bam-rnaseq-airway
+title: SAMtools：真实 airway RNA-seq BAM 质控
+description: 对 Bioconductor airway 的真实 BAM 子集运行 flagstat，学习比对层面指标。
+inputs:
+- name: bam
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    total_reads: total_reads > 0
+    mapping_rate: mapping_rate > 0
+steps:
+- title: 准备
+  text: airway 包会解压；只复制一个真实 BAM。
+- title: 运行
+  text: biotools practice run samtools。
+- title: 解读
+  text: flagstat 的 total/mapped/properly paired 是比对质控的第一层。
+runtime: short
+notes: ''

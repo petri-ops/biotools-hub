@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool: seqkit
+dataset: fastq-pe-ecoli
+title: SeqKit：真实 FASTQ 统计
+description: 用 SeqKit stats 统计真实 E. coli R1 的序列数、长度、N50 与 Q30。
+inputs:
+- name: reads
+  path: R1.fastq.gz
+  type: file
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    num_seqs: num_seqs > 0
+    sum_len: sum_len > 0
+steps:
+- title: 准备
+  text: 准备真实 R1 文件。
+- title: 运行
+  text: biotools practice run seqkit。
+- title: 对照
+  text: 把 seqkit stats 的 num_seqs 与 FastQC 的 total_sequences 对比。
+runtime: short
+notes: ''

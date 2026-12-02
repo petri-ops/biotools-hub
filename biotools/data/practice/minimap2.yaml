@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool: minimap2
+dataset: fasta-ecoli-reference
+title: Minimap2：真实 E. coli 短读比对
+description: 用真实 E. coli 参考基因组和真实 reads 做短读比对，观察 mapping rate。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+- name: reads
+  path: R1.fastq.gz
+  type: file
+params:
+  threads: 2
+  preset: sr
+expect:
+  status: success
+  metrics:
+    mapping_rate: mapping_rate > 0
+    total_reads: total_reads > 0
+steps:
+- title: 准备
+  text: 数据集会自动解压 ecoli_ref.fna。
+- title: 运行
+  text: biotools practice run minimap2。
+- title: 解读
+  text: 查看 flagstat 的 mapping_rate；注意 reads 是真实 WGS 子集。
+runtime: short
+notes: Minimap2 无需预建索引；preset=sr 适合短读。

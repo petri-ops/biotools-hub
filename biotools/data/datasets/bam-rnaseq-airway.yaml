@@ -1,0 +1,23 @@
+schema_version: "1.0"
+id: bam-rnaseq-airway
+title: Airway smooth muscle RNA-seq subset (Bioconductor airway)
+description: 真实 airway RNA-seq 子集 BAM 与 GTF，用于 samtools flagstat 与 featureCounts 计数练习。
+format: bam_gtf
+omics: [transcriptomics]
+stages: [alignment_assembly, quantification]
+source:
+  type: bioconductor
+  accession: airway
+  url: https://bioconductor.org/packages/release/data/experiment/html/airway.html
+  license: "LGPL (R package); GEO GSE52778 public data"
+  provenance: "Bioconductor airway 1.34.0; GEO GSE52778 airway smooth muscle RNA-seq subset"
+  citation: "GSE52778"
+files:
+  - name: airway.tar.gz
+    url: https://bioconductor.org/packages/release/data/experiment/src/contrib/airway_1.34.0.tar.gz
+    sha256: e317068add8ee4e27089712e4c131dbee21452622781700fb08ce2a946e189bd
+    size_bytes: 24756330
+    unpack: tar.gz
+    description: 解压后包含 airway/inst/extdata 下的 BAM、GTF 与 quant 结果
+tags: [bam, gtf, rna-seq, airway]
+notes: 24.7 MB；只把练习需要的 BAM/GTF 复制到 workspace。

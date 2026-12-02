@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: colabfold
+dataset: protein-spike-sars-cov2
+title: ColabFold：真实 spike 蛋白结构预测
+description: 用真实 SARS-CoV-2 spike 序列做结构预测，观察 pLDDT/pTM/PAE。
+inputs:
+- name: fasta
+  path: spike.fa
+  type: file
+params:
+  num_recycle: 3
+  num_models: 1
+  msa_mode: mmseqs2_uniref_env
+expect:
+  status: success
+  metrics:
+    mean_plddt: mean_plddt > 0
+steps:
+- title: 准备
+  text: 下载真实 spike 序列；准备 MSA 数据库/网络。
+- title: 运行
+  text: biotools practice run colabfold；首次运行需要模型权重，耗时较长。
+- title: 解读
+  text: pLDDT 是局部置信度，pTM/ipTM 是全局/界面置信度；不要用预测结构直接推断功能。
+runtime: long
+notes: 需要 colabfold_batch、模型权重与足够内存；没有 GPU 也可以 CPU 运行但较慢。

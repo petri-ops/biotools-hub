@@ -826,6 +826,243 @@ def portal_build(
 
 
 @main.group()
+def data() -> None:
+    """真实公开练习数据。"""
+
+
+@data.command("list")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def data_list(ctx: click.Context, as_json: bool) -> None:
+    """列出可用数据集。"""
+    from .datasets.manager import load_datasets
+
+    datasets = load_datasets(_settings(ctx))
+    if as_json:
+        click.echo(dump_json({key: item.model_dump() for key, item in datasets.items()}))
+        return
+    rows = [
+        [
+            item.id,
+            item.format,
+            ",".join(item.omics),
+            f"{len(item.files)} files",
+            f"{item.total_size / 1024 / 1024:.1f} MB",
+            item.source.accession or "-",
+        ]
+        for item in sorted(datasets.values(), key=lambda x: x.id)
+    ]
+    _print_table(["ID", "格式", "组学", "文件", "大小", "来源"], rows)
+
+
+@data.command("show")
+@click.argument("dataset_id")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def data_show(ctx: click.Context, dataset_id: str, as_json: bool) -> None:
+    """查看数据集详情。"""
+    from .datasets.manager import load_datasets
+
+    datasets = load_datasets(_settings(ctx))
+    item = datasets.get(dataset_id)
+    if item is None:
+        raise click.ClickException(f"unknown dataset: {dataset_id}")
+    if as_json:
+        click.echo(dump_json(item.model_dump()))
+        return
+    click.echo(f"{item.title} ({item.id})")
+    click.echo(item.description)
+    click.echo(f"format: {item.format} · omics: {', '.join(item.omics)}")
+    click.echo(f"source: {item.source.provenance}")
+    click.echo(f"license: {item.source.license}")
+    click.echo(f"accession: {item.source.accession or '-'}")
+    click.echo(f"files: {len(item.files)} · {item.total_size:,} bytes")
+    for file in item.files:
+        click.echo(f"  - {file.name}  {file.size_bytes:,} B  sha256:{file.sha256[:12]}…  unpack={file.unpack}")
+
+
+@data.command("fetch")
+@click.argument("dataset_id")
+@click.option("--dest", type=click.Path(file_okay=False), default=None)
+@click.option("--force", is_flag=True)
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def data_fetch(ctx: click.Context, dataset_id: str, dest: str | None, force: bool, as_json: bool) -> None:
+    """下载并校验真实数据。"""
+    from .datasets.manager import DatasetManager
+
+    manager = DatasetManager(_settings(ctx))
+    result = manager.fetch(dataset_id, force=force, dest=Path(dest) if dest else None)
+    if as_json:
+        click.echo(
+            dump_json(
+                {
+                    "dataset": result.dataset.id,
+                    "root": str(result.root),
+                    "files": [file.__dict__ for file in result.files],
+                    "unpacked": result.unpacked,
+                }
+            )
+        )
+        return
+    click.echo(f"dataset: {result.dataset.id}")
+    click.echo(f"root:    {result.root}")
+    for file in result.files:
+        click.echo(f"  {file.status:10s} {file.name} ({file.size:,} B)")
+    for item in result.unpacked:
+        click.echo(f"  unpacked   {item}")
+
+
+@main.group()
+def practice() -> None:
+    """真实数据练习包。"""
+
+
+@practice.command("list")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def practice_list(ctx: click.Context, as_json: bool) -> None:
+    """列出工具练习包。"""
+    from .datasets.manager import load_practices
+
+    practices = load_practices(_settings(ctx))
+    if as_json:
+        click.echo(dump_json({key: item.model_dump() for key, item in practices.items()}))
+        return
+    rows = [
+        [
+            item.tool,
+            item.dataset,
+            item.runtime,
+            ", ".join(item.expect.metrics.keys()) or "-",
+            item.title,
+        ]
+        for item in sorted(practices.values(), key=lambda x: x.tool)
+    ]
+    _print_table(["工具", "数据集", "耗时", "预期指标", "练习"], rows)
+
+
+@practice.command("show")
+@click.argument("tool_id")
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def practice_show(ctx: click.Context, tool_id: str, as_json: bool) -> None:
+    """查看一个工具的练习包。"""
+    from .datasets.manager import load_practices
+
+    practices = load_practices(_settings(ctx))
+    item = practices.get(tool_id)
+    if item is None:
+        raise click.ClickException(f"no practice kit for {tool_id}")
+    if as_json:
+        click.echo(dump_json(item.model_dump()))
+        return
+    click.echo(f"{item.title} ({item.tool})")
+    click.echo(item.description)
+    click.echo(f"dataset: {item.dataset} · runtime: {item.runtime}")
+    for slot in item.inputs:
+        click.echo(f"  input {slot.name}: {slot.path} ({slot.type})")
+    for key, value in item.params.items():
+        click.echo(f"  param {key}: {value}")
+    for key, expression in item.expect.metrics.items():
+        click.echo(f"  expect {key}: {expression}")
+    if item.steps:
+        click.echo("steps:")
+        for index, step in enumerate(item.steps, 1):
+            click.echo(f"  {index}. {step.title}: {step.text}")
+
+
+@practice.command("prepare")
+@click.argument("tool_id")
+@click.option("--out", type=click.Path(file_okay=False), default=None)
+@click.option("--force", is_flag=True)
+@click.option("--no-fetch", is_flag=True)
+@click.pass_context
+@guard
+def practice_prepare(
+    ctx: click.Context,
+    tool_id: str,
+    out: str | None,
+    force: bool,
+    no_fetch: bool,
+) -> None:
+    """下载数据并生成练习 workspace。"""
+    from .datasets.manager import DatasetManager
+
+    workspace = DatasetManager(_settings(ctx)).prepare(
+        tool_id,
+        out_dir=Path(out) if out else None,
+        force=force,
+        fetch=not no_fetch,
+    )
+    click.echo(f"workspace: {workspace.path}")
+    click.echo(f"dataset:   {workspace.dataset}")
+    click.echo(f"readme:    {workspace.readme}")
+    click.echo(f"run.sh:    {workspace.run_script}")
+    click.echo(f"command:   {workspace.command}")
+
+
+@practice.command("run")
+@click.argument("tool_id")
+@click.option("--out", type=click.Path(file_okay=False), default=None)
+@click.option("--force", is_flag=True)
+@click.option("--dry-run", is_flag=True)
+@click.option("--no-fetch", is_flag=True)
+@click.option("--json", "as_json", is_flag=True)
+@click.pass_context
+@guard
+def practice_run(
+    ctx: click.Context,
+    tool_id: str,
+    out: str | None,
+    force: bool,
+    dry_run: bool,
+    no_fetch: bool,
+    as_json: bool,
+) -> None:
+    """真实数据运行一个工具并检查预期指标。"""
+    from .datasets.manager import DatasetManager
+
+    result = DatasetManager(_settings(ctx)).run(
+        tool_id,
+        out_dir=Path(out) if out else None,
+        force=force,
+        dry_run=dry_run,
+        fetch=not no_fetch,
+    )
+    manifest = result.run_result.manifest
+    if as_json:
+        click.echo(
+            dump_json(
+                {
+                    "tool": tool_id,
+                    "dataset": result.workspace.dataset,
+                    "workspace": str(result.workspace.path),
+                    "status": result.run_result.status,
+                    "passed": result.passed,
+                    "checks": result.checks,
+                    "run": manifest,
+                }
+            )
+        )
+    else:
+        click.echo(f"practice: {tool_id} on {result.workspace.dataset}")
+        click.echo(f"workspace: {result.workspace.path}")
+        click.echo(f"status:    {result.run_result.status} · checks: {'PASS' if result.passed else 'FAIL'}")
+        for check in result.checks:
+            click.echo(f"  {'OK' if check['ok'] else 'FAIL'} {check['check']}: {check['detail']}")
+        if result.run_result.report_md:
+            click.echo(f"report:    {result.run_result.report_md}")
+    if not result.passed:
+        raise SystemExit(1)
+
+
+@main.group()
 def docs() -> None:
     """文档生成。"""
 

@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: mmseqs2
+dataset: protein-spike-sars-cov2
+title: MMseqs2：真实 spike 蛋白序列搜索
+description: 用真实 SARS-CoV-2 spike 蛋白做 query/target 自搜索，学习 m8 输出与 E 值。
+inputs:
+- name: query
+  path: spike.fa
+  type: file
+- name: target
+  path: spike.fa
+  type: file
+params:
+  threads: 2
+  sensitivity: 5.7
+  evalue: 0.001
+  max_seqs: 100
+expect:
+  status: success
+  metrics:
+    hits: hits > 0
+steps:
+- title: 准备
+  text: 下载真实 spike 蛋白序列。
+- title: 运行
+  text: biotools practice run mmseqs2。
+- title: 解读
+  text: m8 的 identity/coverage/E-value 是序列搜索的核心证据。
+runtime: short
+notes: ''

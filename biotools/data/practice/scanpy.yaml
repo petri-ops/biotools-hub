@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: scanpy
+dataset: matrix-pbmc3k
+title: Scanpy：真实 10x PBMC 3k 单细胞聚类
+description: 用 10x 公开 PBMC 3k 矩阵跑 Scanpy QC、HVG、PCA、UMAP、Leiden 与 marker。
+inputs:
+- name: input
+  path: filtered_gene_bc_matrices/hg19
+  type: dir
+params:
+  min_genes: 200
+  min_cells: 3
+  max_pct_mito: 20
+  n_top_genes: 1000
+  resolution: 0.5
+expect:
+  status: success
+  metrics:
+    cells: cells > 0
+    genes: genes > 0
+    clusters: clusters > 0
+steps:
+- title: 准备
+  text: 解压 10x filtered matrix，复制 hg19 目录。
+- title: 运行
+  text: biotools practice run scanpy；需要安装 scanpy 与 leidenalg。
+- title: 解读
+  text: 查看 UMAP、marker 表和 QC JSON；检查线粒体比例与聚类数。
+runtime: medium
+notes: 不包含 doublet/批次整合；这是学习流程，不是完整分析 SOP。

@@ -14,6 +14,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from ..core.config import Settings
 from ..core.models import CatalogTool, ToolSpec
 from ..core.util import atomic_write, dump_json, iso_now, load_yaml
+from ..datasets.manager import load_datasets, load_practices
+from ..datasets.models import DatasetSpec, PracticeSpec
 from ..registry.loader import load_catalog, load_specs, load_taxonomy
 
 PORTAL_DIR = Path(__file__).resolve().parent
@@ -21,6 +23,7 @@ TEMPLATE_DIR = PORTAL_DIR / "templates"
 ASSET_DIR = PORTAL_DIR / "assets"
 DOCS = [
     ("spec", "封装规范", "docs/SPEC.md"),
+    ("data", "练习数据", "docs/DATA.md"),
     ("survey", "DeepSeek 调研", "docs/SURVEY.md"),
     ("testing", "真实数据测试", "docs/TESTING.md"),
     ("contributing", "贡献指南", "CONTRIBUTING.md"),
@@ -146,6 +149,38 @@ def _tool_view(
     }
 
 
+def _dataset_view(dataset: DatasetSpec, practices: dict[str, PracticeSpec]) -> dict[str, Any]:
+    data = dataset.model_dump()
+    data["total_size"] = dataset.total_size
+    data["total_size_human"] = _human_size(dataset.total_size)
+    data["fetch_command"] = f"biotools data fetch {dataset.id}"
+    data["tools"] = sorted(
+        tool for tool, practice in practices.items() if practice.dataset == dataset.id
+    )
+    return data
+
+
+def _practice_view(practice: PracticeSpec, dataset: DatasetSpec) -> dict[str, Any]:
+    return {
+        **practice.model_dump(),
+        "dataset_title": dataset.title,
+        "dataset_format": dataset.format,
+        "dataset_license": dataset.source.license,
+        "fetch_command": f"biotools data fetch {dataset.id}",
+        "run_command": f"biotools practice run {practice.tool}",
+        "prepare_command": f"biotools practice prepare {practice.tool}",
+    }
+
+
+def _human_size(num_bytes: int | float) -> str:
+    size = float(num_bytes)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if size < 1024 or unit == "TB":
+            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
+        size /= 1024
+    return f"{size:.1f} TB"
+
+
 def _render_markdown(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
     return markdown.markdown(
@@ -203,6 +238,10 @@ def build_portal(
     stats["omics_dimensions"] = len(taxonomy.omics)
     stats["stage_dimensions"] = len(taxonomy.stages)
     stats["runnable"] = stats["by_wrapper"].get("runnable", 0)
+    datasets = load_datasets(settings)
+    practices = load_practices(settings)
+    stats["datasets"] = len(datasets)
+    stats["practice_kits"] = len(practices)
     omics_items = [item.model_dump() for item in sorted(taxonomy.omics, key=lambda x: x.order)]
     stage_items = [item.model_dump() for item in sorted(taxonomy.stages, key=lambda x: x.order)]
     omics_labels = {item["id"]: item["label"] for item in omics_items}
@@ -211,6 +250,19 @@ def build_portal(
         _tool_view(tool, specs.get(tool.id), omics_labels, stage_labels)
         for tool in sorted(catalog_obj.tools.values(), key=lambda t: t.name.lower())
     ]
+    for tool in tools:
+        practice = practices.get(tool["id"])
+        tool["practice"] = (
+            _practice_view(practice, datasets[practice.dataset]) if practice else None
+        )
+    dataset_views = {
+        dataset_id: _dataset_view(dataset, practices)
+        for dataset_id, dataset in sorted(datasets.items())
+    }
+    practice_by_dataset: dict[str, list[dict[str, Any]]] = {}
+    for tool in tools:
+        if tool.get("practice"):
+            practice_by_dataset.setdefault(tool["practice"]["dataset"], []).append(tool)
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
@@ -252,7 +304,13 @@ def build_portal(
     context = _base_context(
         config, stats, root="", page="home", title=config.site_name
     )
-    context.update(common_nav, featured=featured, recent_tools=tools[:9])
+    context.update(
+        common_nav,
+        featured=featured,
+        recent_tools=tools[:9],
+        practice_tools=[tool for tool in tools if tool.get("practice")][:6],
+        datasets=list(dataset_views.values())[:6],
+    )
     _write_html(env, "index.html", out / "index.html", context)
 
     # Catalog
@@ -298,6 +356,43 @@ def build_portal(
             env,
             "tool.html",
             out / "tools" / tool["id"] / "index.html",
+            context,
+        )
+
+    # Datasets
+    datasets_context = _base_context(
+        config,
+        stats,
+        root="../",
+        page="datasets",
+        title=f"真实练习数据 · {config.site_name}",
+    )
+    datasets_context.update(
+        common_nav,
+        datasets=list(dataset_views.values()),
+        practices=practices,
+    )
+    _write_html(
+        env, "datasets_index.html", out / "datasets" / "index.html", datasets_context
+    )
+    for dataset_id, dataset_view in dataset_views.items():
+        context = _base_context(
+            config,
+            stats,
+            root="../../",
+            page="dataset",
+            title=f"{dataset_view['title']} · {config.site_name}",
+            description=dataset_view.get("description") or config.description,
+        )
+        context.update(
+            common_nav,
+            dataset=dataset_view,
+            tools=practice_by_dataset.get(dataset_id, []),
+        )
+        _write_html(
+            env,
+            "dataset.html",
+            out / "datasets" / dataset_id / "index.html",
             context,
         )
 
@@ -380,6 +475,17 @@ def build_portal(
     )
     for tool in tools:
         atomic_write(api_dir / f"{tool['id']}.json", dump_json(tool))
+    atomic_write(
+        out / "api" / "datasets.json",
+        dump_json(
+            {
+                "schema_version": "1.0",
+                "generated_at": iso_now(),
+                "datasets": dataset_views,
+                "practices": {key: item.model_dump() for key, item in practices.items()},
+            }
+        ),
+    )
 
     # Search index
     search_index = [
@@ -391,6 +497,7 @@ def build_portal(
             "stages": tool.get("stages", []),
             "type": tool.get("type"),
             "wrapper": (tool.get("wrapper") or {}).get("status"),
+            "practice": bool(tool.get("practice")),
             "tags": tool.get("tags", []),
         }
         for tool in tools
@@ -400,8 +507,15 @@ def build_portal(
     # Sitemap / robots
     base = config.base_url.rstrip("/")
     if base:
-        urls = [f"{base}/", f"{base}/catalog/", f"{base}/matrix/", f"{base}/docs/"]
+        urls = [
+            f"{base}/",
+            f"{base}/catalog/",
+            f"{base}/matrix/",
+            f"{base}/docs/",
+            f"{base}/datasets/",
+        ]
         urls.extend(f"{base}/tools/{tool['id']}/" for tool in tools)
+        urls.extend(f"{base}/datasets/{dataset_id}/" for dataset_id in dataset_views)
         urls.extend(f"{base}/docs/{doc['slug']}/" for doc in docs_pages)
         sitemap = [
             '<?xml version="1.0" encoding="UTF-8"?>',

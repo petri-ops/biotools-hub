@@ -135,16 +135,33 @@ site/
 GitHub Actions 会在 `main` 分支更新后自动构建并部署到 GitHub Pages：
 `https://petri-ops.github.io/biotools-hub/`
 
-### 1.5 真实数据测试
+### 1.5 真实练习数据
 
-工具测试**只允许真实公开小数据**，禁止自己合成 FASTQ/BAM/VCF/JSON 冒充工具输出。
+工具练习**只允许真实公开小数据**，禁止自己合成 FASTQ/BAM/VCF/JSON 冒充工具输出。数据不进 Git，只保存可审计清单：
 
 ```bash
-# 检查所有工具测试数据清单是否符合规范
+biotools data list
+biotools data show fastq-pe-ecoli
+biotools data fetch fastq-pe-ecoli
+
+biotools practice list
+biotools practice show fastp
+biotools practice prepare fastp
+biotools practice run fastp
+```
+
+当前内置：
+
+- 8 个真实公开数据集：E. coli WGS/参考基因组、SARS-CoV-2 序列、spike 蛋白、酵母 GTF、10x PBMC3k、airway BAM+GTF、PDB 1CRN。
+- 13 个工具练习包：fastqc、fastp、seqkit、cutadapt、minimap2、quast、megahit、prokka、samtools、featurecounts、scanpy、mmseqs2、colabfold。
+- 已用真实 E. coli 数据实际跑通 `seqkit`（`num_seqs > 0`、`sum_len > 0`）。
+
+```bash
+# 政策检查：URL、sha256、license、provenance、是否混入原始数据
 python scripts/check_test_data_policy.py
 ```
 
-每个工具的数据清单放在 `tools/<id>/tests/real_data.yaml`，必须包含 URL、sha256、size、license、provenance。详见 [docs/TESTING.md](docs/TESTING.md)。
+数据集设计、云源策略与镜像方案见 [docs/DATA.md](docs/DATA.md)；测试规则见 [docs/TESTING.md](docs/TESTING.md)。
 
 ### 1.6 开源协作
 
@@ -233,6 +250,8 @@ biotools/
     registry/catalog/*.yaml
     registry/specs/*.yaml
     scripts/*.R|*.py     # 复杂工具脚本
+    datasets/*.yaml      # 真实公开数据清单（URL+sha256+license）
+    practice/*.yaml      # 工具练习单（输入映射+预期指标+学习步骤）
     survey/domains.yaml
     demo/fastp/*
   templates/report.*.j2

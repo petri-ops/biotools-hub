@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: quast
+dataset: fasta-ecoli-reference
+title: QUAST：真实 E. coli 参考基因组评估
+description: 把真实 E. coli 参考基因组当作组装结果，学习 QUAST 的 contig/N50/GC 指标。
+inputs:
+- name: assembly
+  path: ecoli_ref.fna
+  type: file
+params:
+  threads: 2
+  min_contig: 500
+expect:
+  status: success
+  metrics:
+    contigs: contigs > 0
+    n50: n50 > 0
+steps:
+- title: 准备
+  text: 下载并解压真实参考基因组。
+- title: 运行
+  text: biotools practice run quast。
+- title: 解读
+  text: 这是“完整参考”的基线；换成真实组装后对比 N50/错配。
+runtime: short
+notes: ''

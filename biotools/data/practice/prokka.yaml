@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool: prokka
+dataset: fasta-ecoli-reference
+title: Prokka：真实 E. coli 基因组注释
+description: 用真实 E. coli 参考基因组做原核注释，观察 CDS/tRNA/rRNA 数。
+inputs:
+- name: contigs
+  path: ecoli_ref.fna
+  type: file
+params:
+  threads: 2
+  kingdom: bacteria
+expect:
+  status: success
+  metrics:
+    cds: cds > 0
+steps:
+- title: 准备
+  text: 准备真实 E. coli 参考序列。
+- title: 运行
+  text: biotools practice run prokka。
+- title: 解读
+  text: 查看 GFF/FASTA 输出与 CDS 数；注意 Prokka 数据库版本影响注释。
+runtime: medium
+notes: ''

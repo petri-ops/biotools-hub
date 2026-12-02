@@ -1,0 +1,21 @@
+schema_version: "1.0"
+id: protein-spike-sars-cov2
+title: SARS-CoV-2 spike protein (YP_009724390.1)
+description: 真实 SARS-CoV-2 表面糖蛋白序列，用于蛋白结构预测、序列搜索与比对练习。
+format: protein_fasta
+omics: [structural_biology, proteomics]
+stages: [structure_analysis]
+source:
+  type: ncbi
+  accession: YP_009724390.1
+  url: https://www.ncbi.nlm.nih.gov/protein/YP_009724390.1
+  license: "NCBI GenBank public data"
+  provenance: "NCBI Protein YP_009724390.1, SARS-CoV-2 surface glycoprotein"
+  citation: "YP_009724390.1"
+files:
+  - name: spike.fa
+    url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=YP_009724390.1&rettype=fasta&retmode=text
+    sha256: 967a492e6678fc3da299297ba6af8f2cd4f16e5ebc20f964e80cbb23a3955807
+    size_bytes: 1380
+    unpack: none
+tags: [protein, fasta, spike, sars-cov-2]

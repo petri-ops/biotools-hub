@@ -10,6 +10,7 @@ include CITATION.cff
 include LICENSE
 include docs/SPEC.md
 include docs/SURVEY.md
+include docs/DATA.md
 include docs/TESTING.md
 include examples/biotools.yaml
 include portal.yaml

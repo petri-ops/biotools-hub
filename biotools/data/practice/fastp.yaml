@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: fastp
+dataset: fastq-pe-ecoli
+title: fastp：真实双端 FASTQ 质控与修剪
+description: 对真实 E. coli 双端 reads 做接头/质量修剪，观察过滤前后 reads 与 Q30。
+inputs:
+- name: r1
+  path: R1.fastq.gz
+  type: file
+- name: r2
+  path: R2.fastq.gz
+  type: file
+params:
+  threads: 2
+  qualified_quality_phred: 15
+  length_required: 36
+expect:
+  status: success
+  metrics:
+    after_reads: after_reads > 0
+    q30_after: q30_after > 0
+steps:
+- title: 准备
+  text: biotools practice prepare fastp 会复制并校验 R1/R2。
+- title: 运行
+  text: biotools practice run fastp，或运行生成的 run.sh。
+- title: 解读
+  text: 对比 before_reads / after_reads 与 duplication_rate，理解过滤损失。
+runtime: short
+notes: ''

@@ -1,0 +1,21 @@
+schema_version: "1.0"
+id: gtf-yeast
+title: Saccharomyces cerevisiae annotation (Ensembl release 113)
+description: 真实酵母基因组 GTF 注释，用于 featureCounts、区间分析等练习。
+format: gtf
+omics: [transcriptomics]
+stages: [quantification, variant_annotation]
+source:
+  type: ensembl
+  accession: R64-1-1
+  url: https://ftp.ensembl.org/pub/release-113/gtf/saccharomyces_cerevisiae/
+  license: "Ensembl FTP terms; see https://ftp.ensembl.org/pub/"
+  provenance: "Ensembl release 113, Saccharomyces cerevisiae R64-1-1 GTF"
+  citation: "Ensembl 113"
+files:
+  - name: yeast.gtf.gz
+    url: https://ftp.ensembl.org/pub/release-113/gtf/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.113.gtf.gz
+    sha256: daaf667b234d0415544815dcd8dd4b3af30dcdc5f69abe3e4c81e1f0492f8095
+    size_bytes: 595453
+    unpack: none
+tags: [gtf, annotation, yeast]

@@ -7,8 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Multi-page static portal generator: home, catalog, tool detail, coverage matrix, docs, JSON API, sitemap.
+- Multi-page static portal generator: home, catalog, tool detail, coverage matrix, docs, dataset pages, JSON API, sitemap.
 - Real-public-data-only testing policy, `tools/_template`, and CI policy checker.
+- Dataset registry with 8 real public datasets (FASTQ, FASTA, protein, GTF, 10x MTX, BAM+GTF, PDB), sha256-pinned and license/provenance recorded.
+- Practice-kit runtime: `biotools data list/fetch`, `biotools practice list/prepare/run`; 13 tool practice manifests.
+- First real end-to-end practice run: seqkit on E. coli ENA DRR205447, checks `num_seqs > 0` and `sum_len > 0`.
 - Open-source repository files: MIT license, contributing guide, code of conduct, security policy, citation metadata.
 - GitHub Actions for CI, GitHub Pages, release, link check and real-data policy.
 

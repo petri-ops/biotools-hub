@@ -1,0 +1,23 @@
+schema_version: "1.0"
+id: fasta-ecoli-reference
+title: Escherichia coli K-12 reference genome (GCF_000005845.2)
+description: E. coli K-12 MG1655 参考基因组，用于比对、组装评估与注释练习。
+format: fasta
+omics: [genomics]
+stages: [alignment_assembly, benchmarking]
+source:
+  type: ncbi
+  accession: GCF_000005845.2
+  url: https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/
+  license: "NCBI RefSeq public data"
+  provenance: "NCBI RefSeq GCF_000005845.2 (ASM584v2), Escherichia coli K-12 MG1655"
+  citation: "GCF_000005845.2"
+files:
+  - name: ecoli_ref.fna.gz
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz
+    sha256: a96d3cfa58c88d477013c768f90a11d2386d42a70d566abfb6d9013dcbd24255
+    size_bytes: 1379902
+    unpack: gzip
+    description: 下载后解压为 ecoli_ref.fna
+tags: [fasta, reference, ecoli]
+notes: 解压后约 4.6 MB；BWA 等工具仍需先建立索引。

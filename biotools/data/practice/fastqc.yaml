@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: fastqc
+dataset: fastq-pe-ecoli
+title: FastQC：真实 E. coli 双端 reads 质控
+description: 用 ENA 真实 E. coli WGS reads 运行 FastQC，观察总序列数、GC 与质量模块。
+inputs:
+- name: reads
+  path: R1.fastq.gz
+  type: file
+  description: 真实 E. coli R1
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    total_sequences: total_sequences > 0
+    gc_percent: gc_percent > 0
+steps:
+- title: 准备
+  text: 运行 biotools practice prepare fastqc，数据会下载并校验 sha256。
+- title: 运行
+  text: 执行 workspace 中的 run.sh，或直接 biotools practice run fastqc。
+- title: 看报告
+  text: 打开 runs/<run_id>/report.md，重点看 total_sequences 与 quality_status。
+runtime: short
+notes: ''

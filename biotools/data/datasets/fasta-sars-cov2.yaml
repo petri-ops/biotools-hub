@@ -1,0 +1,21 @@
+schema_version: "1.0"
+id: fasta-sars-cov2
+title: SARS-CoV-2 reference genome (NC_045512.2)
+description: SARS-CoV-2 Wuhan-Hu-1 参考基因组，用于 FASTA 处理、组装评估与格式练习。
+format: fasta
+omics: [genomics]
+stages: [alignment_assembly]
+source:
+  type: ncbi
+  accession: NC_045512.2
+  url: https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2
+  license: "NCBI GenBank public data"
+  provenance: "NCBI GenBank NC_045512.2, SARS-CoV-2 isolate Wuhan-Hu-1"
+  citation: "NC_045512.2"
+files:
+  - name: sars_cov2.fa
+    url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_045512.2&rettype=fasta&retmode=text
+    sha256: 0891c00cc2d503f58e0c600ce5ee64e9c64b939525c70d5486bc46cbc7cb073e
+    size_bytes: 30429
+    unpack: none
+tags: [fasta, viral, sars-cov-2]

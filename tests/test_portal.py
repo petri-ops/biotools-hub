@@ -18,7 +18,10 @@ def test_portal_build(settings, tmp_path: Path):
     assert (out / "tools" / "fastp" / "index.html").is_file()
     assert (out / "matrix" / "index.html").is_file()
     assert (out / "docs" / "spec" / "index.html").is_file()
+    assert (out / "datasets" / "index.html").is_file()
+    assert (out / "datasets" / "fastq-pe-ecoli" / "index.html").is_file()
     assert (out / "api" / "tools.json").is_file()
+    assert (out / "api" / "datasets.json").is_file()
     assert (out / "search-index.json").is_file()
     assert (out / "sitemap.xml").is_file()
     assert (out / ".nojekyll").is_file()
@@ -28,10 +31,16 @@ def test_portal_build(settings, tmp_path: Path):
     assert "Q30" in tool_page
     assert "input-r1" in tool_page
     assert "tool-data" in tool_page
+    assert "真实数据练习" in tool_page
+    assert "biotools practice run fastp" in tool_page
 
     api = json.loads((out / "api" / "tools.json").read_text(encoding="utf-8"))
-    assert api["count"] if "count" in api else len(api["tools"]) >= 350
+    assert len(api["tools"]) >= 350
     assert any(tool["id"] == "fastp" for tool in api["tools"])
+
+    datasets_api = json.loads((out / "api" / "datasets.json").read_text(encoding="utf-8"))
+    assert "fastq-pe-ecoli" in datasets_api["datasets"]
+    assert "fastp" in datasets_api["practices"]
 
     catalog = (out / "catalog" / "index.html").read_text(encoding="utf-8")
     assert "filter-omics" in catalog

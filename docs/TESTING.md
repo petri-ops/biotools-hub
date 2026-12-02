@@ -37,9 +37,27 @@ expect:
 - `sha256` 必填；下载后必须校验。
 - `license` 和 `provenance`（accession/DOI/来源页面）必填。
 - 单文件建议 ≤ 50 MB，整套 ≤ 200 MB；优先官方 test data、ENA/SRA 单 run、GIAB 小 BAM、工具仓库自带 testdata。
-- 原始数据不入库；CI 下载到 `.cache/testdata/<sha256>/`。
+- 原始数据不入库；CI 下载到 `.cache/datasets/<dataset-id>/`。
 - 敏感/受控数据（人类临床、受 GDPR/HIPAA 约束）不得作为公开测试数据。
 - 没有可公开分发的真实数据时，只提交 `--dry-run`/命令渲染测试，并在 manifest 中明确 `execution: dry_run_only`，不得伪造数据。
+
+### 1.1 当前实现：数据集 registry + 练习单
+
+为了让“每个工具都有真实实践”可规模化，当前采用两层结构：
+
+- `biotools/data/datasets/*.yaml`：数据集清单（URL、sha256、size、license、provenance）。
+- `biotools/data/practice/*.yaml`：工具练习单（数据集 ID、输入映射、参数、预期指标、学习步骤）。
+
+```bash
+biotools data list
+biotools data fetch fastq-pe-ecoli
+biotools practice list
+biotools practice run fastp
+```
+
+`tools/<id>/tests/real_data.yaml` 仍保留给未来完全独立的单工具测试；如果练习单已经覆盖，优先复用 `datasets/` 中的共享数据，避免重复存储同一份 FASTQ/BAM。
+
+详细设计见 [docs/DATA.md](DATA.md)。
 
 ## 2. 什么算“真实数据”
 

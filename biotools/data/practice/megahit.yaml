@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: megahit
+dataset: fastq-pe-ecoli
+title: MEGAHIT：真实 E. coli reads 组装
+description: 用真实 E. coli WGS 双端 reads 做小型组装，观察 contig 数与总长度。
+inputs:
+- name: r1
+  path: R1.fastq.gz
+  type: file
+- name: r2
+  path: R2.fastq.gz
+  type: file
+params:
+  threads: 4
+  preset: meta
+  min_contig_len: 200
+expect:
+  status: success
+  metrics:
+    contigs: contigs > 0
+    assembly_size: assembly_size > 0
+steps:
+- title: 准备
+  text: 准备真实 R1/R2。
+- title: 运行
+  text: biotools practice run megahit，首次运行可能需要几分钟。
+- title: 解读
+  text: 与参考基因组大小和 QUAST 指标对比，理解短读组装的碎片化。
+runtime: medium
+notes: ''

@@ -65,6 +65,8 @@ class Settings:
     specs_dir: Path = DATA_DIR / "registry" / "specs"
     taxonomy_file: Path = DATA_DIR / "registry" / "taxonomy.yaml"
     survey_domains_file: Path = DATA_DIR / "survey" / "domains.yaml"
+    datasets_dir: Path = DATA_DIR / "datasets"
+    practice_dir: Path = DATA_DIR / "practice"
     runs_dir: Path = Path.cwd() / "runs"
     cache_dir: Path = Path.cwd() / ".cache"
     config_file: Path | None = None

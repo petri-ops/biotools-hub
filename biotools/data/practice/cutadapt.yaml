@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: cutadapt
+dataset: fastq-pe-ecoli
+title: Cutadapt：真实双端接头修剪
+description: 对真实 E. coli 双端 reads 运行 Cutadapt，观察输出 reads 与过短 reads。
+inputs:
+- name: r1
+  path: R1.fastq.gz
+  type: file
+- name: r2
+  path: R2.fastq.gz
+  type: file
+params:
+  threads: 2
+  adapter: AGATCGGAAGAGC
+  quality_cutoff: 20
+  minimum_length: 36
+expect:
+  status: success
+  metrics:
+    output_reads: output_reads > 0
+steps:
+- title: 准备
+  text: 准备真实 R1/R2。
+- title: 运行
+  text: biotools practice run cutadapt。
+- title: 解读
+  text: 比较 input_reads 与 output_reads；理解修剪损失。
+runtime: short
+notes: ''

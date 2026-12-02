@@ -118,6 +118,59 @@
   {% endif %}
 </section>
 
+{% if tool.practice %}
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <h2>真实数据练习</h2>
+      <p class="muted">用公开真实小数据跑通一次，并检查预期指标。</p>
+    </div>
+    <a class="text-link" href="{{ root }}datasets/{{ tool.practice.dataset }}/">
+      数据集：{{ tool.practice.dataset }} →
+    </a>
+  </div>
+  <div class="practice-card">
+    <div class="practice-card-main">
+      <h3>{{ tool.practice.title }}</h3>
+      <p>{{ tool.practice.description }}</p>
+      <div class="chips">
+        <span class="chip">{{ tool.practice.dataset_format }}</span>
+        <span class="chip chip-stage">runtime: {{ tool.practice.runtime }}</span>
+        {% for metric in tool.practice.expect.metrics.keys() %}<span class="chip">{{ metric }}</span>{% endfor %}
+      </div>
+      <div class="practice-commands">
+        <div class="copy-line">
+          <span class="code-title">准备数据</span>
+          <button class="btn btn-small" type="button" data-copy-text="{{ tool.practice.prepare_command }}">复制</button>
+        </div>
+        <pre class="code"><code>{{ tool.practice.prepare_command }}</code></pre>
+        <div class="copy-line">
+          <span class="code-title">运行并检查</span>
+          <button class="btn btn-small" type="button" data-copy-text="{{ tool.practice.run_command }}">复制</button>
+        </div>
+        <pre class="code"><code>{{ tool.practice.run_command }}</code></pre>
+      </div>
+      {% if tool.practice.steps %}
+      <ol class="practice-steps">
+        {% for step in tool.practice.steps %}
+        <li><strong>{{ step.title }}</strong> — {{ step.text }}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+      {% if tool.practice.notes %}<p class="muted small">{{ tool.practice.notes }}</p>{% endif %}
+    </div>
+    <aside class="practice-aside">
+      <div class="side-title">预期检查</div>
+      {% for metric, expression in tool.practice.expect.metrics.items() %}
+      <div class="kv"><span>{{ metric }}</span><strong>{{ expression }}</strong></div>
+      {% endfor %}
+      <div class="kv"><span>status</span><strong>{{ tool.practice.expect.status }}</strong></div>
+      <p class="muted small">数据 license：{{ tool.practice.dataset_license }}</p>
+    </aside>
+  </div>
+</section>
+{% endif %}
+
 {% if tool.spec %}
 <section class="container section">
   <div class="section-head"><h2>输入</h2><span class="muted">{{ tool.spec.inputs|length }} 个槽位</span></div>

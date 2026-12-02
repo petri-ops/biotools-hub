@@ -1,0 +1,22 @@
+schema_version: "1.0"
+id: matrix-pbmc3k
+title: 10x Genomics PBMC 3k filtered matrix
+description: 10x Genomics 公开的 PBMC 3k 单细胞过滤表达矩阵，用于 Scanpy 聚类与 marker 练习。
+format: 10x_mtx
+omics: [single_cell, transcriptomics]
+stages: [quantification, singlecell_analysis]
+source:
+  type: 10x
+  accession: pbmc3k
+  url: https://www.10xgenomics.com/datasets/3-k-pbm-cs-from-a-healthy-donor-1-standard-1-1-0
+  license: "10x Genomics public dataset terms"
+  provenance: "10x Genomics public PBMC 3k dataset (v1 chemistry), filtered gene-barcode matrix"
+  citation: "10x Genomics PBMC 3k"
+files:
+  - name: pbmc3k_filtered_gene_bc_matrices.tar.gz
+    url: https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz
+    sha256: 847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5
+    size_bytes: 7621991
+    unpack: tar.gz
+    description: 解压后为 filtered_gene_bc_matrices/hg19/
+tags: [10x, single-cell, matrix]

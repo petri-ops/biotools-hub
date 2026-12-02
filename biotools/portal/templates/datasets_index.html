@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-head">
+  <div>
+    <span class="eyebrow">Real data</span>
+    <h1>真实练习数据</h1>
+    <p class="lede">只用真实公开小数据，记录 URL、sha256、license 与 provenance。数据不进入 Git，下载到本地缓存。</p>
+  </div>
+  <div class="page-head-stat"><strong>{{ datasets|length }}</strong><span>个数据集</span></div>
+</section>
+
+<section class="container section">
+  <div class="dataset-grid">
+    {% for dataset in datasets %}
+    <a class="dataset-card" href="{{ root }}datasets/{{ dataset.id }}/">
+      <div class="tool-card-head">
+        <strong>{{ dataset.title }}</strong>
+        <span class="badge">{{ dataset.format }}</span>
+      </div>
+      <p>{{ dataset.description }}</p>
+      <div class="chips">
+        {% for omics in dataset.omics %}<span class="chip">{{ omics }}</span>{% endfor %}
+        <span class="chip chip-stage">{{ dataset.total_size_human }}</span>
+      </div>
+      <div class="tool-card-foot">
+        <span class="muted">{{ dataset.source.accession or dataset.source.type }}</span>
+        <span class="text-link">{{ dataset.tools|length }} 个练习 →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section">
+  <div class="notice">
+    <strong>为什么不在仓库里放数据？</strong>
+    原始 FASTQ/BAM 体积大、许可证各异、容易过期。我们保留可审计的清单，直接从 ENA、NCBI、Ensembl、10x、RCSB、Bioconductor 等公开源下载并校验 sha256。
+    需要长期归档时可加 Zenodo DOI 或 GitHub Release 镜像，清单里的 <code>mirrors</code> 字段已预留。
+  </div>
+</section>
+{% endblock %}

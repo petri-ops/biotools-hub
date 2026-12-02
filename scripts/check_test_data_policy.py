@@ -18,6 +18,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from biotools.core.config import load_settings  # noqa: E402
+from biotools.datasets.manager import load_datasets, load_practices  # noqa: E402
 TOOLS = ROOT / "tools"
 RAW_SUFFIXES = {
     ".fastq",
@@ -124,6 +128,7 @@ def main() -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     errors: list[str] = []
+    warnings: list[str] = []
     manifests = []
     if TOOLS.is_dir():
         for path in sorted(TOOLS.glob("*/tests/real_data.yaml")):
@@ -132,9 +137,32 @@ def main() -> int:
             manifests.append(path)
             check_manifest(path, errors)
     check_raw_files(errors)
+
+    datasets = {}
+    practices = {}
+    try:
+        settings = load_settings()
+        datasets = load_datasets(settings)
+        practices = load_practices(settings)
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"dataset registry: {exc}")
+    for dataset in datasets.values():
+        for file in dataset.files:
+            if file.size_bytes > 50 * 1024 * 1024:
+                warnings.append(
+                    f"{dataset.id}/{file.name}: {file.size_bytes / 1024 / 1024:.1f} MB "
+                    "exceeds the 50 MB recommendation"
+                )
+    for tool, practice in practices.items():
+        if not practice.expect.metrics and practice.expect.status == "success":
+            warnings.append(f"{tool}: success practice has no expected metric checks")
+
     result = {
         "manifests": len(manifests),
+        "datasets": len(datasets),
+        "practices": len(practices),
         "errors": errors,
+        "warnings": warnings,
         "ok": not errors,
     }
     if args.json:
@@ -142,13 +170,17 @@ def main() -> int:
 
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print(f"real-data manifests: {len(manifests)}")
+        print(f"tool real-data manifests: {len(manifests)}")
+        print(f"dataset registry: {len(datasets)} datasets")
+        print(f"practice kits: {len(practices)} tools")
         if errors:
             print(f"policy violations: {len(errors)}")
             for error in errors:
                 print(f"  ! {error}")
         else:
             print("policy OK: all declared datasets are real/public and checksum-pinned")
+        for warning in warnings:
+            print(f"  warning: {warning}")
         if not manifests:
             print("note: no tool tests configured yet; template is at tools/_template/tests/real_data.yaml")
     return 1 if errors else 0

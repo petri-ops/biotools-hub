@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container tool-head">
+  <div class="tool-head-main">
+    <div class="breadcrumb"><a href="{{ root }}datasets/">练习数据</a> / {{ dataset.format }}</div>
+    <h1>{{ dataset.title }}</h1>
+    <p class="mono muted">{{ dataset.id }}</p>
+    <p class="lede">{{ dataset.description }}</p>
+    <div class="chips">
+      {% for omics in dataset.omics %}<span class="chip">{{ omics }}</span>{% endfor %}
+      {% for stage in dataset.stages %}<span class="chip chip-stage">{{ stage }}</span>{% endfor %}
+    </div>
+  </div>
+  <aside class="tool-side">
+    <div class="side-card">
+      <div class="side-title">来源</div>
+      <div class="kv"><span>类型</span><strong>{{ dataset.source.type }}</strong></div>
+      <div class="kv"><span>Accession</span><strong>{{ dataset.source.accession or '-' }}</strong></div>
+      <div class="kv"><span>总量</span><strong>{{ dataset.total_size_human }}</strong></div>
+      <div class="kv"><span>文件</span><strong>{{ dataset.files|length }}</strong></div>
+      {% if dataset.source.url %}<a href="{{ dataset.source.url }}" target="_blank" rel="noopener">来源页面 ↗</a>{% endif %}
+    </div>
+    <div class="side-card side-note">
+      <div class="side-title">License</div>
+      <p>{{ dataset.source.license }}</p>
+      <div class="side-title">Provenance</div>
+      <p>{{ dataset.source.provenance }}</p>
+    </div>
+  </aside>
+</section>
+
+<section class="container section">
+  <div class="section-head"><h2>下载与校验</h2><span class="muted">sha256 + size 固定</span></div>
+  <div class="copy-line">
+    <code>{{ dataset.fetch_command }}</code>
+    <button class="btn btn-small" type="button" data-copy-text="{{ dataset.fetch_command }}">复制</button>
+  </div>
+  <div class="table-wrap" style="margin-top:12px">
+    <table class="data-table">
+      <thead><tr><th>文件</th><th>大小</th><th>sha256</th><th>解包</th></tr></thead>
+      <tbody>
+        {% for file in dataset.files %}
+        <tr>
+          <td class="mono">{{ file.name }}</td>
+          <td>{{ file.size_bytes }}</td>
+          <td class="mono"><span title="{{ file.sha256 }}">{{ file.sha256[:16] }}…</span></td>
+          <td>{{ file.unpack }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if tools %}
+<section class="container section">
+  <div class="section-head"><h2>使用此数据的练习</h2><span class="muted">{{ tools|length }} 个工具</span></div>
+  <div class="card-grid">
+    {% for tool in tools %}
+    <a class="tool-card" href="{{ root }}tools/{{ tool.id }}/">
+      <div class="tool-card-head"><strong>{{ tool.name }}</strong><span class="badge badge-run">{{ tool.type_label }}</span></div>
+      <p>{{ tool.practice.title }}</p>
+      <div class="tool-card-foot"><span class="muted">biotools practice run {{ tool.id }}</span><span class="text-link">练习 →</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if dataset.notes %}
+<section class="container section">
+  <div class="notice">{{ dataset.notes }}</div>
+</section>
+{% endif %}
+{% endblock %}

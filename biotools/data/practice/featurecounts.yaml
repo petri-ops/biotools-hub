@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool: featurecounts
+dataset: bam-rnaseq-airway
+title: featureCounts：真实 airway BAM 计数
+description: 用真实 airway BAM 与 GTF 做基因计数，观察 assigned/unmapped 比例。
+inputs:
+- name: bams
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+- name: gtf
+  path: airway/inst/extdata/Homo_sapiens.GRCh37.75_subset.gtf
+  type: file
+params:
+  threads: 2
+  strandedness: '0'
+  paired: false
+expect:
+  status: success
+  metrics:
+    assigned: assigned > 0
+steps:
+- title: 准备
+  text: 解压 airway 包，复制 BAM 与 GTF。
+- title: 运行
+  text: biotools practice run featurecounts。
+- title: 解读
+  text: assigned 表示成功分配到基因的 reads；结合 unassigned 诊断注释/链特异性。
+runtime: short
+notes: ''

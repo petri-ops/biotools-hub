@@ -1,0 +1,27 @@
+schema_version: "1.0"
+id: fastq-pe-ecoli
+title: E. coli ST131 WGS paired-end reads (ENA DRR205447)
+description: 11,563 对真实 E. coli ST131 全基因组测序 reads，适合 FASTQ 质控、修剪、比对与组装练习。
+format: fastq
+omics: [genomics, microbiomics]
+stages: [qc_preprocessing, alignment_assembly]
+source:
+  type: ena
+  accession: DRR205447
+  url: https://www.ebi.ac.uk/ena/browser/view/DRR205447
+  license: "ENA public data; study PRJDB9189"
+  provenance: "ENA DRR205447; study PRJDB9189; sample SAMD00200833 (Escherichia coli ST131 HP050)"
+  citation: "PRJDB9189"
+files:
+  - name: R1.fastq.gz
+    url: https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR205/DRR205447/DRR205447_1.fastq.gz
+    sha256: ef42bdd28ca39e8a0eb547019bdfc223ba7536cbcf45120d7b0cf23fbeafcfd4
+    size_bytes: 1390324
+    unpack: none
+  - name: R2.fastq.gz
+    url: https://ftp.sra.ebi.ac.uk/vol1/fastq/DRR205/DRR205447/DRR205447_2.fastq.gz
+    sha256: 14f333de254804634614af0819586f793821d8507d46a568ad8bf46f6d4275c9
+    size_bytes: 1632797
+    unpack: none
+tags: [fastq, paired-end, ecoli, wgs]
+notes: 两个文件合计约 3 MB；下载后请用 sha256 校验。

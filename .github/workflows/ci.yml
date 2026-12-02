@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install minimal deps
-        run: pip install pyyaml
-      - name: Check real-data manifests
+      - name: Install
+        run: pip install -e .
+      - name: Check real-data manifests and datasets
         run: python scripts/check_test_data_policy.py
