@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_150050_macs3_macs3",
+  "tool": {
+    "id": "macs3",
+    "name": "MACS3",
+    "version": "3.0.2",
+    "summary": "ChIP-seq/ATAC-seq peak calling，输出 narrowPeak、summits 与报告"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "macs3",
+  "started_at": "2026-12-03T07:00:50+00:00",
+  "finished_at": "2026-12-03T07:00:51+00:00",
+  "duration_sec": 0.929,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3",
+  "inputs": [
+    {
+      "name": "treatment",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 645733,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "format": "BAM",
+    "genome_size": "hs",
+    "qvalue": 0.05,
+    "broad": false,
+    "nomodel": true,
+    "extsize": 147,
+    "shift": null
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3:/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3 -v /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam:/mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam -v /mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam.bai:/mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam.bai -w /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3 quay.io/biocontainers/macs3:3.0.2--py310h397c9d8_2 bash -lc 'if [ -n '\"'\"''\"'\"' ]; then\n  macs3 callpeak -t /mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam -c  -f BAM -g hs -n macs3 --outdir /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs -q 0.05 --nomodel --extsize 147;\nelse\n  macs3 callpeak -t /mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam -f BAM -g hs -n macs3 --outdir /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs -q 0.05 --nomodel --extsize 147;\nfi'",
+  "script": null,
+  "reproduce": "biotools run macs3 -i treatment=/mnt/d/1.WorkDir/biotools/practice_runs/macs3/inputs/treatment/SRR1039508_subset.bam -p format=BAM -p genome_size=hs -p qvalue=0.05 -p broad=False -p nomodel=True -p extsize=147 --sample macs3 --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "peaks",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs/macs3_peaks.narrowPeak",
+      "description": "peak 区间",
+      "format": "narrowpeak",
+      "exists": true,
+      "size": 4472,
+      "size_human": "4.4 KB"
+    },
+    {
+      "id": "summits",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs/macs3_summits.bed",
+      "description": "summit 位点",
+      "format": "bed",
+      "exists": true,
+      "size": 2796,
+      "size_human": "2.7 KB"
+    },
+    {
+      "id": "xls",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/macs3/runs/20261203_150050_macs3_macs3/outputs/macs3_peaks.xls",
+      "description": "peak 详细信息",
+      "format": "tsv",
+      "exists": true,
+      "size": 6158,
+      "size_human": "6.0 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "peaks",
+      "label": "peak 数",
+      "value": 66,
+      "display": "66",
+      "unit": "",
+      "reference": ">= 1,000",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "summits",
+      "label": "summit 数",
+      "value": 66,
+      "display": "66",
+      "unit": "",
+      "reference": null,
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "warn",
+    "triggered": [
+      {
+        "id": "few_peaks",
+        "level": "warning",
+        "title": "peak 数偏少",
+        "message": "仅检出 66 个 peak。",
+        "suggestion": "检查比对率、去重、输入对照、基因组大小与 q 值阈值。"
+      }
+    ],
+    "errors": []
+  },
+  "grade": "warn",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
