@@ -14,11 +14,9 @@ execution:
   mode: command
   command: >-
     if [ -n {q:inputs.control} ]; then
-      macs3 callpeak -t {inputs.treatment} -c {inputs.control} -f {params.format}
-      -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
+      macs3 callpeak -t {inputs.treatment} -c {inputs.control} -f {params.format} -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
     else
-      macs3 callpeak -t {inputs.treatment} -f {params.format}
-      -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
+      macs3 callpeak -t {inputs.treatment} -f {params.format} -g {params.genome_size} -n {sample} --outdir {outdir} -q {params.qvalue} {flags};
     fi
 inputs:
   - {name: treatment, type: file, format: bam, required: true}
@@ -31,7 +29,6 @@ params:
   - {name: nomodel, type: bool, default: false, flag: "--nomodel"}
   - {name: extsize, type: int, default: null, flag: "--extsize"}
   - {name: shift, type: int, default: null, flag: "--shift"}
-  - {name: threads, type: int, default: 4, flag: "--threads"}
 outputs:
   - {name: peaks, type: file, path: "{sample}_peaks.narrowPeak"}
   - {name: summits, type: file, path: "{sample}_summits.bed"}
