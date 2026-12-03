@@ -241,6 +241,7 @@ tools:
     io: {in: [fastq, fasta, bed], out: [bam, bed, paf]}
     tags: [chromatin, alignment, atac-seq]
     maturity: emerging
+    wrapper: {status: runnable, spec: specs/chromap.yaml}
 
   - id: juicer
     name: Juicer
