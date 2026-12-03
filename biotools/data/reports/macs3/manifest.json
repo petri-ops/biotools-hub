@@ -1,0 +1,39 @@
+{
+  "tool": "macs3",
+  "dataset": "bam-indexed-airway",
+  "source_run_id": "20261203_150050_macs3_macs3",
+  "source_status": "success",
+  "started_at": "2026-12-03T07:00:50+00:00",
+  "published_at": "2026-12-03T07:11:16+00:00",
+  "tool_version": "3.0.2",
+  "grade": "warn",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "peaks": "peaks >= 0",
+      "summits": "summits >= 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "peaks",
+      "label": "peak 数",
+      "value": 66,
+      "display": "66",
+      "unit": ""
+    },
+    {
+      "id": "summits",
+      "label": "summit 数",
+      "value": 66,
+      "display": "66",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
