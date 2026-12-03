@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: filtlong
+name: Filtlong
+version: "0.3.1"
+summary: 基于质量与长度的 Nanopore 读长过滤与优先级抽样
+homepage: https://github.com/rrwick/Filtlong
+repo: https://github.com/rrwick/Filtlong
+license: GPL-3.0
+omics: [genomics]
+stages: [qc_preprocessing]
+tool_type: cli
+tags: [long-read, filtering, nanopore]
+execution:
+  container: quay.io/biocontainers/filtlong:0.3.1--h077b44d_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    filtlong --min_length {params.min_length} --keep_percent {params.keep_percent} --target_bases {params.target_bases} {inputs.reads} > {outdir}/{sample}.filtered.fastq 2> {outdir}/filtlong.log
+inputs:
+  - {name: reads, type: file, format: fastq, required: true}
+params:
+  - {name: min_length, type: int, default: 1000, flag: "--min_length", exclude_from_flags: true}
+  - {name: keep_percent, type: int, default: 90, flag: "--keep_percent", exclude_from_flags: true}
+  - {name: target_bases, type: int, default: 500000000, flag: "--target_bases", exclude_from_flags: true}
+outputs:
+  - {name: filtered, type: file, path: "{sample}.filtered.fastq"}
+  - {name: log, type: file, path: "filtlong.log"}
+results:
+  - {id: filtered, path: "{sample}.filtered.fastq", format: fastq, description: 过滤后 reads, primary: true}
+metrics:
+  - id: filtered_fastq
+    label: 过滤后 FASTQ
+    type: int
+    source: {kind: files, file: "*.filtered.fastq", aggregate: count}
+    reference: ">= 1"
+    meaning: 过滤结果 FASTQ 是否生成。
+interpretation:
+  rules:
+    - id: no_output
+      when: filtered_fastq < 1
+      level: critical
+      title: 未生成过滤结果
+      message: Filtlong 未输出 FASTQ。
+      suggestion: 检查输入 FASTQ 与 min_length/target_bases。
+  disclaimer: Filtlong 面向长读；短读数据仅用于流程验证，不代表生物学适用性。
+report:
+  title: Filtlong 过滤报告
