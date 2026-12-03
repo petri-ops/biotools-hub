@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool: macs3
+dataset: bam-indexed-airway
+title: MACS3：真实 airway RNA-seq BAM peak calling
+description: 用带索引的真实 airway BAM 运行 MACS3 callpeak（无对照），熟悉 peak 与 summit 输出格式。
+inputs:
+- name: treatment
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+params:
+  format: BAM
+  genome_size: hs
+  qvalue: 0.05
+  nomodel: true
+  extsize: 147
+expect:
+  status: success
+  metrics:
+    peaks: peaks >= 0
+    summits: summits >= 0
+steps:
+- title: 准备
+  text: 数据集含真实 BAM 与 BAI 索引。
+- title: 运行
+  text: biotools practice run macs3。
+- title: 解读
+  text: RNA-seq BAM 不是 ChIP-seq 的理想输入；此练习仅用于熟悉 MACS3 输出格式，不做生物学结论。
+runtime: short
+notes: 跨实验类型练习，数据真实但用途为格式演示。
