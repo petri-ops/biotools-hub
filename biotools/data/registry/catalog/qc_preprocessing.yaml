@@ -226,6 +226,7 @@ tools:
     install: {bioconda: filtlong}
     io: {in: [fastq], out: [fastq]}
     tags: [nanopore, filtering]
+    wrapper: {status: runnable, spec: specs/filtlong.yaml}
 
   - id: pycoqc
     name: pycoQC
