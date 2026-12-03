@@ -28,6 +28,7 @@ tools:
     io: {in: [fastq, fasta], out: [sam, bam]}
     tags: [short-read, alignment, accelerated]
     maturity: established
+    wrapper: {status: runnable, spec: specs/bwa-mem2.yaml}
 
   - id: bowtie2
     name: Bowtie 2
@@ -41,6 +42,7 @@ tools:
     install: {bioconda: bowtie2}
     io: {in: [fastq, fasta], out: [sam, bam]}
     tags: [short-read, alignment]
+    wrapper: {status: runnable, spec: specs/bowtie2.yaml}
 
   - id: minimap2
     name: Minimap2
