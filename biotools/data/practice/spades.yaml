@@ -1,0 +1,28 @@
+schema_version: '1.0'
+tool: spades
+dataset: fastq-pe-ecoli
+title: SPAdes：真实 E. coli 双端 reads 组装
+description: 用真实 E. coli WGS 双端 reads 运行 SPAdes，观察 contigs 生成与组装日志。
+inputs:
+- name: r1
+  path: R1.fastq.gz
+  type: file
+- name: r2
+  path: R2.fastq.gz
+  type: file
+params:
+  threads: 2
+  memory: 4
+expect:
+  status: success
+  metrics:
+    contigs_file: contigs_file >= 1
+steps:
+- title: 准备
+  text: 下载并校验 ENA DRR205447 双端 FASTQ。
+- title: 运行
+  text: biotools practice run spades。
+- title: 解读
+  text: contigs 数量与 N50 需用 QUAST 评估；此练习验证组装流程。
+runtime: medium
+notes: 数据来自 ENA DRR205447，真实公开数据，非合成 reads。
