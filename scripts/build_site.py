@@ -165,6 +165,66 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://macs3-project.github.io/MACS/",
         "command": "macs3 callpeak -t treatment.bam -c control.bam -f BAM -g hs -n macs3_out",
     },
+    "flye": {
+        "resource": "长读测序数据（PacBio HiFi / Oxford Nanopore），建议 ≥ 500 Mb .clean reads",
+        "size": "数据依项目而异；组装需 10–100 GB 内存",
+        "source": "https://github.com/mikolmor/flye",
+        "command": "flye --nano-raw reads.fastq.gz --genome-size 4.6m --out-dir flye_out -t 8",
+    },
+    "hifiasm": {
+        "resource": "PacBio HiFi reads（或 Nanopore + Hi-C）——需要长读专用数据",
+        "size": "数据依项目而异；高保真组装需较多内存",
+        "source": "https://github.com/chhylp123/hifiasm",
+        "command": "hifiasm -o hifiasm_out -t 8 reads.fasta.gz",
+    },
+    "iqtree2": {
+        "resource": "多序列比对文件（FASTA/Phylip），同源序列集",
+        "size": "依序列数/长度；模型选择需足够位点",
+        "source": "https://iqtree.github.io/",
+        "command": "iqtree2 -s alignment.fa -m MFP -B 1000 --prefix iqtree_out",
+    },
+    "mafft": {
+        "resource": "多条同源序列 FASTA（单序列比对无意义）",
+        "size": "依序列数；高精度模式 L-INS-i 更耗时",
+        "source": "https://mafft.cbrc.jp/alignment/software/",
+        "command": "mafft --auto sequences.fa > aligned.fa",
+    },
+    "mageck": {
+        "resource": "CRISPR screen sgRNA 计数矩阵（含 sgRNA ID 与样本列）",
+        "size": "依文库规模；需真实筛选设计",
+        "source": "https://sourceforge.net/projects/mageck/",
+        "command": "mageck test -k counts.txt -t treated -c control -n mageck_out",
+    },
+    "methylkit": {
+        "resource": "亚硫酸氢盐测序的甲基化位点报告（bismark/methylExtract 输出）",
+        "size": "依位点数量；需全基因组或目标区域甲基化调用",
+        "source": "https://bioconductor.org/packages/release/bioc/html/methylKit.html",
+        "command": "Rscript -e 'library(methylKit); myobj=read.bismark(c(\"CpG_report_1.txt\",\"CpG_report_2.txt\"), sample.id=c(\"s1\",\"s2\"))'",
+    },
+    "orthofinder": {
+        "resource": "多个物种的蛋白序列集（每物种一个 FASTA）",
+        "size": "依物种数与蛋白数；运行较耗时",
+        "source": "https://github.com/davidemms/OrthoFinder",
+        "command": "orthofinder -f proteomes_dir -t 8",
+    },
+    "plink2": {
+        "resource": "PLINK binary 基因型数据（.bed/.bim/.fam）",
+        "size": "依样本与 SNP 数；1000 Genomes 等公开数据可获取",
+        "source": "https://www.cog-genomics.org/plink/2.0/",
+        "command": "plink2 --bfile cohort --freq --out plink_out",
+    },
+    "squidpy": {
+        "resource": "空间转录组数据（Visium / MERFISH，h5ad 或 AnnData）",
+        "size": "依样本与 spot 数；需配套图像与坐标",
+        "source": "https://squidpy.readthedocs.io/",
+        "command": "python -c \"import squidpy as sq; adata=sq.read.visium('visium_dir'); print(adata)\"",
+    },
+    "xcms": {
+        "resource": "LC-MS 原始数据（mzML/mzXML 格式）",
+        "size": "依样本数与扫描点数；通常需转换原始数据",
+        "source": "https://xcmsonline.scripps.edu/",
+        "command": "Rscript -e 'library(xcms); raw_data <- read.msworkspace(\"raw_data.mzML\")'",
+    },
 }
 
 DOCS = [
@@ -665,9 +725,9 @@ def build_tool(site: Path, tool_id: str) -> None:
     if tool_id in DB_REQUIRED and not practice:
         info = DB_REQUIRED[tool_id]
         parts += [
-            '<section><div class="sec-kicker">DATABASE REQUIRED</div><h2>数据库/参考资源</h2>',
+            '<section><div class="sec-kicker">EXTERNAL DATA REQUIRED</div><h2>外部数据/参考资源</h2>',
             '<div class="note">',
-            f'<b>该工具需要大型外部数据库或参考索引，不提供一键练习包。</b>'
+            f'<b>该工具需要专用外部数据、参考资源或数据库，不提供一键练习包。</b>'
             f' 资源：<b>{esc(info["resource"])}</b> · 体量：{esc(info["size"])}。',
             f'<br>获取方式：<a href="{esc(info["source"])}" target="_blank" rel="noopener">{esc(info["source"])} ↗</a>',
             '</div>',
