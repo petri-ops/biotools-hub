@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_174214_bowtie2_bowtie2",
+  "tool": {
+    "id": "bowtie2",
+    "name": "Bowtie 2",
+    "version": "2.5.5",
+    "summary": "短读序列到参考基因组的快速比对工具"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "bowtie2",
+  "started_at": "2026-12-03T09:42:14+00:00",
+  "finished_at": "2026-12-03T09:42:18+00:00",
+  "duration_sec": 3.844,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "r1",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r1/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    },
+    {
+      "name": "r2",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r2/R2.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1632797,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2:/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2 -v /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r1/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r1/R1.fastq.gz -v /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r2/R2.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r2/R2.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2 quay.io/biocontainers/bowtie2:2.5.5--h63e9258_2 bash -lc 'bowtie2-build /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/reference/ecoli_ref.fna /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/ref_index > /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/index.log 2>&1 && bowtie2 -x /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/ref_index -1 /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r1/R1.fastq.gz -2 /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r2/R2.fastq.gz -p 2 -S /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/bowtie2.sam > /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/bowtie2.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run bowtie2 -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/reference/ecoli_ref.fna -i r1=/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r1/R1.fastq.gz -i r2=/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/inputs/r2/R2.fastq.gz -p threads=2 --sample bowtie2 --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "sam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/bowtie2.sam",
+      "description": "比对结果 SAM",
+      "format": "sam",
+      "exists": true,
+      "size": 9757070,
+      "size_human": "9.3 MB"
+    },
+    {
+      "id": "bowtie2_log",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bowtie2/runs/20261203_174214_bowtie2_bowtie2/outputs/bowtie2.log",
+      "description": "比对统计日志",
+      "format": "log",
+      "exists": true,
+      "size": 594,
+      "size_human": "594 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "alignment_sam",
+      "label": "比对 SAM",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "aligned_reads",
+      "label": "比对 reads",
+      "value": null,
+      "display": "N/A",
+      "unit": "",
+      "reference": ">= 0",
+      "error": "pattern not found in bowtie2.log",
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
