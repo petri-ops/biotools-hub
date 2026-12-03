@@ -1,0 +1,31 @@
+{
+  "tool": "chromap",
+  "dataset": "fasta-ecoli-reference",
+  "source_run_id": "20261203_175724_chromap_chromap",
+  "source_status": "success",
+  "started_at": "2026-12-03T09:57:24+00:00",
+  "published_at": "2026-12-03T09:58:26+00:00",
+  "tool_version": "0.3.2",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "alignment_bam": "alignment_bam >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "alignment_bam",
+      "label": "比对 BAM",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
