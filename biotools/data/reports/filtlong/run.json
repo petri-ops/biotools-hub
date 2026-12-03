@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_174224_filtlong_filtlong",
+  "tool": {
+    "id": "filtlong",
+    "name": "Filtlong",
+    "version": "0.3.1",
+    "summary": "基于质量与长度的 Nanopore 读长过滤与优先级抽样"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "filtlong",
+  "started_at": "2026-12-03T09:42:24+00:00",
+  "finished_at": "2026-12-03T09:42:25+00:00",
+  "duration_sec": 0.989,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong",
+  "inputs": [
+    {
+      "name": "reads",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/inputs/reads/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "min_length": 50,
+    "keep_percent": 90,
+    "target_bases": 1000000
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong:/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong -v /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/inputs/reads/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/inputs/reads/R1.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong quay.io/biocontainers/filtlong:0.3.1--h077b44d_0 bash -lc 'filtlong --min_length 50 --keep_percent 90 --target_bases 1000000 /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/inputs/reads/R1.fastq.gz > /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs/filtlong.filtered.fastq 2> /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs/filtlong.log'",
+  "script": null,
+  "reproduce": "biotools run filtlong -i reads=/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/inputs/reads/R1.fastq.gz -p min_length=50 -p keep_percent=90 -p target_bases=1000000 --sample filtlong --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "filtered",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/filtlong/runs/20261203_174224_filtlong_filtlong/outputs/filtlong.filtered.fastq",
+      "description": "过滤后 reads",
+      "format": "fastq",
+      "exists": true,
+      "size": 2109869,
+      "size_human": "2.0 MB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "filtered_fastq",
+      "label": "过滤后 FASTQ",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
