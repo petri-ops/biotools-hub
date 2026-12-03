@@ -509,6 +509,24 @@ def build_tool(site: Path, tool_id: str) -> None:
                 '<p><strong>用自己的数据</strong></p>',
                 f'<div class="codewrap"><pre><code>{esc(own_command)}</code></pre></div>',
             ]
+            cloud = []
+            targets = practice.cloud_targets or ["binder", "colab"]
+            notebook_exists = (ROOT / "practice" / "notebooks" / f"{tool_id}.ipynb").is_file()
+            if not notebook_exists:
+                targets = []
+            if "binder" in targets:
+                cloud.append(
+                    f'<a href="https://mybinder.org/v2/gh/petri-ops/biotools-hub/main?labpath=practice/notebooks/{tool_id}.ipynb" target="_blank" rel="noopener">Binder ↗</a>'
+                )
+            if "colab" in targets:
+                cloud.append(
+                    f'<a href="https://colab.research.google.com/github/petri-ops/biotools-hub/blob/main/practice/notebooks/{tool_id}.ipynb" target="_blank" rel="noopener">Colab ↗</a>'
+                )
+            if cloud:
+                parts.append(
+                    '<p><strong>云端学习</strong>：' + " · ".join(cloud)
+                    + ' <span class="tag tag-practice">真实数据 notebook</span></p>'
+                )
         else:
             parts += [f'<div class="codewrap"><pre><code>{esc(own_command)}</code></pre></div>']
         if practice:

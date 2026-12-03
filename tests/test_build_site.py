@@ -17,3 +17,11 @@ def test_build_site_script_exists():
 def test_link_checker_script_exists():
     script = ROOT / "scripts" / "check_site_links.py"
     assert script.is_file()
+
+
+def test_build_site_includes_cloud_runners():
+    script = ROOT / "scripts" / "build_site.py"
+    text = script.read_text(encoding="utf-8")
+    assert "mybinder.org/v2/gh/petri-ops/biotools-hub" in text
+    assert "colab.research.google.com/github/petri-ops/biotools-hub" in text
+    assert "notebook_exists" in text
