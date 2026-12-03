@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from biotools.core.config import Settings, load_settings
+from biotools.data.derived.external_tools import EXTERNAL_TOOLS
 from biotools.datasets.manager import load_datasets, load_practices
 from biotools.portal.build import GHCR_IMAGE, build_tool_nav, load_reports
 from biotools.registry.loader import load_catalog, load_specs, load_taxonomy
@@ -250,6 +251,10 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "command": "Rscript -e 'library(xcms); raw_data <- read.msworkspace(\"raw_data.mzML\")'",
     },
 }
+
+# Curated entries override generated ones; generated entries cover all remaining
+# catalog-only tools so no tool page is empty.
+DB_REQUIRED = {**EXTERNAL_TOOLS, **DB_REQUIRED}
 
 DOCS = [
     ("spec", "封装规范", ROOT / "docs" / "SPEC.md"),
