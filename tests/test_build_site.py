@@ -33,4 +33,4 @@ def test_db_required_tools_documented():
     assert "DB_REQUIRED" in text
     for tool in ("kraken2", "metaphlan", "busco", "vep", "cellranger"):
         assert f'"{tool}":' in text
-    assert "DATABASE REQUIRED" in text
+    assert "EXTERNAL DATA REQUIRED" in text
