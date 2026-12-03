@@ -1,0 +1,31 @@
+{
+  "tool": "htseq",
+  "dataset": "bam-indexed-airway",
+  "source_run_id": "20261203_205513_htseq_htseq",
+  "source_status": "success",
+  "started_at": "2026-12-03T12:55:13+00:00",
+  "published_at": "2026-12-03T12:55:25+00:00",
+  "tool_version": "2.1.2",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "genes_counted": "genes_counted >= 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "genes_counted",
+      "label": "计数基因数",
+      "value": 24,
+      "display": "24",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
