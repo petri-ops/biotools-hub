@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_175612_spades_spades",
+  "tool": {
+    "id": "spades",
+    "name": "SPAdes",
+    "version": "4.3.0",
+    "summary": "短读基因组组装器，适合细菌与小型基因组"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "spades",
+  "started_at": "2026-12-03T09:56:12+00:00",
+  "finished_at": "2026-12-03T09:56:33+00:00",
+  "duration_sec": 20.829,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades",
+  "inputs": [
+    {
+      "name": "r1",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r1/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    },
+    {
+      "name": "r2",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r2/R2.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1632797,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2,
+    "memory": 4
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades:/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades -v /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r1/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r1/R1.fastq.gz -v /mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r2/R2.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r2/R2.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades quay.io/biocontainers/spades:4.3.0--hde4eca7_2 bash -lc 'spades.py -1 /mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r1/R1.fastq.gz -2 /mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r2/R2.fastq.gz -o /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs/assembly -t 2 --memory 4 > /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs/spades.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run spades -i r1=/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r1/R1.fastq.gz -i r2=/mnt/d/1.WorkDir/biotools/practice_runs/spades/inputs/r2/R2.fastq.gz -p threads=2 -p memory=4 --sample spades --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/spades/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "contigs",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/spades/runs/20261203_175612_spades_spades/outputs/assembly/contigs.fasta",
+      "description": "组装 contigs",
+      "format": "fasta",
+      "exists": true,
+      "size": 138188,
+      "size_human": "134.9 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "contigs_file",
+      "label": "组装 contigs",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
