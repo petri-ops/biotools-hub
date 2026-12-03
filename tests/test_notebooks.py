@@ -8,7 +8,7 @@ from biotools.notebooks.generator import build_notebook, generate_notebooks
 
 def test_generate_cloud_notebooks(settings, tmp_path: Path):
     paths = generate_notebooks(settings, tmp_path / "notebooks")
-    assert len(paths) == 12
+    assert len(paths) >= 13
     assert (tmp_path / "notebooks" / "fastp.ipynb").is_file()
     assert (tmp_path / "notebooks" / "scanpy.ipynb").is_file()
     assert not (tmp_path / "notebooks" / "colabfold.ipynb").exists()

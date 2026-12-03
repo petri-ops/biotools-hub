@@ -1,0 +1,60 @@
+{
+  "tool": "nanoplot",
+  "dataset": "fastq-pe-ecoli",
+  "source_run_id": "20261203_113224_nanoplot_nanoplot",
+  "source_status": "success",
+  "started_at": "2026-12-03T03:32:24+00:00",
+  "published_at": "2026-12-03T03:39:25+00:00",
+  "tool_version": "1.42.0",
+  "grade": "warn",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "reads": "reads > 0",
+      "total_bases": "total_bases > 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "reads",
+      "label": "读长数",
+      "value": 11563,
+      "display": "11,563",
+      "unit": ""
+    },
+    {
+      "id": "mean_quality",
+      "label": "平均读长质量",
+      "value": 23.6,
+      "display": "23.6",
+      "unit": ""
+    },
+    {
+      "id": "mean_length",
+      "label": "平均读长",
+      "value": 181.4,
+      "display": "181.4 bp",
+      "unit": "bp"
+    },
+    {
+      "id": "n50",
+      "label": "读长 N50",
+      "value": 222,
+      "display": "222",
+      "unit": "bp"
+    },
+    {
+      "id": "total_bases",
+      "label": "总碱基数",
+      "value": 2097127,
+      "display": "2,097,127",
+      "unit": "bp"
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
