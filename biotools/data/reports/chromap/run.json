@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_175724_chromap_chromap",
+  "tool": {
+    "id": "chromap",
+    "name": "Chromap",
+    "version": "0.3.2",
+    "summary": "快速短读比对与染色质可及性/构象分析工具"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "chromap",
+  "started_at": "2026-12-03T09:57:24+00:00",
+  "finished_at": "2026-12-03T09:57:27+00:00",
+  "duration_sec": 3.201,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "r1",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r1/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    },
+    {
+      "name": "r2",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r2/R2.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1632797,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap:/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap -v /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r1/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r1/R1.fastq.gz -v /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r2/R2.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r2/R2.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap quay.io/biocontainers/chromap:0.3.2--h077b44d_0 bash -lc 'chromap -i -r /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna -o /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/ref.index > /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/index.log 2>&1 && chromap -x /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/ref.index -r /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna -1 /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r1/R1.fastq.gz -2 /mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r2/R2.fastq.gz -o /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/chromap.bam -t 2 > /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/chromap.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run chromap -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/reference/ecoli_ref.fna -i r1=/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r1/R1.fastq.gz -i r2=/mnt/d/1.WorkDir/biotools/practice_runs/chromap/inputs/r2/R2.fastq.gz -p threads=2 --sample chromap --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/chromap/runs/20261203_175724_chromap_chromap/outputs/chromap.bam",
+      "description": "比对结果 BAM",
+      "format": "bam",
+      "exists": true,
+      "size": 51136,
+      "size_human": "49.9 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "alignment_bam",
+      "label": "比对 BAM",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
