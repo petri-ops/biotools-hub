@@ -94,6 +94,7 @@ tools:
     install: {bioconda: spades}
     io: {in: [fastq], out: [fasta, gfa, txt]}
     tags: [assembly, short-read, metagenome]
+    wrapper: {status: runnable, spec: specs/spades.yaml}
 
   - id: pilon
     name: Pilon
