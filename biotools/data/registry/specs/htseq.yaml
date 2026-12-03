@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: htseq
+name: HTSeq-count
+version: "2.1.2"
+summary: 从比对 BAM/ SAM 中按基因注释统计 reads 计数
+homepage: https://htseq.readthedocs.io/
+repo: https://github.com/htseq/htseq
+license: GPL-3.0
+omics: [transcriptomics, genomics]
+stages: [quantification]
+tool_type: cli
+tags: [counting, rna-seq]
+execution:
+  container: quay.io/biocontainers/htseq:2.1.2--py311h0e292b2_3
+  container_runtime: docker
+  mode: command
+  command: >-
+    htseq-count -f bam -r pos -s {params.stranded} -t exon -i gene_id {inputs.bam} {inputs.gtf} > {outdir}/{sample}_counts.txt 2> {outdir}/htseq.log
+inputs:
+  - {name: bam, type: file, format: bam, required: true}
+  - {name: gtf, type: file, format: gtf, required: true}
+params:
+  - {name: stranded, type: enum, choices: ["no", "yes", "reverse"], default: "no", flag: "-s", exclude_from_flags: true}
+outputs:
+  - {name: counts, type: file, path: "{sample}_counts.txt"}
+  - {name: log, type: file, path: "htseq.log"}
+results:
+  - {id: counts, path: "{sample}_counts.txt", format: tsv, description: 基因计数表, primary: true, preview: true}
+metrics:
+  - id: genes_counted
+    label: 计数基因数
+    type: int
+    source: {kind: table, file: counts, aggregate: count}
+    reference: ">= 0"
+    meaning: 计数表中的行数，反映注释覆盖的基因数。
+interpretation:
+  rules:
+    - id: no_counts
+      when: genes_counted < 1
+      level: critical
+      title: 未生成基因计数
+      message: HTSeq-count 未输出计数行。
+      suggestion: 检查 BAM 排序方式、GTF 格式与链特异性参数。
+  disclaimer: 计数受注释版本、链特异性与多重比对处理影响。
+report:
+  title: HTSeq-count 报告
