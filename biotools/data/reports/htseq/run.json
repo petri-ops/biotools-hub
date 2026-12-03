@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_205513_htseq_htseq",
+  "tool": {
+    "id": "htseq",
+    "name": "HTSeq-count",
+    "version": "2.1.2",
+    "summary": "从比对 BAM/ SAM 中按基因注释统计 reads 计数"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "htseq",
+  "started_at": "2026-12-03T12:55:13+00:00",
+  "finished_at": "2026-12-03T12:55:14+00:00",
+  "duration_sec": 1.214,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq",
+  "inputs": [
+    {
+      "name": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 645733,
+      "sha256": null
+    },
+    {
+      "name": "gtf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf",
+      "format": "gtf",
+      "exists": true,
+      "size": 269126,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "stranded": "no"
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq:/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq -v /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam:/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam -v /mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam.bai:/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam.bai -v /mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf:/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf -w /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq quay.io/biocontainers/htseq:2.1.2--py311h0e292b2_3 bash -lc 'htseq-count -f bam -r pos -s no -t exon -i gene_id /mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam /mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf > /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs/htseq_counts.txt 2> /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs/htseq.log'",
+  "script": null,
+  "reproduce": "biotools run htseq -i bam=/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/bam/SRR1039508_subset.bam -i gtf=/mnt/d/1.WorkDir/biotools/practice_runs/htseq/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf -p stranded=no --sample htseq --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "counts",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/htseq/runs/20261203_205513_htseq_htseq/outputs/htseq_counts.txt",
+      "description": "基因计数表",
+      "format": "tsv",
+      "exists": true,
+      "size": 468,
+      "size_human": "468 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "genes_counted",
+      "label": "计数基因数",
+      "value": 24,
+      "display": "24",
+      "unit": "",
+      "reference": ">= 0",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
