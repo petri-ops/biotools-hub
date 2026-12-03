@@ -98,6 +98,7 @@ tools:
     install: {bioconda: htseq, pip: htseq}
     io: {in: [bam, sam, gtf], out: [txt, tsv]}
     tags: [rna-seq, counting]
+    wrapper: {status: runnable, spec: specs/htseq.yaml}
 
   - id: tximport
     name: tximport
@@ -165,6 +166,7 @@ tools:
     install: {bioconda: stringtie}
     io: {in: [bam, gtf], out: [gtf, txt]}
     tags: [transcript-assembly, quantification, rna-seq]
+    wrapper: {status: runnable, spec: specs/stringtie.yaml}
 
   - id: flair
     name: FLAIR
