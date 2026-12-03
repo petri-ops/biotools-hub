@@ -1,0 +1,4840 @@
+[
+  {
+    "id": "abricate",
+    "name": "ABRicate",
+    "version": "1.4.0",
+    "container": "quay.io/biocontainers/abricate:1.4.0--h05cac1d_0",
+    "omics": [
+      "metagenomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/tseemann/abricate",
+    "install": "bioconda='abricate' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "admixture",
+    "name": "ADMIXTURE",
+    "version": "1.3.0",
+    "container": "quay.io/biocontainers/admixture:1.3.0--0",
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "qc_preprocessing"
+    ],
+    "home": "https://dalexander.github.io/admixture/",
+    "install": "bioconda='admixture' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "aldy",
+    "name": "Aldy",
+    "version": null,
+    "container": null,
+    "omics": [
+      "pharmacogenomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://github.com/0xTCG/aldy",
+    "install": "bioconda=None conda=None pip='aldy' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "alevin-fry",
+    "name": "alevin-fry",
+    "version": "0.19.0",
+    "container": "quay.io/biocontainers/alevin-fry:0.19.0--hd612981_0",
+    "omics": [
+      "single_cell",
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://github.com/COMBINE-lab/alevin-fry",
+    "install": "bioconda='alevin-fry' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "alphafold3",
+    "name": "AlphaFold 3",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology",
+      "interactomics"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/google-deepmind/alphafold3",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/google-deepmind/alphafold3'"
+  },
+  {
+    "id": "alphafold_db",
+    "name": "AlphaFold DB",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology",
+      "proteomics"
+    ],
+    "stages": [
+      "data_resource",
+      "structure_analysis"
+    ],
+    "home": "https://alphafold.ebi.ac.uk/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://alphafold.ebi.ac.uk/download'"
+  },
+  {
+    "id": "alphamissense",
+    "name": "AlphaMissense",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://github.com/google-deepmind/alphamissense",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ancombc2",
+    "name": "ANCOM-BC2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "microbiomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://bioconductor.org/packages/ANCOMBC/",
+    "install": "bioconda=None conda='bioconductor-ancombc' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "anndata",
+    "name": "AnnData",
+    "version": "0.6.4",
+    "container": "quay.io/biocontainers/anndata:0.6.4--py_0",
+    "omics": [
+      "single_cell",
+      "spatial",
+      "multiomics"
+    ],
+    "stages": [
+      "data_acquisition",
+      "integration",
+      "singlecell_analysis"
+    ],
+    "home": "https://anndata.readthedocs.io/",
+    "install": "bioconda='anndata' conda=None pip='anndata' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "annovar",
+    "name": "ANNOVAR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation"
+    ],
+    "home": "https://annovar.openbioinformatics.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://annovar.openbioinformatics.org/en/latest/user-guide/download/'"
+  },
+  {
+    "id": "antismash",
+    "name": "antiSMASH",
+    "version": "8.0.4",
+    "container": "quay.io/biocontainers/antismash:8.0.4--pyhdfd78af_2",
+    "omics": [
+      "metagenomics",
+      "genomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://antismash.secondarymetabolites.org/",
+    "install": "bioconda='antismash' conda=None pip='antismash' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "arcashla",
+    "name": "arcasHLA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "quantification"
+    ],
+    "home": "https://github.com/RabadanLab/arcasHLA",
+    "install": "bioconda='arcashla' conda=None pip='arcashla' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "archr",
+    "name": "ArchR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "epigenomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "epigenomic_analysis",
+      "visualization"
+    ],
+    "home": "https://www.archrproject.com/",
+    "install": "bioconda=None conda='r-archr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "arriba",
+    "name": "Arriba",
+    "version": "2.5.1",
+    "container": "quay.io/biocontainers/arriba:2.5.1--h87b9561_0",
+    "omics": [
+      "transcriptomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis",
+      "variant_calling"
+    ],
+    "home": "https://github.com/suhrig/arriba",
+    "install": "bioconda='arriba' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "autodock-vina",
+    "name": "AutoDock Vina",
+    "version": "1.1.2",
+    "container": "quay.io/biocontainers/autodock-vina:1.1.2--0",
+    "omics": [
+      "structural_biology",
+      "pharmacogenomics"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://vina.scripps.edu/",
+    "install": "bioconda='vina' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "azimuth",
+    "name": "Azimuth",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "interpretation"
+    ],
+    "home": "https://satijalab.org/azimuth/",
+    "install": "bioconda=None conda='r-azimuth' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bagel2",
+    "name": "BAGEL2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "differential_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/hart-lab/bagel",
+    "install": "bioconda='bagel2' conda=None pip='bagel2' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bakta",
+    "name": "Bakta",
+    "version": "1.12.2",
+    "container": "quay.io/biocontainers/bakta:1.12.2--pyhdfd78af_0",
+    "omics": [
+      "metagenomics",
+      "genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "functional_analysis"
+    ],
+    "home": "https://github.com/oschwengers/bakta",
+    "install": "bioconda='bakta' conda=None pip='bakta' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bambu",
+    "name": "Bambu",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/bambu/",
+    "install": "bioconda=None conda='bioconductor-bambu' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bandage",
+    "name": "Bandage",
+    "version": "0.9.0",
+    "container": "quay.io/biocontainers/bandage:0.9.0--h9948957_0",
+    "omics": [
+      "genomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "visualization"
+    ],
+    "home": "https://github.com/rrwick/Bandage",
+    "install": "bioconda='bandage' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bayesspace",
+    "name": "BayesSpace",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial"
+    ],
+    "stages": [
+      "spatial_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/BayesSpace/",
+    "install": "bioconda=None conda='bioconductor-bayesspace' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bbduk",
+    "name": "BBDuk",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://jgi.doe.gov/data-and-tools/software-tools/bbtools/",
+    "install": "bioconda='bbmap' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "beast2",
+    "name": "BEAST 2",
+    "version": "2.7.7",
+    "container": "quay.io/biocontainers/beast2:2.7.7--he65b2d3_1",
+    "omics": [
+      "phylogenomics"
+    ],
+    "stages": [
+      "phylogenetic_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://www.beast2.org/",
+    "install": "bioconda='beast2' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bigsnpr",
+    "name": "bigsnpr",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "qc_preprocessing",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/privefl/bigsnpr",
+    "install": "bioconda=None conda='r-bigsnpr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bioconda",
+    "name": "Bioconda",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "data_acquisition"
+    ],
+    "home": "https://bioconda.github.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://bioconda.github.io/'"
+  },
+  {
+    "id": "bolt-lmm",
+    "name": "BOLT-LMM",
+    "version": "2.5",
+    "container": "quay.io/biocontainers/bolt-lmm:2.5--h15e0e67_0",
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis"
+    ],
+    "home": null,
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bowtie2",
+    "name": "Bowtie 2",
+    "version": "2.5.5",
+    "container": "quay.io/biocontainers/bowtie2:2.5.5--h63e9258_2",
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "epigenomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://bowtie-bio.sourceforge.net/bowtie2/",
+    "install": "bioconda='bowtie2' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "breedr",
+    "name": "breedR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "agricultural_genomics"
+    ],
+    "stages": [
+      "study_design",
+      "statistical_testing",
+      "ml_modeling"
+    ],
+    "home": null,
+    "install": "bioconda=None conda='r-breedr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bsmap",
+    "name": "BSMap",
+    "version": "2.90",
+    "container": "quay.io/biocontainers/bsmap:2.90--py27_0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "epigenomic_analysis"
+    ],
+    "home": null,
+    "install": "bioconda='bsmap' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bsseq",
+    "name": "bsseq",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "differential_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://bioconductor.org/packages/bsseq/",
+    "install": "bioconda=None conda='bioconductor-bsseq' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bwa-mem2",
+    "name": "BWA-MEM2",
+    "version": "2.3",
+    "container": "quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/bwa-mem2/bwa-mem2",
+    "install": "bioconda='bwa-mem2' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "bwameth",
+    "name": "bwameth",
+    "version": "0.2.10",
+    "container": "quay.io/biocontainers/bwameth:0.2.10--pyh106432d_0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/brentp/bwa-meth",
+    "install": "bioconda='bwameth' conda=None pip='bwameth' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cadd",
+    "name": "CADD",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://cadd.bihealth.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://cadd.bihealth.org/download/'"
+  },
+  {
+    "id": "canu",
+    "name": "Canu",
+    "version": "2.3",
+    "container": "quay.io/biocontainers/canu:2.3--h636b4d1_3",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/marbl/canu",
+    "install": "bioconda='canu' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cbioportal",
+    "name": "cBioPortal",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "data_resource",
+      "visualization",
+      "interpretation"
+    ],
+    "home": "https://www.cbioportal.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.cbioportal.org/'"
+  },
+  {
+    "id": "cell2location",
+    "name": "cell2location",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "integration",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/BayraktarLab/cell2location",
+    "install": "bioconda=None conda=None pip='cell2location' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cellcharter",
+    "name": "CellCharter",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/CSOgroup/cellcharter",
+    "install": "bioconda=None conda=None pip='cellcharter' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cellpose",
+    "name": "Cellpose",
+    "version": "4.0.8",
+    "container": "quay.io/biocontainers/cellpose:4.0.8",
+    "omics": [
+      "spatial",
+      "imaging"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://www.cellpose.org/",
+    "install": "bioconda=None conda=None pip='cellpose' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cellranger-atac",
+    "name": "Cell Ranger ATAC",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "epigenomics"
+    ],
+    "stages": [
+      "quantification",
+      "epigenomic_analysis"
+    ],
+    "home": "https://www.10xgenomics.com/support/software/cell-ranger-atac",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.10xgenomics.com/support/software/cell-ranger-atac/downloads'"
+  },
+  {
+    "id": "cellrank",
+    "name": "CellRank",
+    "version": "1.5.1",
+    "container": "quay.io/biocontainers/cellrank:1.5.1--pyhdfd78af_0",
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://cellrank.readthedocs.io/",
+    "install": "bioconda=None conda=None pip='cellrank' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "celltypist",
+    "name": "CellTypist",
+    "version": "1.7.1",
+    "container": "quay.io/biocontainers/celltypist:1.7.1--pyhdfd78af_2",
+    "omics": [
+      "single_cell",
+      "immunomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "interpretation"
+    ],
+    "home": "https://www.celltypist.org/",
+    "install": "bioconda=None conda=None pip='celltypist' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cellxgene",
+    "name": "CELLxGENE",
+    "version": "1.3.0",
+    "container": "quay.io/biocontainers/cellxgene:1.3.0--pyhdfd78af_0",
+    "omics": [
+      "single_cell",
+      "spatial"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition",
+      "visualization"
+    ],
+    "home": "https://cellxgene.cziscience.com/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://cellxgene.cziscience.com/'"
+  },
+  {
+    "id": "champ",
+    "name": "ChAMP",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "differential_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/ChAMP/",
+    "install": "bioconda=None conda='bioconductor-champ' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "checkv",
+    "name": "CheckV",
+    "version": "1.1.1",
+    "container": "quay.io/biocontainers/checkv:1.1.1--pyh106432d_1",
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "benchmarking",
+      "microbiome_analysis"
+    ],
+    "home": "https://bitbucket.org/berkeleylab/checkv",
+    "install": "bioconda='checkv' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "chipseeker",
+    "name": "ChIPseeker",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "functional_analysis",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/ChIPseeker/",
+    "install": "bioconda=None conda='bioconductor-chipseeker' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "chopper",
+    "name": "Chopper",
+    "version": "0.15.0",
+    "container": "quay.io/biocontainers/chopper:0.15.0--h7f49ad2_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/wdecoster/chopper",
+    "install": "bioconda='chopper' conda=None pip=None cargo='chopper' npm=None container=None url=None"
+  },
+  {
+    "id": "chromap",
+    "name": "Chromap",
+    "version": "0.3.2",
+    "container": "quay.io/biocontainers/chromap:0.3.2--h077b44d_0",
+    "omics": [
+      "epigenomics",
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/haowenz/chromap",
+    "install": "bioconda='chromap' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "chronos",
+    "name": "Chronos",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "differential_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/broadinstitute/chronos",
+    "install": "bioconda=None conda=None pip='chronos' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "circlize",
+    "name": "circlize",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "visualization"
+    ],
+    "home": "https://jokergoo.github.io/circlize_book/book/",
+    "install": "bioconda=None conda='r-circlize' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "clinvar",
+    "name": "ClinVar",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://www.ncbi.nlm.nih.gov/clinvar/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://ftp.ncbi.nlm.nih.gov/pub/clinvar/'"
+  },
+  {
+    "id": "cn_mops",
+    "name": "cn.MOPS",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/cn.mops/",
+    "install": "bioconda=None conda='bioconductor-cn.mops' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cnvkit",
+    "name": "CNVkit",
+    "version": "0.9.14",
+    "container": "quay.io/biocontainers/cnvkit:0.9.14--pyhdfd78af_0",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://cnvkit.readthedocs.io/",
+    "install": "bioconda='cnvkit' conda=None pip='cnvkit' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "coloc",
+    "name": "coloc",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "integration"
+    ],
+    "home": "https://chr1swallace.github.io/coloc/",
+    "install": "bioconda=None conda='r-coloc' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "comet",
+    "name": "Comet",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis"
+    ],
+    "home": "https://github.com/UWPR/Comet",
+    "install": "bioconda='comet-ms' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "compleasm",
+    "name": "compleasm",
+    "version": "0.2.10",
+    "container": "quay.io/biocontainers/compleasm:0.2.10--pyhdfd78af_1",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "benchmarking"
+    ],
+    "home": "https://github.com/huangnengCSU/compleasm",
+    "install": "bioconda='compleasm' conda=None pip='compleasm' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "complexheatmap",
+    "name": "ComplexHeatmap",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "transcriptomics",
+      "epigenomics"
+    ],
+    "stages": [
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://bioconductor.org/packages/ComplexHeatmap/",
+    "install": "bioconda=None conda='bioconductor-complexheatmap' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "conda",
+    "name": "Conda",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "data_acquisition"
+    ],
+    "home": "https://docs.conda.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://docs.conda.io/projects/conda/en/latest/user-guide/install/'"
+  },
+  {
+    "id": "control-freec",
+    "name": "Control-FREEC",
+    "version": "11.6b",
+    "container": "quay.io/biocontainers/control-freec:11.6b--hde5307d_3",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/BoevaLab/FREEC",
+    "install": "bioconda='control-freec' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cooler",
+    "name": "cooler",
+    "version": "0.12.1",
+    "container": "quay.io/biocontainers/cooler:0.12.1--pyhdfd78af_0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "visualization",
+      "data_acquisition"
+    ],
+    "home": "https://open2c.github.io/cooler/",
+    "install": "bioconda='cooler' conda=None pip='cooler' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cooltools",
+    "name": "cooltools",
+    "version": "0.7.1",
+    "container": "quay.io/biocontainers/cooltools:0.7.1--py311h93dcfea_3",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "visualization"
+    ],
+    "home": "https://cooltools.readthedocs.io/",
+    "install": "bioconda='cooltools' conda=None pip='cooltools' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "copykat",
+    "name": "CopyKAT",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis",
+      "singlecell_analysis"
+    ],
+    "home": "https://github.com/navinlabcode/copykat",
+    "install": "bioconda=None conda='r-copykat' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cosmic",
+    "name": "COSMIC",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://cancer.sanger.ac.uk/cosmic",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://cancer.sanger.ac.uk/cosmic/download'"
+  },
+  {
+    "id": "crispra",
+    "name": "CRISPRa",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "differential_analysis"
+    ],
+    "home": null,
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cutesv",
+    "name": "CuteSV",
+    "version": "2.1.4",
+    "container": "quay.io/biocontainers/cutesv:2.1.4--pyhdfd78af_1",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/tjiangHIT/cuteSV",
+    "install": "bioconda='cutesv' conda=None pip='cutesv' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cwl",
+    "name": "Common Workflow Language",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "workflow_orchestration",
+      "reproducibility"
+    ],
+    "home": "https://www.commonwl.org/",
+    "install": "bioconda=None conda=None pip='cwltool' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "cytoscape",
+    "name": "Cytoscape",
+    "version": "3.10.5",
+    "container": "quay.io/biocontainers/cytoscape:3.10.5--he65b2d3_0",
+    "omics": [
+      "systems_biology",
+      "multiomics"
+    ],
+    "stages": [
+      "network_analysis",
+      "visualization"
+    ],
+    "home": "https://cytoscape.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://cytoscape.org/download.html'"
+  },
+  {
+    "id": "dada2",
+    "name": "DADA2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "microbiomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "microbiome_analysis",
+      "quantification"
+    ],
+    "home": "https://benjjneb.github.io/dada2/",
+    "install": "bioconda=None conda='bioconductor-dada2' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "dbsnp",
+    "name": "dbSNP",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation"
+    ],
+    "home": "https://www.ncbi.nlm.nih.gov/snp/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://ftp.ncbi.nlm.nih.gov/pub/snp/'"
+  },
+  {
+    "id": "decontam",
+    "name": "decontam",
+    "version": null,
+    "container": null,
+    "omics": [
+      "microbiomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "microbiome_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/decontam/",
+    "install": "bioconda=None conda='bioconductor-decontam' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "decontx",
+    "name": "DecontX",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://bioconductor.org/packages/decontX/",
+    "install": "bioconda=None conda='bioconductor-decontx' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "deepchem",
+    "name": "DeepChem",
+    "version": null,
+    "container": null,
+    "omics": [
+      "pharmacogenomics",
+      "structural_biology"
+    ],
+    "stages": [
+      "ml_modeling",
+      "structure_analysis"
+    ],
+    "home": "https://deepchem.io/",
+    "install": "bioconda=None conda='deepchem' pip='deepchem' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "deepvariant",
+    "name": "DeepVariant",
+    "version": "1.10.0",
+    "container": "quay.io/biocontainers/deepvariant:1.10.0--pyh697b589_0",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://github.com/google/deepvariant",
+    "install": "bioconda='deepvariant' conda=None pip=None cargo=None npm=None container='google/deepvariant' url=None"
+  },
+  {
+    "id": "delly",
+    "name": "DELLY",
+    "version": "2.8.2",
+    "container": "quay.io/biocontainers/delly:2.8.2--h3752d28_0",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/dellytools/delly",
+    "install": "bioconda='delly' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "dia-nn",
+    "name": "DIA-NN",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://github.com/vdemichev/DiaNN",
+    "install": "bioconda='dia-nn' conda=None pip=None cargo=None npm=None container='quay.io/biocontainers/dia-nn' url=None"
+  },
+  {
+    "id": "diamond",
+    "name": "DIAMOND",
+    "version": "2.2.9",
+    "container": "quay.io/biocontainers/diamond:2.2.9--he361c42_0",
+    "omics": [
+      "metagenomics",
+      "proteomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/bbuchfink/diamond",
+    "install": "bioconda='diamond' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "dmrseq",
+    "name": "dmrseq",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "epigenomic_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/dmrseq/",
+    "install": "bioconda=None conda='bioconductor-dmrseq' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "workflow_orchestration"
+    ],
+    "home": "https://www.docker.com/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://docs.docker.com/get-docker/'"
+  },
+  {
+    "id": "doubletfinder",
+    "name": "DoubletFinder",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "singlecell_analysis"
+    ],
+    "home": "https://github.com/chris-mcginnis-ucsf/DoubletFinder",
+    "install": "bioconda=None conda='r-doubletfinder' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "drugz",
+    "name": "drugZ",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens",
+      "pharmacogenomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/hart-lab/drugz",
+    "install": "bioconda='drugz' conda=None pip='drugz' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "eggnog-mapper",
+    "name": "eggNOG-mapper",
+    "version": "2.1.15",
+    "container": "quay.io/biocontainers/eggnog-mapper:2.1.15--pyhdfd78af_1",
+    "omics": [
+      "metagenomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "variant_annotation"
+    ],
+    "home": "https://github.com/eggnogdb/eggnog-mapper",
+    "install": "bioconda='eggnog-mapper' conda=None pip='eggnog-mapper' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "emptydrops",
+    "name": "EmptyDrops",
+    "version": "0.0.5",
+    "container": "quay.io/biocontainers/emptydrops:0.0.5--py_0",
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://bioconductor.org/packages/DropletUtils/",
+    "install": "bioconda=None conda='bioconductor-dropletutils' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ena",
+    "name": "ENA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.ebi.ac.uk/ena/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ebi.ac.uk/ena/browser/home'"
+  },
+  {
+    "id": "enrichr",
+    "name": "Enrichr",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "interpretation"
+    ],
+    "home": "https://maayanlab.cloud/Enrichr/",
+    "install": "bioconda=None conda='r-enrichr' pip='enrichr' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ensembl",
+    "name": "Ensembl",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation"
+    ],
+    "home": "https://www.ensembl.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ensembl.org/info/data/download.html'"
+  },
+  {
+    "id": "esmfold",
+    "name": "ESMFold",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/facebookresearch/esm",
+    "install": "bioconda=None conda=None pip='fair-esm' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "expansionhunter",
+    "name": "ExpansionHunter",
+    "version": "5.0.0",
+    "container": "quay.io/biocontainers/expansionhunter:5.0.0--hc26b3af_5",
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "variant_annotation"
+    ],
+    "home": "https://github.com/Illumina/ExpansionHunter",
+    "install": "bioconda='expansionhunter' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "facets",
+    "name": "FACETS",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/mskcc/facets",
+    "install": "bioconda=None conda='bioconductor-facets' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "fastq_screen",
+    "name": "FastQ Screen",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "benchmarking"
+    ],
+    "home": "https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/",
+    "install": "bioconda='fastq-screen' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "fasttree",
+    "name": "FastTree",
+    "version": "2.2.0",
+    "container": "quay.io/biocontainers/fasttree:2.2.0--h7b50bb2_1",
+    "omics": [
+      "phylogenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "phylogenetic_analysis"
+    ],
+    "home": "http://www.microbesonline.org/fasttree/",
+    "install": "bioconda='fasttree' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "fgsea",
+    "name": "fgsea",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics",
+      "multiomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://bioconductor.org/packages/fgsea/",
+    "install": "bioconda=None conda='bioconductor-fgsea' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "filtlong",
+    "name": "Filtlong",
+    "version": "0.3.1",
+    "container": "quay.io/biocontainers/filtlong:0.3.1--h077b44d_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/rrwick/Filtlong",
+    "install": "bioconda='filtlong' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "finemap",
+    "name": "FINEMAP",
+    "version": "1.4.2",
+    "container": "quay.io/biocontainers/finemap:1.4.2--hb192632_1",
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "interpretation"
+    ],
+    "home": "http://www.christianbenner.com/",
+    "install": "bioconda='finemap' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "flair",
+    "name": "FLAIR",
+    "version": "3.0.1",
+    "container": "quay.io/biocontainers/flair:3.0.1--pyhdfd78af_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "quantification",
+      "variant_calling"
+    ],
+    "home": "https://github.com/BrooksLabUCSC/flair",
+    "install": "bioconda='flair' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "flashfry",
+    "name": "FlashFry",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "study_design"
+    ],
+    "home": null,
+    "install": "bioconda='flashfry' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "foldseek",
+    "name": "Foldseek",
+    "version": "11.b853a93",
+    "container": "quay.io/biocontainers/foldseek:11.b853a93--he833c27_0",
+    "omics": [
+      "structural_biology",
+      "proteomics"
+    ],
+    "stages": [
+      "structure_analysis",
+      "benchmarking"
+    ],
+    "home": "https://github.com/steineggerlab/foldseek",
+    "install": "bioconda='foldseek' conda=None pip=None cargo=None npm=None container='quay.io/biocontainers/foldseek' url=None"
+  },
+  {
+    "id": "fragpipe",
+    "name": "FragPipe",
+    "version": "24.0",
+    "container": "quay.io/biocontainers/fragpipe:24.0--hdfd78af_1-amd64",
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://fragpipe.nesvilab.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://fragpipe.nesvilab.org/'"
+  },
+  {
+    "id": "freebayes",
+    "name": "FreeBayes",
+    "version": "1.3.10",
+    "container": "quay.io/biocontainers/freebayes:1.3.10--h3752d28_1",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://github.com/freebayes/freebayes",
+    "install": "bioconda='freebayes' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gcta",
+    "name": "GCTA",
+    "version": "1.94.1",
+    "container": "quay.io/biocontainers/gcta:1.94.1--h9ee0642_0",
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://yanglab.westlake.edu.cn/software/gcta/",
+    "install": "bioconda='gcta' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gdc",
+    "name": "GDC",
+    "version": "2.0",
+    "container": "quay.io/biocontainers/gdc:2.0--h077b44d_6",
+    "omics": [
+      "clinical_genomics",
+      "multiomics",
+      "genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://gdc.cancer.gov/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://gdc.cancer.gov/access-data/gdc-data-transfer-tool'"
+  },
+  {
+    "id": "genomad",
+    "name": "geNomad",
+    "version": "1.13.0",
+    "container": "quay.io/biocontainers/genomad:1.13.0--pyhdfd78af_0",
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://github.com/apcamargo/genomad",
+    "install": "bioconda='genomad' conda=None pip='genomad' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "genomescope2",
+    "name": "GenomeScope 2.0",
+    "version": "2.1.0",
+    "container": "quay.io/biocontainers/genomescope2:2.1.0--py313r44hdfd78af_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "study_design",
+      "benchmarking"
+    ],
+    "home": "https://github.com/tbenavi1/genomescope2.0",
+    "install": "bioconda='genomescope2' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "genrich",
+    "name": "Genrich",
+    "version": "0.6.2",
+    "container": "quay.io/biocontainers/genrich:0.6.2--h118bc1c_1",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis"
+    ],
+    "home": "https://github.com/jsh58/Genrich",
+    "install": "bioconda='genrich' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "geo",
+    "name": "GEO",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics",
+      "single_cell",
+      "epigenomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.ncbi.nlm.nih.gov/geo/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ncbi.nlm.nih.gov/geo/info/download.html'"
+  },
+  {
+    "id": "ggplot2",
+    "name": "ggplot2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://ggplot2.tidyverse.org/",
+    "install": "bioconda=None conda='r-ggplot2' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "giotto-tools",
+    "name": "Giotto",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "visualization"
+    ],
+    "home": "https://github.com/drieslab/Giotto",
+    "install": "bioconda=None conda='r-giotto' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "glimpse",
+    "name": "GLIMPSE",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "gwas_analysis"
+    ],
+    "home": "https://github.com/odelaneau/GLIMPSE",
+    "install": "bioconda='glimpse-bio' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gnina",
+    "name": "Gnina",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology",
+      "pharmacogenomics"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/gnina/gnina",
+    "install": "bioconda='gnina' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gnomad",
+    "name": "gnomAD",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://gnomad.broadinstitute.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://gnomad.broadinstitute.org/downloads'"
+  },
+  {
+    "id": "go",
+    "name": "Gene Ontology",
+    "version": "1.11.3",
+    "container": "quay.io/biocontainers/go:1.11.3",
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "data_resource",
+      "functional_analysis"
+    ],
+    "home": "https://geneontology.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://geneontology.org/docs/download-ontology/'"
+  },
+  {
+    "id": "gprofiler",
+    "name": "g:Profiler",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "interpretation",
+      "visualization"
+    ],
+    "home": "https://biit.cs.ut.ee/gprofiler/",
+    "install": "bioconda=None conda='r-gprofiler2' pip='gprofiler-official' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gromacs",
+    "name": "GROMACS",
+    "version": "4.6.5",
+    "container": "quay.io/biocontainers/gromacs:4.6.5--0",
+    "omics": [
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://www.gromacs.org/",
+    "install": "bioconda='gromacs' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gsea",
+    "name": "GSEA",
+    "version": "4.3.2",
+    "container": "quay.io/biocontainers/gsea:4.3.2--hdfd78af_0",
+    "omics": [
+      "transcriptomics",
+      "multiomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "statistical_testing",
+      "visualization"
+    ],
+    "home": "https://www.gsea-msigdb.org/gsea/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.gsea-msigdb.org/gsea/downloads.jsp'"
+  },
+  {
+    "id": "gtdb",
+    "name": "GTDB",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation"
+    ],
+    "home": "https://gtdb.ecogenomic.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://gtdb.ecogenomic.org/downloads'"
+  },
+  {
+    "id": "gtdb-tk",
+    "name": "GTDB-Tk",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "variant_annotation"
+    ],
+    "home": "https://github.com/Ecogenomics/GTDBTk",
+    "install": "bioconda='gtdbtk' conda=None pip='gtdbtk' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "gtex",
+    "name": "GTEx",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics",
+      "population_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "data_resource",
+      "gwas_analysis"
+    ],
+    "home": "https://gtexportal.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://gtexportal.org/home/downloads/adult-gtex'"
+  },
+  {
+    "id": "harmony",
+    "name": "Harmony",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "multiomics"
+    ],
+    "stages": [
+      "integration"
+    ],
+    "home": "https://github.com/immunogenomics/harmony",
+    "install": "bioconda=None conda='r-harmony' pip='harmonypy' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "hca",
+    "name": "Human Cell Atlas",
+    "version": "6.3.0",
+    "container": "quay.io/biocontainers/hca:6.3.0--py_0",
+    "omics": [
+      "single_cell",
+      "spatial",
+      "transcriptomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.humancellatlas.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://data.humancellatlas.org/'"
+  },
+  {
+    "id": "hicexplorer",
+    "name": "HiCExplorer",
+    "version": "4.0.0",
+    "container": "quay.io/biocontainers/hicexplorer:4.0.0--py312hfffc319_0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "visualization"
+    ],
+    "home": "https://hicexplorer.readthedocs.io/",
+    "install": "bioconda='hicexplorer' conda=None pip='hicexplorer' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "hlahd",
+    "name": "HLA-HD",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "interpretation"
+    ],
+    "home": "https://www.genome.med.kyoto-u.ac.jp/HLA-HD/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.genome.med.kyoto-u.ac.jp/HLA-HD/'"
+  },
+  {
+    "id": "homer",
+    "name": "HOMER",
+    "version": "5.1",
+    "container": "quay.io/biocontainers/homer:5.1--pl5321hc52dbad_1",
+    "omics": [
+      "epigenomics",
+      "genomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "functional_analysis"
+    ],
+    "home": "http://homer.ucsd.edu/homer/",
+    "install": "bioconda='homer' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "htseq",
+    "name": "HTSeq",
+    "version": "2.1.2",
+    "container": "quay.io/biocontainers/htseq:2.1.2--py311h0e292b2_3",
+    "omics": [
+      "transcriptomics",
+      "genomics"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://htseq.readthedocs.io/",
+    "install": "bioconda='htseq' conda=None pip='htseq' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "humann",
+    "name": "HUMAnN",
+    "version": "3.9",
+    "container": "quay.io/biocontainers/humann:3.9--py312hdfd78af_2",
+    "omics": [
+      "metagenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "quantification"
+    ],
+    "home": "https://github.com/biobakery/humann",
+    "install": "bioconda='humann' conda=None pip='humann' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "hyphy",
+    "name": "HyPhy",
+    "version": "2.5.104",
+    "container": "quay.io/biocontainers/hyphy:2.5.104--h526e2cb_0",
+    "omics": [
+      "phylogenomics"
+    ],
+    "stages": [
+      "phylogenetic_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://www.hyphy.org/",
+    "install": "bioconda='hyphy' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ichorcna",
+    "name": "ichorCNA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/broadinstitute/ichorCNA",
+    "install": "bioconda=None conda='bioconductor-ichorcna' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "iclusterplus",
+    "name": "iClusterPlus",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "ml_modeling"
+    ],
+    "home": "https://bioconductor.org/packages/iClusterPlus/",
+    "install": "bioconda=None conda='bioconductor-iclusterplus' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "igraph",
+    "name": "igraph",
+    "version": null,
+    "container": null,
+    "omics": [
+      "systems_biology",
+      "multiomics"
+    ],
+    "stages": [
+      "network_analysis",
+      "visualization"
+    ],
+    "home": "https://igraph.org/",
+    "install": "bioconda=None conda='r-igraph' pip='igraph' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "igv",
+    "name": "IGV",
+    "version": "2.19.9",
+    "container": "quay.io/biocontainers/igv:2.19.9--hdfd78af_0",
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "epigenomics"
+    ],
+    "stages": [
+      "visualization",
+      "qc_preprocessing"
+    ],
+    "home": "https://igv.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://igv.org/doc/desktop/'"
+  },
+  {
+    "id": "immcantation",
+    "name": "Immcantation",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "phylogenetic_analysis",
+      "integration"
+    ],
+    "home": "https://immcantation.readthedocs.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://immcantation.readthedocs.io/'"
+  },
+  {
+    "id": "immunarch",
+    "name": "immunarch",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "statistical_testing",
+      "visualization"
+    ],
+    "home": "https://immunarch.com/",
+    "install": "bioconda=None conda='r-immunarch' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "immunedeconv",
+    "name": "immunedeconv",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "integration",
+      "interpretation",
+      "statistical_testing"
+    ],
+    "home": "https://github.com/omnideconv/immunedeconv",
+    "install": "bioconda=None conda='r-immunedeconv' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "infercnv",
+    "name": "inferCNV",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis",
+      "singlecell_analysis"
+    ],
+    "home": "https://github.com/broadinstitute/inferCNV",
+    "install": "bioconda=None conda='bioconductor-infercnv' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "intervar",
+    "name": "InterVar",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://github.com/WGLab/InterVar",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "isoquant",
+    "name": "IsoQuant",
+    "version": "4.2.0",
+    "container": "quay.io/biocontainers/isoquant:4.2.0--pyh106432d_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://github.com/ablab/IsoQuant",
+    "install": "bioconda='isoquant' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "jacks",
+    "name": "JACKS",
+    "version": null,
+    "container": null,
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "differential_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/felicityallen/JACKS",
+    "install": "bioconda=None conda=None pip='jacks' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "juicer",
+    "name": "Juicer",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "epigenomic_analysis"
+    ],
+    "home": "https://github.com/aidenlab/juicer",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/aidenlab/juicer/wiki/Installation'"
+  },
+  {
+    "id": "jupyter",
+    "name": "Jupyter",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reporting",
+      "visualization",
+      "reproducibility"
+    ],
+    "home": "https://jupyter.org/",
+    "install": "bioconda=None conda='jupyterlab' pip='jupyter' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "kallisto",
+    "name": "kallisto",
+    "version": "0.52.0",
+    "container": "quay.io/biocontainers/kallisto:0.52.0--hd638d68_1",
+    "omics": [
+      "transcriptomics",
+      "single_cell"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://pachterlab.github.io/kallisto/",
+    "install": "bioconda='kallisto' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "kb-python",
+    "name": "kb-python",
+    "version": "0.31.0",
+    "container": "quay.io/biocontainers/kb-python:0.31.0--pyh106432d_0",
+    "omics": [
+      "single_cell",
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://github.com/pachterlab/kb_python",
+    "install": "bioconda='kb-python' conda=None pip='kb-python' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "kegg",
+    "name": "KEGG",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "systems_biology"
+    ],
+    "stages": [
+      "data_resource",
+      "functional_analysis"
+    ],
+    "home": "https://www.kegg.jp/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.kegg.jp/kegg/download/'"
+  },
+  {
+    "id": "kmc",
+    "name": "KMC",
+    "version": "3.2.4",
+    "container": "quay.io/biocontainers/kmc:3.2.4--h5814d7d_6",
+    "omics": [
+      "genomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "benchmarking"
+    ],
+    "home": "https://github.com/refresh-bio/KMC",
+    "install": "bioconda='kmc' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "kneaddata",
+    "name": "KneadData",
+    "version": "0.12.4",
+    "container": "quay.io/biocontainers/kneaddata:0.12.4--pyhdfd78af_0",
+    "omics": [
+      "metagenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/biobakery/kneaddata",
+    "install": "bioconda='kneaddata' conda=None pip='kneaddata' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "kofamscan",
+    "name": "KofamScan",
+    "version": "1.0.0",
+    "container": "quay.io/biocontainers/kofamscan:1.0.0--0",
+    "omics": [
+      "metagenomics",
+      "genomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "variant_annotation"
+    ],
+    "home": "https://github.com/takaram/kofam_scan",
+    "install": "bioconda='kofamscan' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ldpred2",
+    "name": "LDpred2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/privefl/bigsnpr",
+    "install": "bioconda=None conda='r-bigsnpr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ldsc",
+    "name": "LDSC",
+    "version": "1.0.1",
+    "container": "quay.io/biocontainers/ldsc:1.0.1--py_0",
+    "omics": [
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://github.com/bulik/ldsc",
+    "install": "bioconda='ldsc' conda=None pip='ldsc' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "leafcutter",
+    "name": "LeafCutter",
+    "version": "2.0.3",
+    "container": "quay.io/biocontainers/leafcutter:2.0.3--pyhd8ed1ab_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "differential_analysis"
+    ],
+    "home": "https://github.com/davidaknowles/leafcutter",
+    "install": "bioconda='leafcutter' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "lefse",
+    "name": "LEfSe",
+    "version": "1.0.7",
+    "container": "quay.io/biocontainers/lefse:1.0.7--1",
+    "omics": [
+      "microbiomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "microbiome_analysis"
+    ],
+    "home": "https://github.com/SegataLab/lefse",
+    "install": "bioconda='lefse' conda=None pip='lefse' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "lifelines",
+    "name": "lifelines",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "ml_modeling",
+      "statistical_testing",
+      "visualization"
+    ],
+    "home": "https://lifelines.readthedocs.io/",
+    "install": "bioconda=None conda='lifelines' pip='lifelines' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "lightgbm",
+    "name": "LightGBM",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "ml_modeling",
+      "benchmarking"
+    ],
+    "home": "https://lightgbm.readthedocs.io/",
+    "install": "bioconda=None conda='lightgbm' pip='lightgbm' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "limma",
+    "name": "limma",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics",
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://bioconductor.org/packages/limma/",
+    "install": "bioconda=None conda='bioconductor-limma' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "links",
+    "name": "LINKS",
+    "version": "2.0.1",
+    "container": "quay.io/biocontainers/links:2.0.1--hd63eeec_8",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/warrenlr/LINKS",
+    "install": "bioconda='links' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "lipidr",
+    "name": "lipidr",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics",
+      "lipidomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "differential_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/lipidr/",
+    "install": "bioconda=None conda='bioconductor-lipidr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "lumpy",
+    "name": "LUMPY",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/arq5x/lumpy-sv",
+    "install": "bioconda='lumpy-sv' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "maaslin2",
+    "name": "MaAsLin 2",
+    "version": "0.99.1",
+    "container": "quay.io/biocontainers/maaslin2:0.99.1--r351_0",
+    "omics": [
+      "microbiomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "differential_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://huttenhower.sph.harvard.edu/maaslin/",
+    "install": "bioconda=None conda='r-maaslin2' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mageck-vispr",
+    "name": "MAGeCK-VISPR",
+    "version": "0.5.2",
+    "container": "quay.io/biocontainers/mageck-vispr:0.5.2--py35_0",
+    "omics": [
+      "crispr_screens"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "reporting"
+    ],
+    "home": "https://bitbucket.org/liulab/mageck-vispr",
+    "install": "bioconda='mageck-vispr' conda=None pip='mageck-vispr' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "magma",
+    "name": "MAGMA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://cncr.nl/research/magma/",
+    "install": "bioconda='magma' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mamba",
+    "name": "Mamba",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "data_acquisition"
+    ],
+    "home": "https://mamba.readthedocs.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html'"
+  },
+  {
+    "id": "manta",
+    "name": "Manta",
+    "version": "1.6.0",
+    "container": "quay.io/biocontainers/manta:1.6.0--py27h9948957_6",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/Illumina/manta",
+    "install": "bioconda='manta' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "matchms",
+    "name": "matchms",
+    "version": "0.33.1",
+    "container": "quay.io/biocontainers/matchms:0.33.1--pyhdfd78af_1",
+    "omics": [
+      "metabolomics",
+      "proteomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://matchms.readthedocs.io/",
+    "install": "bioconda='matchms' conda=None pip='matchms' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "matplotlib",
+    "name": "Matplotlib",
+    "version": "3.1.2",
+    "container": "quay.io/biocontainers/matplotlib:3.1.2--2",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://matplotlib.org/",
+    "install": "bioconda=None conda='matplotlib' pip='matplotlib' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "maxbin2",
+    "name": "MaxBin 2.0",
+    "version": "2.2.7",
+    "container": "quay.io/biocontainers/maxbin2:2.2.7--h503566f_8",
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis"
+    ],
+    "home": "https://sourceforge.net/projects/maxbin2/",
+    "install": "bioconda='maxbin2' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "maxquant",
+    "name": "MaxQuant",
+    "version": "1.6.2.10",
+    "container": "quay.io/biocontainers/maxquant:1.6.2.10--0",
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://www.maxquant.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.maxquant.org/downloads/'"
+  },
+  {
+    "id": "medaka",
+    "name": "Medaka",
+    "version": "2.3.0",
+    "container": "quay.io/biocontainers/medaka:2.3.0--py312h3050eb1_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/nanoporetech/medaka",
+    "install": "bioconda='medaka' conda=None pip='medaka' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "merqury",
+    "name": "Merqury",
+    "version": "1.4.1",
+    "container": "quay.io/biocontainers/merqury:1.4.1--hdfd78af_1",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "benchmarking"
+    ],
+    "home": "https://github.com/marbl/merqury",
+    "install": "bioconda='merqury' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "metaboanalyst",
+    "name": "MetaboAnalyst",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "statistical_testing",
+      "functional_analysis",
+      "visualization"
+    ],
+    "home": "https://www.metaboanalyst.ca/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.metaboanalyst.ca/'"
+  },
+  {
+    "id": "metabolights",
+    "name": "MetaboLights",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.ebi.ac.uk/metabolights/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ebi.ac.uk/metabolights/'"
+  },
+  {
+    "id": "metfrag",
+    "name": "MetFrag",
+    "version": "2.4.5",
+    "container": "quay.io/biocontainers/metfrag:2.4.5--hdfd78af_6",
+    "omics": [
+      "metabolomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/ipb-halle/MetFragRelaunched",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/ipb-halle/MetFragRelaunched/releases'"
+  },
+  {
+    "id": "mgnify",
+    "name": "MGnify",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "data_resource",
+      "microbiome_analysis"
+    ],
+    "home": "https://www.ebi.ac.uk/metagenomics/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ebi.ac.uk/metagenomics/'"
+  },
+  {
+    "id": "mhcflurry",
+    "name": "MHCflurry",
+    "version": "2.3.30",
+    "container": "quay.io/biocontainers/mhcflurry:2.3.30--pyhdfd78af_0",
+    "omics": [
+      "immunomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/openvax/mhcflurry",
+    "install": "bioconda=None conda=None pip='mhcflurry' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "minfi",
+    "name": "minfi",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "epigenomic_analysis",
+      "differential_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/minfi/",
+    "install": "bioconda=None conda='bioconductor-minfi' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "minigraph-cactus",
+    "name": "Minigraph-Cactus",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "integration"
+    ],
+    "home": "https://github.com/ComparativeGenomicsToolkit/cactus",
+    "install": "bioconda='minigraph-cactus' conda=None pip=None cargo=None npm=None container='quay.io/comparative-genomics-toolkit/cactus' url=None"
+  },
+  {
+    "id": "mixcr",
+    "name": "MiXCR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics"
+    ],
+    "stages": [
+      "quantification",
+      "singlecell_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://github.com/milaboratory/mixcr",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/milaboratory/mixcr/releases'"
+  },
+  {
+    "id": "mixomics",
+    "name": "mixOmics",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://github.com/mixOmicsTeam/mixOmics",
+    "install": "bioconda=None conda='bioconductor-mixomics' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mlst",
+    "name": "MLST",
+    "version": "2.35.0",
+    "container": "quay.io/biocontainers/mlst:2.35.0--hdfd78af_1",
+    "omics": [
+      "microbiomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/tseemann/mlst",
+    "install": "bioconda='mlst' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mob-suite",
+    "name": "MOB-suite",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics",
+      "genomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://github.com/phac-nml/mob-suite",
+    "install": "bioconda='mob-suite' conda=None pip='mob-suite' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mofa2",
+    "name": "MOFA2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/MOFA2/",
+    "install": "bioconda=None conda='bioconductor-mofa2' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mofaplus",
+    "name": "MOFA+",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://github.com/bioFAM/MOFA2",
+    "install": "bioconda=None conda=None pip='mofapy2' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "monocle3",
+    "name": "Monocle 3",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "differential_analysis",
+      "visualization"
+    ],
+    "home": "https://cole-trapnell-lab.github.io/monocle3/",
+    "install": "bioconda=None conda='r-monocle3' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "msconvert",
+    "name": "msconvert / ProteoWizard",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "data_acquisition",
+      "proteomics_analysis",
+      "metabolomics_analysis"
+    ],
+    "home": "https://proteowizard.sourceforge.io/",
+    "install": "bioconda='proteowizard' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "msdial",
+    "name": "MS-DIAL",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics",
+      "lipidomics",
+      "proteomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "quantification",
+      "visualization"
+    ],
+    "home": null,
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://systemsomicslab.github.io/msdial/main.html'"
+  },
+  {
+    "id": "msfragger",
+    "name": "MSFragger",
+    "version": "4.4.1",
+    "container": "quay.io/biocontainers/msfragger:4.4.1--py311hdfd78af_0",
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "differential_analysis"
+    ],
+    "home": "https://msfragger.nesvilab.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://msfragger.nesvilab.org/'"
+  },
+  {
+    "id": "mustache",
+    "name": "Mustache",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "epigenomic_analysis",
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/ay-lab/mustache",
+    "install": "bioconda='mustache' conda=None pip='mustache' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mutect2",
+    "name": "Mutect2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://gatk.broadinstitute.org/hc/en-us/articles/360037593851-Mutect2",
+    "install": "bioconda='gatk4' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "mzmine3",
+    "name": "MZmine 3",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "quantification",
+      "visualization"
+    ],
+    "home": "https://mzmine.github.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://mzmine.github.io/download.html'"
+  },
+  {
+    "id": "nanofilt",
+    "name": "NanoFilt",
+    "version": "1.1.3",
+    "container": "quay.io/biocontainers/nanofilt:1.1.3--py35_0",
+    "omics": [
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/wdecoster/nanofilt",
+    "install": "bioconda='nanofilt' conda=None pip='nanofilt' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ncbi",
+    "name": "NCBI",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "metagenomics",
+      "multiomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.ncbi.nlm.nih.gov/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ncbi.nlm.nih.gov/home/download/'"
+  },
+  {
+    "id": "netmhcpan",
+    "name": "NetMHCpan",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "ml_modeling",
+      "interpretation"
+    ],
+    "home": "https://services.healthtech.dtu.dk/service.php?NetMHCpan-4.1",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://services.healthtech.dtu.dk/service.php?NetMHCpan-4.1'"
+  },
+  {
+    "id": "networkx",
+    "name": "NetworkX",
+    "version": "1.11",
+    "container": "quay.io/biocontainers/networkx:1.11",
+    "omics": [
+      "systems_biology",
+      "multiomics"
+    ],
+    "stages": [
+      "network_analysis",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://networkx.org/",
+    "install": "bioconda=None conda=None pip='networkx' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "nextdenovo",
+    "name": "NextDenovo",
+    "version": "2.5.2",
+    "container": "quay.io/biocontainers/nextdenovo:2.5.2--py311hc29ee83_7",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/Nextomics/NextDenovo",
+    "install": "bioconda='nextdenovo' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "nextflow",
+    "name": "Nextflow",
+    "version": "26.10.7",
+    "container": "quay.io/biocontainers/nextflow:26.10.7--h2a3209d_0",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "workflow_orchestration",
+      "reproducibility"
+    ],
+    "home": "https://www.nextflow.io/",
+    "install": "bioconda='nextflow' conda=None pip=None cargo=None npm=None container=None url='https://www.nextflow.io/docs/latest/getstarted.html'"
+  },
+  {
+    "id": "nf-core",
+    "name": "nf-core",
+    "version": "4.2.2",
+    "container": "quay.io/biocontainers/nf-core:4.2.2--pyhdfd78af_1",
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics",
+      "epigenomics",
+      "proteomics"
+    ],
+    "stages": [
+      "workflow_orchestration",
+      "reproducibility",
+      "benchmarking"
+    ],
+    "home": "https://nf-co.re/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://nf-co.re/usage/installation'"
+  },
+  {
+    "id": "numbat",
+    "name": "Numbat",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis",
+      "singlecell_analysis"
+    ],
+    "home": "https://github.com/kharchenkolab/numbat",
+    "install": "bioconda=None conda='r-numbat' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "oarfish",
+    "name": "Oarfish",
+    "version": "0.13.0",
+    "container": "quay.io/biocontainers/oarfish:0.13.0--hd727d2a_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://github.com/COMBINE-lab/oarfish",
+    "install": "bioconda='oarfish' conda=None pip=None cargo='oarfish' npm=None container=None url=None"
+  },
+  {
+    "id": "odgi",
+    "name": "ODGI",
+    "version": "0.9.4",
+    "container": "quay.io/biocontainers/odgi:0.9.4--h077b44d_0",
+    "omics": [
+      "genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "visualization"
+    ],
+    "home": "https://github.com/pangenome/odgi",
+    "install": "bioconda='odgi' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "openmm",
+    "name": "OpenMM",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://openmm.org/",
+    "install": "bioconda=None conda='openmm' pip='openmm' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "openms",
+    "name": "OpenMS",
+    "version": "3.6.0",
+    "container": "quay.io/biocontainers/openms:3.6.0--hc52dbad_0",
+    "omics": [
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "metabolomics_analysis",
+      "quantification"
+    ],
+    "home": "https://www.openms.org/",
+    "install": "bioconda='openms' conda=None pip=None cargo=None npm=None container='quay.io/biocontainers/openms' url=None"
+  },
+  {
+    "id": "optitype",
+    "name": "OptiType",
+    "version": "1.5.0",
+    "container": "quay.io/biocontainers/optitype:1.5.0--pyhdfd78af_1",
+    "omics": [
+      "immunomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://github.com/FRED-2/OptiType",
+    "install": "bioconda='optitype' conda=None pip='optitype' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pairtools",
+    "name": "pairtools",
+    "version": "1.1.3",
+    "container": "quay.io/biocontainers/pairtools:1.1.3--py310h4e61836_0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "qc_preprocessing",
+      "epigenomic_analysis"
+    ],
+    "home": "https://pairtools.readthedocs.io/",
+    "install": "bioconda='pairtools' conda=None pip='pairtools' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "panaroo",
+    "name": "Panaroo",
+    "version": "1.8.1",
+    "container": "quay.io/biocontainers/panaroo:1.8.1--pyhdfd78af_0",
+    "omics": [
+      "phylogenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "integration",
+      "phylogenetic_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://github.com/gtonkinhill/panaroo",
+    "install": "bioconda='panaroo' conda=None pip='panaroo' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pdb",
+    "name": "PDB",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology",
+      "proteomics"
+    ],
+    "stages": [
+      "data_resource",
+      "structure_analysis"
+    ],
+    "home": "https://www.rcsb.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.rcsb.org/docs/programmatic-access/file-download-services'"
+  },
+  {
+    "id": "peptideshaker",
+    "name": "PeptideShaker",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "statistical_testing",
+      "reporting"
+    ],
+    "home": "https://compomics.github.io/projects/peptide-shaker.html",
+    "install": "bioconda='peptideshaker' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "percolator",
+    "name": "Percolator",
+    "version": "3.9.1",
+    "container": "quay.io/biocontainers/percolator:3.9.1--ha987a51_0",
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://github.com/percolator/percolator",
+    "install": "bioconda='percolator' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pggb",
+    "name": "PGGb",
+    "version": "0.7.4",
+    "container": "quay.io/biocontainers/pggb:0.7.4--h9ee0642_0",
+    "omics": [
+      "genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "integration"
+    ],
+    "home": "https://github.com/pangenome/pggb",
+    "install": "bioconda='pggb' conda=None pip=None cargo=None npm=None container='quay.io/biocontainers/pggb' url=None"
+  },
+  {
+    "id": "phantompeakqualtools",
+    "name": "Phantom Peak Qualtools",
+    "version": "1.2",
+    "container": "quay.io/biocontainers/phantompeakqualtools:1.2--0",
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "benchmarking"
+    ],
+    "home": "https://github.com/kundajelab/phantompeakqualtools",
+    "install": "bioconda='phantompeakqualtools' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pharmcat",
+    "name": "PharmCAT",
+    "version": null,
+    "container": null,
+    "omics": [
+      "pharmacogenomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation",
+      "reporting"
+    ],
+    "home": "https://pharmcat.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://pharmcat.org/'"
+  },
+  {
+    "id": "pharmgkb",
+    "name": "PharmGKB",
+    "version": null,
+    "container": null,
+    "omics": [
+      "pharmacogenomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "data_resource",
+      "interpretation"
+    ],
+    "home": "https://www.pharmgkb.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.pharmgkb.org/downloads'"
+  },
+  {
+    "id": "pheatmap",
+    "name": "pheatmap",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "visualization"
+    ],
+    "home": "https://cran.r-project.org/package=pheatmap",
+    "install": "bioconda=None conda='r-pheatmap' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "phyloseq",
+    "name": "phyloseq",
+    "version": null,
+    "container": null,
+    "omics": [
+      "microbiomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "statistical_testing",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/phyloseq/",
+    "install": "bioconda=None conda='bioconductor-phyloseq' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "picrust2",
+    "name": "PICRUSt2",
+    "version": "2.6.4",
+    "container": "quay.io/biocontainers/picrust2:2.6.4--pyhdfd78af_0",
+    "omics": [
+      "microbiomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "microbiome_analysis"
+    ],
+    "home": "https://github.com/picrust/picrust2",
+    "install": "bioconda='picrust2' conda=None pip='picrust2' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pilon",
+    "name": "Pilon",
+    "version": "1.20",
+    "container": "quay.io/biocontainers/pilon:1.20--py35_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/broadinstitute/pilon",
+    "install": "bioconda='pilon' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pixi",
+    "name": "Pixi",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "workflow_orchestration"
+    ],
+    "home": "https://pixi.sh/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://pixi.sh/latest/installation/'"
+  },
+  {
+    "id": "plink",
+    "name": "PLINK 1.9",
+    "version": "1.90",
+    "container": "quay.io/biocontainers/plink:1.90--hb500b64_0",
+    "omics": [
+      "population_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "qc_preprocessing",
+      "data_acquisition"
+    ],
+    "home": "https://www.cog-genomics.org/plink/",
+    "install": "bioconda='plink' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "plotly",
+    "name": "Plotly",
+    "version": "3.1.1",
+    "container": "quay.io/biocontainers/plotly:3.1.1",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://plotly.com/",
+    "install": "bioconda=None conda='r-plotly' pip='plotly' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "porechop",
+    "name": "Porechop",
+    "version": "0.2.4",
+    "container": "quay.io/biocontainers/porechop:0.2.4--py311he264feb_9",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/rrwick/Porechop",
+    "install": "bioconda='porechop' conda=None pip='porechop' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pride",
+    "name": "PRIDE",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "data_resource",
+      "data_acquisition"
+    ],
+    "home": "https://www.ebi.ac.uk/pride/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.ebi.ac.uk/pride/archive/'"
+  },
+  {
+    "id": "prsice2",
+    "name": "PRSice-2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://www.prsice.info/",
+    "install": "bioconda='prsice' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "purecn",
+    "name": "PureCN",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/PureCN/",
+    "install": "bioconda=None conda='bioconductor-purecn' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pvacseq",
+    "name": "pVACseq",
+    "version": "4.0.9",
+    "container": "quay.io/biocontainers/pvacseq:4.0.9--py36_0",
+    "omics": [
+      "immunomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/griffithlab/pVACtools",
+    "install": "bioconda='pvactools' conda=None pip='pvactools' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pycoqc",
+    "name": "pycoQC",
+    "version": "2.2.3",
+    "container": "quay.io/biocontainers/pycoqc:2.2.3--py_1",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "reporting"
+    ],
+    "home": "https://github.com/a-slide/pycoQC",
+    "install": "bioconda='pycoqc' conda=None pip='pycoqc' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pymol",
+    "name": "PyMOL",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "visualization"
+    ],
+    "home": "https://pymol.org/",
+    "install": "bioconda=None conda='pymol-open-source' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pyopenms",
+    "name": "pyOpenMS",
+    "version": "3.6.0",
+    "container": "quay.io/biocontainers/pyopenms:3.6.0--py311hbf5b9ba_0",
+    "omics": [
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "metabolomics_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://pyopenms.readthedocs.io/",
+    "install": "bioconda='pyopenms' conda=None pip='pyopenms' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pypgx",
+    "name": "PyPGx",
+    "version": "0.28.0",
+    "container": "quay.io/biocontainers/pypgx:0.28.0--pyh106432d_0",
+    "omics": [
+      "pharmacogenomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation",
+      "reporting"
+    ],
+    "home": "https://github.com/sbslee/pypgx",
+    "install": "bioconda=None conda=None pip='pypgx' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "pyrosetta",
+    "name": "PyRosetta",
+    "version": null,
+    "container": null,
+    "omics": [
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://www.pyrosetta.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.pyrosetta.org/downloads'"
+  },
+  {
+    "id": "pyteomics",
+    "name": "Pyteomics",
+    "version": "4.7.5",
+    "container": "quay.io/biocontainers/pyteomics:4.7.5--pyh7e72e81_0",
+    "omics": [
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "data_acquisition",
+      "proteomics_analysis"
+    ],
+    "home": "https://pyteomics.readthedocs.io/",
+    "install": "bioconda='pyteomics' conda=None pip='pyteomics' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "qiime2",
+    "name": "QIIME 2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "microbiomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "qc_preprocessing",
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://qiime2.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://qiime2.org/'"
+  },
+  {
+    "id": "quarto",
+    "name": "Quarto",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reporting",
+      "reproducibility",
+      "visualization"
+    ],
+    "home": "https://quarto.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://quarto.org/docs/get-started/'"
+  },
+  {
+    "id": "racon",
+    "name": "Racon",
+    "version": "1.5.0",
+    "container": "quay.io/biocontainers/racon:1.5.0--h077b44d_8",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/lbcb-sci/racon",
+    "install": "bioconda='racon' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ragtag",
+    "name": "RagTag",
+    "version": "2.1.1",
+    "container": "quay.io/biocontainers/ragtag:2.1.1--pyhdfd78af_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/malonge/RagTag",
+    "install": "bioconda='ragtag' conda=None pip='ragtag' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rasusa",
+    "name": "Rasusa",
+    "version": "5.1.1",
+    "container": "quay.io/biocontainers/rasusa:5.1.1--hfa8f182_0",
+    "omics": [
+      "genomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "data_acquisition"
+    ],
+    "home": "https://github.com/mbhall88/rasusa",
+    "install": "bioconda='rasusa' conda=None pip=None cargo='rasusa' npm=None container=None url=None"
+  },
+  {
+    "id": "raven",
+    "name": "Raven",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/lbcb-sci/raven",
+    "install": "bioconda='raven-assembler' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "raxml-ng",
+    "name": "RAxML-NG",
+    "version": "2.0.4",
+    "container": "quay.io/biocontainers/raxml-ng:2.0.4--h870a6a7_0",
+    "omics": [
+      "phylogenomics"
+    ],
+    "stages": [
+      "phylogenetic_analysis"
+    ],
+    "home": "https://github.com/amkozlov/raxml-ng",
+    "install": "bioconda='raxml-ng' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rdkit",
+    "name": "RDKit",
+    "version": "2020.03.4",
+    "container": "quay.io/biocontainers/rdkit:2020.03.4--2",
+    "omics": [
+      "pharmacogenomics",
+      "metabolomics",
+      "structural_biology"
+    ],
+    "stages": [
+      "structure_analysis",
+      "ml_modeling",
+      "data_acquisition"
+    ],
+    "home": "https://www.rdkit.org/",
+    "install": "bioconda=None conda='rdkit' pip='rdkit' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "reactome",
+    "name": "Reactome",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "systems_biology"
+    ],
+    "stages": [
+      "data_resource",
+      "functional_analysis"
+    ],
+    "home": "https://reactome.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://reactome.org/download-data'"
+  },
+  {
+    "id": "reactomepa",
+    "name": "ReactomePA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "systems_biology"
+    ],
+    "stages": [
+      "functional_analysis",
+      "network_analysis",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/ReactomePA/",
+    "install": "bioconda=None conda='bioconductor-reactomepa' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "reditools",
+    "name": "REDItools",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epitranscriptomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "variant_annotation"
+    ],
+    "home": "https://github.com/BioinfoUNIBA/REDItools",
+    "install": "bioconda='reditools' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "refseq",
+    "name": "RefSeq",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "transcriptomics",
+      "proteomics"
+    ],
+    "stages": [
+      "data_resource",
+      "variant_annotation"
+    ],
+    "home": "https://www.ncbi.nlm.nih.gov/refseq/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://ftp.ncbi.nlm.nih.gov/refseq/'"
+  },
+  {
+    "id": "regenie",
+    "name": "Regenie",
+    "version": "4.1.3.1",
+    "container": "quay.io/biocontainers/regenie:4.1.3.1--h9a87a4f_0",
+    "omics": [
+      "population_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "gwas_analysis"
+    ],
+    "home": "https://github.com/rgcgithub/regenie",
+    "install": "bioconda='regenie' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rgi",
+    "name": "RGI",
+    "version": "6.0.8",
+    "container": "quay.io/biocontainers/rgi:6.0.8--pyh05cac1d_0",
+    "omics": [
+      "metagenomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "functional_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/arpcard/rgi",
+    "install": "bioconda='rgi' conda=None pip='rgi' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rmats",
+    "name": "rMATS",
+    "version": "4.4.0",
+    "container": "quay.io/biocontainers/rmats:4.4.0--py312h34de56a_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "differential_analysis"
+    ],
+    "home": "https://github.com/Xinglab/rmats-turbo",
+    "install": "bioconda='rmats' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "roary",
+    "name": "Roary",
+    "version": "3.13.0",
+    "container": "quay.io/biocontainers/roary:3.13.0--pl5321hcbfc158_2",
+    "omics": [
+      "phylogenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "integration",
+      "phylogenetic_analysis"
+    ],
+    "home": "https://sanger-pathogens.github.io/Roary/",
+    "install": "bioconda='roary' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rrblup",
+    "name": "rrBLUP",
+    "version": null,
+    "container": null,
+    "omics": [
+      "agricultural_genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://cran.r-project.org/package=rrBLUP",
+    "install": "bioconda=None conda='r-rrblup' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "rsem",
+    "name": "RSEM",
+    "version": "1.3.3",
+    "container": "quay.io/biocontainers/rsem:1.3.3--pl5321h077b44d_12",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification"
+    ],
+    "home": "https://deweylab.github.io/RSEM/",
+    "install": "bioconda='rsem' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "salsa",
+    "name": "SALSA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/marbl/SALSA",
+    "install": "bioconda='salsa' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scater",
+    "name": "scater",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "singlecell_analysis",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/scater/",
+    "install": "bioconda=None conda='bioconductor-scater' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scdblfinder",
+    "name": "scDblFinder",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "multiomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "singlecell_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/scDblFinder/",
+    "install": "bioconda=None conda='bioconductor-scdblfinder' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scikit-learn",
+    "name": "scikit-learn",
+    "version": "0.19.2",
+    "container": "quay.io/biocontainers/scikit-learn:0.19.2",
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics",
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "ml_modeling",
+      "statistical_testing",
+      "benchmarking"
+    ],
+    "home": "https://scikit-learn.org/",
+    "install": "bioconda=None conda='scikit-learn' pip='scikit-learn' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scirpy",
+    "name": "scirpy",
+    "version": "0.26.1",
+    "container": "quay.io/biocontainers/scirpy:0.26.1--pyhdfd78af_0",
+    "omics": [
+      "immunomics",
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "network_analysis",
+      "integration"
+    ],
+    "home": "https://scirpy.scverse.org/",
+    "install": "bioconda=None conda=None pip='scirpy' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scran",
+    "name": "scran",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "differential_analysis",
+      "statistical_testing"
+    ],
+    "home": "https://bioconductor.org/packages/scran/",
+    "install": "bioconda=None conda='bioconductor-scran' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "screpertoire",
+    "name": "scRepertoire",
+    "version": null,
+    "container": null,
+    "omics": [
+      "immunomics",
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "integration",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/scRepertoire/",
+    "install": "bioconda=None conda='bioconductor-screpertoire' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scrublet",
+    "name": "Scrublet",
+    "version": "0.2.1",
+    "container": "quay.io/biocontainers/scrublet:0.2.1--py_0",
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/swolock/scrublet",
+    "install": "bioconda=None conda=None pip='scrublet' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scvelo",
+    "name": "scVelo",
+    "version": "0.1.24",
+    "container": "quay.io/biocontainers/scvelo:0.1.24--py_0",
+    "omics": [
+      "single_cell",
+      "transcriptomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "ml_modeling",
+      "visualization"
+    ],
+    "home": "https://scvelo.readthedocs.io/",
+    "install": "bioconda=None conda=None pip='scvelo' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "scvi-tools",
+    "name": "scvi-tools",
+    "version": "0.14.5",
+    "container": "quay.io/biocontainers/scvi-tools:0.14.5--pyhdfd78af_1",
+    "omics": [
+      "single_cell",
+      "spatial",
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "ml_modeling",
+      "differential_analysis"
+    ],
+    "home": "https://scvi-tools.org/",
+    "install": "bioconda='scvi-tools' conda=None pip='scvi-tools' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "seaborn",
+    "name": "seaborn",
+    "version": "0.13.2",
+    "container": "quay.io/biocontainers/seaborn:0.13.2",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "visualization",
+      "statistical_testing"
+    ],
+    "home": "https://seaborn.pydata.org/",
+    "install": "bioconda=None conda='seaborn' pip='seaborn' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "searchgui",
+    "name": "SearchGUI",
+    "version": "4.3.15",
+    "container": "quay.io/biocontainers/searchgui:4.3.15--hdfd78af_0",
+    "omics": [
+      "proteomics"
+    ],
+    "stages": [
+      "proteomics_analysis"
+    ],
+    "home": "https://compomics.github.io/projects/searchgui.html",
+    "install": "bioconda='searchgui' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "semibin2",
+    "name": "SemiBin2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/BigDataBiology/SemiBin",
+    "install": "bioconda='semibin' conda=None pip='semibin' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sequenza",
+    "name": "Sequenza",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/sequenza/",
+    "install": "bioconda=None conda='bioconductor-sequenza' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sesame",
+    "name": "SeSAMe",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epigenomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "epigenomic_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/sesame/",
+    "install": "bioconda=None conda='bioconductor-sesame' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "seurat",
+    "name": "Seurat",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "spatial",
+      "transcriptomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "integration",
+      "differential_analysis",
+      "visualization"
+    ],
+    "home": "https://satijalab.org/seurat/",
+    "install": "bioconda=None conda='r-seurat' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "shap",
+    "name": "SHAP",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "ml_modeling",
+      "interpretation",
+      "visualization"
+    ],
+    "home": "https://shap.readthedocs.io/",
+    "install": "bioconda=None conda='shap' pip='shap' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "shapeit5",
+    "name": "SHAPEIT5",
+    "version": "5.1.2",
+    "container": "quay.io/biocontainers/shapeit5:5.1.2--h2f8506a_1",
+    "omics": [
+      "population_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "qc_preprocessing",
+      "gwas_analysis"
+    ],
+    "home": "https://github.com/odelaneau/shapeit5",
+    "install": "bioconda='shapeit5' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "signac",
+    "name": "Signac",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "epigenomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "epigenomic_analysis",
+      "integration"
+    ],
+    "home": "https://stuartlab.org/signac/",
+    "install": "bioconda=None conda='r-signac' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "singler",
+    "name": "SingleR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "immunomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "interpretation"
+    ],
+    "home": "https://bioconductor.org/packages/SingleR/",
+    "install": "bioconda=None conda='bioconductor-singler' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "singularity",
+    "name": "Singularity / Apptainer",
+    "version": "2.3",
+    "container": "quay.io/biocontainers/singularity:2.3--0",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "reproducibility",
+      "workflow_orchestration"
+    ],
+    "home": "https://apptainer.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://apptainer.org/docs/admin/main/installation.html'"
+  },
+  {
+    "id": "sirius",
+    "name": "SIRIUS",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metabolomics"
+    ],
+    "stages": [
+      "metabolomics_analysis",
+      "interpretation"
+    ],
+    "home": "https://bio.informatik.uni-jena.de/software/sirius/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://bio.informatik.uni-jena.de/software/sirius/'"
+  },
+  {
+    "id": "skyline",
+    "name": "Skyline",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics",
+      "metabolomics"
+    ],
+    "stages": [
+      "proteomics_analysis",
+      "quantification",
+      "visualization"
+    ],
+    "home": "https://skyline.ms/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://skyline.ms/project/home/software/Skyline/begin.view'"
+  },
+  {
+    "id": "slingshot",
+    "name": "Slingshot",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "visualization"
+    ],
+    "home": "https://bioconductor.org/packages/slingshot/",
+    "install": "bioconda=None conda='bioconductor-slingshot' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "smoove",
+    "name": "Smoove",
+    "version": "0.1.1",
+    "container": "quay.io/biocontainers/smoove:0.1.1--0",
+    "omics": [
+      "genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/brentp/smoove",
+    "install": "bioconda='smoove' conda=None pip=None cargo=None npm=None container='brentp/smoove' url=None"
+  },
+  {
+    "id": "snakemake",
+    "name": "Snakemake",
+    "version": "9.27.2",
+    "container": "quay.io/biocontainers/snakemake:9.27.2--hdfd78af_0",
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "workflow_orchestration",
+      "reproducibility"
+    ],
+    "home": "https://snakemake.readthedocs.io/",
+    "install": "bioconda='snakemake' conda=None pip='snakemake' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "snf",
+    "name": "SNFtool",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "integration",
+      "network_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://cran.r-project.org/package=SNFtool",
+    "install": "bioconda=None conda='r-snftool' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sniffles",
+    "name": "Sniffles",
+    "version": "2.8.0",
+    "container": "quay.io/biocontainers/sniffles:2.8.0--pyhdfd78af_1",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/fritzsedlazeck/Sniffles",
+    "install": "bioconda='sniffles' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "snippy",
+    "name": "Snippy",
+    "version": "4.6.0",
+    "container": "quay.io/biocontainers/snippy:4.6.0--hdfd78af_6",
+    "omics": [
+      "genomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "phylogenetic_analysis",
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/tseemann/snippy",
+    "install": "bioconda='snippy' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sommer",
+    "name": "sommer",
+    "version": null,
+    "container": null,
+    "omics": [
+      "agricultural_genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "ml_modeling",
+      "statistical_testing"
+    ],
+    "home": "https://cran.r-project.org/package=sommer",
+    "install": "bioconda=None conda='r-sommer' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sortmerna",
+    "name": "SortMeRNA",
+    "version": "2.0",
+    "container": "quay.io/biocontainers/sortmerna:2.0--1",
+    "omics": [
+      "transcriptomics",
+      "metagenomics"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/sortmerna/sortmerna",
+    "install": "bioconda='sortmerna' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "soupx",
+    "name": "SoupX",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell"
+    ],
+    "stages": [
+      "qc_preprocessing"
+    ],
+    "home": "https://github.com/constantAmateur/SoupX",
+    "install": "bioconda=None conda='r-soupx' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sourmash",
+    "name": "sourmash",
+    "version": "4.9.4",
+    "container": "quay.io/biocontainers/sourmash:4.9.4--hdfd78af_0",
+    "omics": [
+      "metagenomics",
+      "genomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "benchmarking",
+      "data_acquisition"
+    ],
+    "home": "https://sourmash.readthedocs.io/",
+    "install": "bioconda='sourmash' conda=None pip='sourmash' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "spaceranger",
+    "name": "Space Ranger",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification",
+      "spatial_analysis",
+      "reporting"
+    ],
+    "home": "https://www.10xgenomics.com/support/software/space-ranger",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container='docker.io/10xgenomics/spaceranger' url='https://www.10xgenomics.com/support/software/space-ranger/downloads'"
+  },
+  {
+    "id": "spacexr",
+    "name": "SpaceXR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "integration"
+    ],
+    "home": "https://github.com/dmcable/spacexr",
+    "install": "bioconda=None conda='r-spacexr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "spades",
+    "name": "SPAdes",
+    "version": "4.3.0",
+    "container": "quay.io/biocontainers/spades:4.3.0--hde4eca7_2",
+    "omics": [
+      "genomics",
+      "metagenomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/ablab/spades",
+    "install": "bioconda='spades' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "spatialde",
+    "name": "SpatialDE",
+    "version": "1.1.3",
+    "container": "quay.io/biocontainers/spatialde:1.1.3--pyh106432d_1",
+    "omics": [
+      "spatial",
+      "transcriptomics"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "differential_analysis"
+    ],
+    "home": "https://github.com/Teichlab/SpatialDE",
+    "install": "bioconda=None conda=None pip='spatialde' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "spliceai",
+    "name": "SpliceAI",
+    "version": "1.2.1",
+    "container": "quay.io/biocontainers/spliceai:1.2.1--py_0",
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_annotation",
+      "interpretation"
+    ],
+    "home": "https://github.com/Illumina/SpliceAI",
+    "install": "bioconda=None conda=None pip='spliceai' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "sprint",
+    "name": "SPRINT",
+    "version": null,
+    "container": null,
+    "omics": [
+      "epitranscriptomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": null,
+    "install": "bioconda='sprint' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "star-fusion",
+    "name": "STAR-Fusion",
+    "version": "1.15.1",
+    "container": "quay.io/biocontainers/star-fusion:1.15.1--hdfd78af_1",
+    "omics": [
+      "transcriptomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis",
+      "variant_calling"
+    ],
+    "home": "https://github.com/STAR-Fusion/STAR-Fusion",
+    "install": "bioconda='star-fusion' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "stardist",
+    "name": "StarDist",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "imaging"
+    ],
+    "stages": [
+      "spatial_analysis",
+      "ml_modeling"
+    ],
+    "home": "https://github.com/stardist/stardist",
+    "install": "bioconda=None conda=None pip='stardist' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "statsmodels",
+    "name": "statsmodels",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "statistical_testing",
+      "ml_modeling"
+    ],
+    "home": "https://www.statsmodels.org/",
+    "install": "bioconda=None conda='statsmodels' pip='statsmodels' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "strelka2",
+    "name": "Strelka2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://github.com/Illumina/strelka",
+    "install": "bioconda='strelka' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "string",
+    "name": "STRING",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics",
+      "systems_biology"
+    ],
+    "stages": [
+      "data_resource",
+      "network_analysis"
+    ],
+    "home": "https://string-db.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://string-db.org/cgi/download'"
+  },
+  {
+    "id": "stringdb",
+    "name": "STRINGdb",
+    "version": null,
+    "container": null,
+    "omics": [
+      "proteomics",
+      "systems_biology",
+      "multiomics"
+    ],
+    "stages": [
+      "network_analysis",
+      "functional_analysis",
+      "data_resource"
+    ],
+    "home": "https://string-db.org/",
+    "install": "bioconda=None conda='bioconductor-stringdb' pip='stringdb' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "stringtie",
+    "name": "StringTie",
+    "version": "3.0.3",
+    "container": "quay.io/biocontainers/stringtie:3.0.3--h29c0135_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "quantification"
+    ],
+    "home": "https://github.com/gpertea/stringtie",
+    "install": "bioconda='stringtie' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "strling",
+    "name": "STRling",
+    "version": "0.6.0",
+    "container": "quay.io/biocontainers/strling:0.6.0--h7b50bb2_0",
+    "omics": [
+      "clinical_genomics",
+      "genomics"
+    ],
+    "stages": [
+      "variant_calling"
+    ],
+    "home": "https://github.com/quinlan-lab/STRling",
+    "install": "bioconda=None conda=None pip='strling' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "survival",
+    "name": "survival",
+    "version": null,
+    "container": null,
+    "omics": [
+      "clinical_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "statistical_testing",
+      "ml_modeling"
+    ],
+    "home": "https://cran.r-project.org/package=survival",
+    "install": "bioconda=None conda='r-survival' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "susier",
+    "name": "susieR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/stephenslab/susieR",
+    "install": "bioconda=None conda='r-susier' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "svim",
+    "name": "SVIM",
+    "version": "0.4.1",
+    "container": "quay.io/biocontainers/svim:0.4.1--py_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/eldariont/svim",
+    "install": "bioconda='svim' conda=None pip='svim' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "tassel",
+    "name": "TASSEL",
+    "version": "5.2.40",
+    "container": "quay.io/biocontainers/tassel:5.2.40--pl5.22.0_0",
+    "omics": [
+      "agricultural_genomics",
+      "population_genomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "ml_modeling",
+      "study_design"
+    ],
+    "home": "https://tassel.bitbucket.io/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://tassel.bitbucket.io/'"
+  },
+  {
+    "id": "treetime",
+    "name": "TreeTime",
+    "version": "0.12.1",
+    "container": "quay.io/biocontainers/treetime:0.12.1--pyhdfd78af_0",
+    "omics": [
+      "phylogenomics",
+      "microbiomics"
+    ],
+    "stages": [
+      "phylogenetic_analysis",
+      "interpretation"
+    ],
+    "home": "https://github.com/neherlab/treetime",
+    "install": "bioconda='treetime' conda=None pip='treetime' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "trinity",
+    "name": "Trinity",
+    "version": "2.16.5",
+    "container": "quay.io/biocontainers/trinity:2.16.5--pl5321h3be2455_0",
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "alignment_assembly",
+      "quantification"
+    ],
+    "home": "https://github.com/trinityrnaseq/trinityrnaseq",
+    "install": "bioconda='trinity' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "trust4",
+    "name": "TRUST4",
+    "version": "1.1.10",
+    "container": "quay.io/biocontainers/trust4:1.1.10--h5814d7d_0",
+    "omics": [
+      "immunomics",
+      "single_cell",
+      "transcriptomics"
+    ],
+    "stages": [
+      "singlecell_analysis",
+      "quantification"
+    ],
+    "home": "https://github.com/liulab-dfci/TRUST4",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/liulab-dfci/TRUST4'"
+  },
+  {
+    "id": "twosamplemr",
+    "name": "TwoSampleMR",
+    "version": null,
+    "container": null,
+    "omics": [
+      "population_genomics",
+      "multiomics"
+    ],
+    "stages": [
+      "gwas_analysis",
+      "integration",
+      "interpretation"
+    ],
+    "home": "https://mrcieu.github.io/TwoSampleMR/",
+    "install": "bioconda=None conda='r-twosamplemr' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "tximport",
+    "name": "tximport",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification",
+      "differential_analysis"
+    ],
+    "home": "https://bioconductor.org/packages/tximport/",
+    "install": "bioconda=None conda='bioconductor-tximport' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "ucsc",
+    "name": "UCSC Genome Browser",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "epigenomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "data_resource",
+      "visualization"
+    ],
+    "home": "https://genome.ucsc.edu/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://genome.ucsc.edu/downloads.html'"
+  },
+  {
+    "id": "varscan2",
+    "name": "VarScan 2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "genomics",
+      "clinical_genomics"
+    ],
+    "stages": [
+      "variant_calling",
+      "cnv_sv_analysis"
+    ],
+    "home": "https://github.com/dkoboldt/varscan",
+    "install": "bioconda='varscan' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "velocyto",
+    "name": "Velocyto",
+    "version": null,
+    "container": null,
+    "omics": [
+      "single_cell",
+      "transcriptomics"
+    ],
+    "stages": [
+      "quantification",
+      "singlecell_analysis"
+    ],
+    "home": "https://velocyto.org/",
+    "install": "bioconda='velocyto' conda=None pip='velocyto' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "virsorter2",
+    "name": "VirSorter2",
+    "version": null,
+    "container": null,
+    "omics": [
+      "metagenomics"
+    ],
+    "stages": [
+      "microbiome_analysis",
+      "functional_analysis"
+    ],
+    "home": "https://github.com/jiarong/VirSorter2",
+    "install": "bioconda='virsorter2' conda=None pip='virsorter2' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "vitessce",
+    "name": "Vitessce",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "visualization",
+      "reporting"
+    ],
+    "home": "https://vitessce.io/",
+    "install": "bioconda=None conda=None pip='vitessce' cargo=None npm='vitessce' container=None url=None"
+  },
+  {
+    "id": "wdl",
+    "name": "WDL",
+    "version": null,
+    "container": null,
+    "omics": [
+      "multiomics"
+    ],
+    "stages": [
+      "workflow_orchestration",
+      "reproducibility"
+    ],
+    "home": "https://openwdl.org/",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://github.com/openwdl/wdl'"
+  },
+  {
+    "id": "wgcna",
+    "name": "WGCNA",
+    "version": null,
+    "container": null,
+    "omics": [
+      "transcriptomics",
+      "multiomics",
+      "systems_biology"
+    ],
+    "stages": [
+      "network_analysis",
+      "integration",
+      "functional_analysis"
+    ],
+    "home": "https://horvath.genetics.ucla.edu/html/CoexpressionNetwork/Rpackages/WGCNA/",
+    "install": "bioconda=None conda='r-wgcna' pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "wtdbg2",
+    "name": "wtdbg2",
+    "version": "2.0",
+    "container": "quay.io/biocontainers/wtdbg2:2.0--h470a237_0",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "alignment_assembly"
+    ],
+    "home": "https://github.com/ruanjue/wtdbg2",
+    "install": "bioconda='wtdbg' conda=None pip=None cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "xeniumranger",
+    "name": "Xenium Ranger",
+    "version": null,
+    "container": null,
+    "omics": [
+      "spatial",
+      "single_cell"
+    ],
+    "stages": [
+      "quantification",
+      "spatial_analysis"
+    ],
+    "home": "https://www.10xgenomics.com/support/software/xenium-ranger",
+    "install": "bioconda=None conda=None pip=None cargo=None npm=None container=None url='https://www.10xgenomics.com/support/software/xenium-ranger/downloads'"
+  },
+  {
+    "id": "xgboost",
+    "name": "XGBoost",
+    "version": "0.6a2",
+    "container": "quay.io/biocontainers/xgboost:0.6a2--py27_0",
+    "omics": [
+      "multiomics",
+      "genomics",
+      "transcriptomics"
+    ],
+    "stages": [
+      "ml_modeling",
+      "benchmarking"
+    ],
+    "home": "https://xgboost.readthedocs.io/",
+    "install": "bioconda=None conda='xgboost' pip='xgboost' cargo=None npm=None container=None url=None"
+  },
+  {
+    "id": "yak",
+    "name": "Yak",
+    "version": "0.1",
+    "container": "quay.io/biocontainers/yak:0.1--h577a1d6_6",
+    "omics": [
+      "genomics"
+    ],
+    "stages": [
+      "benchmarking"
+    ],
+    "home": "https://github.com/lh3/yak",
+    "install": "bioconda='yak' conda=None pip=None cargo=None npm=None container=None url=None"
+  }
+]
