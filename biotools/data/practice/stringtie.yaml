@@ -1,0 +1,27 @@
+schema_version: '1.0'
+tool: stringtie
+dataset: bam-indexed-airway
+title: StringTie：真实 airway RNA-seq 转录本组装
+description: 用真实 airway BAM 与配套 GTF 运行 StringTie，观察转录本 GTF 输出。
+inputs:
+- name: bam
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+- name: gtf
+  path: airway/inst/extdata/Homo_sapiens.GRCh37.75_subset.gtf
+  type: file
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    transcripts_gtf: transcripts_gtf >= 1
+steps:
+- title: 准备
+  text: 数据集含真实 airway BAM、BAI 索引与配套 GTF。
+- title: 运行
+  text: biotools practice run stringtie。
+- title: 解读
+  text: 转录本 GTF 可用于下游 ballgown 或 GFF 比较；小子集仅验证流程。
+runtime: short
+notes: 数据来自 Bioconductor airway（GEO GSE52778），真实公开数据。
