@@ -25,3 +25,12 @@ def test_build_site_includes_cloud_runners():
     assert "mybinder.org/v2/gh/petri-ops/biotools-hub" in text
     assert "colab.research.google.com/github/petri-ops/biotools-hub" in text
     assert "notebook_exists" in text
+
+
+def test_db_required_tools_documented():
+    script = ROOT / "scripts" / "build_site.py"
+    text = script.read_text(encoding="utf-8")
+    assert "DB_REQUIRED" in text
+    for tool in ("kraken2", "metaphlan", "busco", "vep", "cellranger"):
+        assert f'"{tool}":' in text
+    assert "DATABASE REQUIRED" in text
