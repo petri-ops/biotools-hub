@@ -1,0 +1,49 @@
+schema_version: "1.0"
+id: bwa-mem2
+name: BWA-MEM2
+version: "2.3"
+summary: BWA-MEM 的高速多线程实现，用于短读参考基因组比对
+homepage: https://github.com/bwa-mem2/bwa-mem2
+repo: https://github.com/bwa-mem2/bwa-mem2
+license: GPL-3.0
+omics: [genomics]
+stages: [alignment_assembly]
+tool_type: cli
+tags: [alignment, short-read]
+execution:
+  container: quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    bwa-mem2 index {inputs.reference} > {outdir}/index.log 2>&1 && bwa-mem2 mem -t {params.threads} {inputs.reference} {inputs.r1} {inputs.r2} > {outdir}/{sample}.sam 2> {outdir}/bwa-mem2.log
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+outputs:
+  - {name: sam, type: file, path: "{sample}.sam"}
+  - {name: index_log, type: file, path: "index.log"}
+  - {name: mem_log, type: file, path: "bwa-mem2.log"}
+results:
+  - {id: sam, path: "{sample}.sam", format: sam, description: 比对结果 SAM, primary: true}
+  - {id: mem_log, path: "bwa-mem2.log", format: log, description: 比对日志}
+metrics:
+  - id: alignment_sam
+    label: 比对 SAM
+    type: int
+    source: {kind: files, file: "*.sam", aggregate: count}
+    reference: ">= 1"
+    meaning: 比对结果 SAM 是否生成。
+interpretation:
+  rules:
+    - id: no_sam
+      when: alignment_sam < 1
+      level: critical
+      title: 未生成 SAM
+      message: BWA-MEM2 未输出比对文件。
+      suggestion: 检查参考 FASTA 与 reads 格式。
+  disclaimer: 镜像 tag 为 2.3，binary 自报版本 2.2.1；以镜像 tag 作为可追溯版本。
+report:
+  title: BWA-MEM2 比对报告
