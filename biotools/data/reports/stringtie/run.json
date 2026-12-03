@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_205516_stringtie_stringtie",
+  "tool": {
+    "id": "stringtie",
+    "name": "StringTie",
+    "version": "3.0.3",
+    "summary": "从 RNA-seq 比对结果进行转录本组装与表达定量"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "stringtie",
+  "started_at": "2026-12-03T12:55:16+00:00",
+  "finished_at": "2026-12-03T12:55:17+00:00",
+  "duration_sec": 0.662,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie",
+  "inputs": [
+    {
+      "name": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 645733,
+      "sha256": null
+    },
+    {
+      "name": "gtf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf",
+      "format": "gtf",
+      "exists": true,
+      "size": 269126,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie:/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie -v /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam:/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam -v /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam.bai:/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam.bai -v /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf:/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf -w /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie quay.io/biocontainers/stringtie:3.0.3--h29c0135_0 bash -lc 'stringtie /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam -G /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf -o /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs/stringtie_transcripts.gtf -p 2 -l stringtie > /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs/stringtie.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run stringtie -i bam=/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/bam/SRR1039508_subset.bam -i gtf=/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/inputs/gtf/Homo_sapiens.GRCh37.75_subset.gtf -p threads=2 --sample stringtie --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "gtf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/stringtie/runs/20261203_205516_stringtie_stringtie/outputs/stringtie_transcripts.gtf",
+      "description": "组装转录本 GTF",
+      "format": "gtf",
+      "exists": true,
+      "size": 50183,
+      "size_human": "49.0 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "transcripts_gtf",
+      "label": "转录本 GTF",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
