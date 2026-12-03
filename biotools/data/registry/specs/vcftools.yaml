@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: vcftools
+name: VCFtools
+version: "0.1.17"
+summary: VCF 质控、过滤、统计与格式转换的经典工具
+homepage: https://vcftools.github.io/
+repo: https://github.com/vcftools/vcftools
+license: GPL-3.0
+omics: [genomics]
+stages: [qc_preprocessing, variant_calling]
+tool_type: cli
+tags: [vcf, filtering, qc]
+execution:
+  container: quay.io/biocontainers/vcftools:0.1.17--pl5321h077b44d_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    vcftools --vcf {inputs.vcf} --minQ {params.min_qual} --minDP {params.min_depth} --recode --recode-INFO-all --out {outdir}/{sample}_filtered
+inputs:
+  - {name: vcf, type: file, format: vcf, required: true}
+params:
+  - {name: min_qual, type: int, default: 20, flag: "--minQ", exclude_from_flags: true}
+  - {name: min_depth, type: int, default: 10, flag: "--minDP", exclude_from_flags: true}
+outputs:
+  - {name: filtered_vcf, type: file, path: "{sample}_filtered.recode.vcf"}
+  - {name: log, type: file, path: "{sample}_filtered.log"}
+results:
+  - {id: filtered_vcf, path: "{sample}_filtered.recode.vcf", format: vcf, description: 过滤后 VCF, primary: true}
+metrics:
+  - id: kept_variants
+    label: 保留变异数
+    type: int
+    source: {kind: files, file: "*_filtered.recode.vcf", aggregate: count}
+    reference: ">= 0"
+    meaning: 过滤后 VCF 文件是否生成；实际位点数需从 VCF 正文统计。
+interpretation:
+  rules:
+    - id: no_output
+      when: kept_variants < 1
+      level: critical
+      title: 未生成过滤 VCF
+      message: VCFtools 未输出 recode VCF。
+      suggestion: 检查输入 VCF 格式与过滤阈值。
+  disclaimer: 阈值需按测序深度与变异Calling流程调整。
+report:
+  title: VCFtools 分析报告

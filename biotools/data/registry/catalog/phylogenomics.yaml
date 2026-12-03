@@ -68,6 +68,7 @@ tools:
     install: {bioconda: trimal}
     io: {in: [aln, fasta], out: [aln, fasta, txt]}
     tags: [msa, trimming, phylogeny]
+    wrapper: {status: runnable, spec: specs/trimal.yaml}
 
   - id: orthofinder
     name: OrthoFinder

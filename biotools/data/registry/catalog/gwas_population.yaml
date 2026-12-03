@@ -208,6 +208,7 @@ tools:
     install: {bioconda: vcftools}
     io: {in: [vcf, bcf], out: [vcf, txt, tsv]}
     tags: [vcf, qc, population]
+    wrapper: {status: runnable, spec: specs/vcftools.yaml}
 
   - id: shapeit5
     name: SHAPEIT5

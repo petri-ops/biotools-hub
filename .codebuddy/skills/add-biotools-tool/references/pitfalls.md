@@ -41,7 +41,9 @@ if the spec exists but the catalog still says `catalog_only`.
 Allowed `kind` values are `json`, `json_count`, `regex`, `tsv`, `table`,
 `files`, `constant`, `custom`. There is no `fastq_count`. Use `files` with
 `aggregate: count` for simple presence checks, or `custom` with a handler for
-more complex extraction.
+more complex extraction. For `files`, `source.file` is a **glob pattern under
+the run outdir**, not a result id (e.g. `kmer_counts.tsv`,
+`*_trim_R1.fastq.gz`).
 
 ## Container input visibility
 

@@ -153,6 +153,18 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://bio-bwa.sourceforge.net/bwa.shtml",
         "command": "bwa index reference.fa && bwa mem -t 8 reference.fa R1.fq.gz R2.fq.gz | samtools sort -@ 8 -o aligned.bam -",
     },
+    "filtlong": {
+        "resource": "Oxford Nanopore 长读 FASTQ（需质量值与读长分布）",
+        "size": "依项目而定；建议先用 min_length 与 keep_percent 控制输出",
+        "source": "https://github.com/rrwick/Filtlong",
+        "command": "filtlong --min_length 1000 --keep_percent 90 --target_bases 500000000 reads.fastq.gz | gzip > filtered.fastq.gz",
+    },
+    "porechop": {
+        "resource": "Oxford Nanopore 原始 reads（接头序列由工具内置）",
+        "size": "依项目而定；无大型数据库",
+        "source": "https://github.com/rrwick/Porechop",
+        "command": "porechop -i reads.fastq.gz -o trimmed.fastq.gz -t 8",
+    },
     "metabat2": {
         "resource": "宏基因组 assembly（多 contig FASTA）+ 同源 depth 文件",
         "size": "依数据而异；depth 需与 contig 名严格匹配",
@@ -164,6 +176,18 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "size": "—",
         "source": "https://macs3-project.github.io/MACS/",
         "command": "macs3 callpeak -t treatment.bam -c control.bam -f BAM -g hs -n macs3_out",
+    },
+    "vcftools": {
+        "resource": "真实 VCF/BCF 文件（通常来自变异检测流程）",
+        "size": "依样本与位点数量；可小至数百 KB",
+        "source": "https://vcftools.github.io/documentation.html",
+        "command": "vcftools --vcf variants.vcf --minQ 20 --minDP 10 --recode --recode-INFO-all --out filtered",
+    },
+    "trimal": {
+        "resource": "多序列比对文件（FASTA/CLUSTAL），至少 2 条同源序列",
+        "size": "依序列数与长度",
+        "source": "https://github.com/inab/trimal",
+        "command": "trimal -in alignment.fa -out trimmed.fa -automated1",
     },
     "flye": {
         "resource": "长读测序数据（PacBio HiFi / Oxford Nanopore），建议 ≥ 500 Mb .clean reads",

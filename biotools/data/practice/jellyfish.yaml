@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: jellyfish
+dataset: fasta-ecoli-reference
+title: Jellyfish：真实 E. coli 基因组 k-mer 计数
+description: 用真实 E. coli K-12 参考基因组运行 Jellyfish k-mer 计数，观察 21-mer 分布与计数表。
+inputs:
+- name: sequence
+  path: ecoli_ref.fna
+  type: file
+params:
+  kmer_size: 21
+  hash_size: 100M
+  threads: 2
+expect:
+  status: success
+  metrics:
+    kmer_table: kmer_table >= 1
+steps:
+- title: 准备
+  text: 解压 NCBI RefSeq E. coli K-12 参考基因组。
+- title: 运行
+  text: biotools practice run jellyfish。
+- title: 解读
+  text: k-mer 计数表反映基因组重复与复杂度；高丰度 k-mer 常来自 rRNA/IS 元件。
+runtime: medium
+notes: 数据来自 NCBI RefSeq GCF_000005845.2，清单含 URL、sha256、size、license 与 provenance。

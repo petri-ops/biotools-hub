@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: jellyfish
+name: Jellyfish
+version: "2.2.6"
+summary: 快速 k-mer 计数与统计，用于基因组特征与组装评估
+homepage: https://github.com/gmarcais/Jellyfish
+repo: https://github.com/gmarcais/Jellyfish
+license: BSD-3-Clause
+omics: [genomics]
+stages: [qc_preprocessing, benchmarking]
+tool_type: cli
+tags: [kmer, qc, assembly]
+execution:
+  container: quay.io/biocontainers/jellyfish:2.2.6--0
+  container_runtime: docker
+  mode: command
+  command: >-
+    jellyfish count -C -m {params.kmer_size} -s {params.hash_size} -t {params.threads} -o {outdir}/kmer.jf {inputs.sequence} && jellyfish dump -c -t {outdir}/kmer.jf > {outdir}/kmer_counts.tsv
+inputs:
+  - {name: sequence, type: file, format: fasta, required: true}
+params:
+  - {name: kmer_size, type: int, default: 21, flag: "-m", exclude_from_flags: true}
+  - {name: hash_size, type: string, default: 100M, flag: "-s", exclude_from_flags: true}
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+outputs:
+  - {name: counts, type: file, path: "kmer_counts.tsv"}
+  - {name: database, type: file, path: "kmer.jf"}
+results:
+  - {id: counts, path: "kmer_counts.tsv", format: tsv, description: k-mer 计数表, primary: true, preview: true}
+metrics:
+  - id: kmer_table
+    label: k-mer 计数表
+    type: int
+    source: {kind: files, file: "kmer_counts.tsv*", aggregate: count}
+    reference: ">= 1"
+    meaning: k-mer 计数表是否成功生成。
+interpretation:
+  rules:
+    - id: no_table
+      when: kmer_table < 1
+      level: critical
+      title: 未生成 k-mer 表
+      message: Jellyfish dump 未输出计数表。
+      suggestion: 检查序列文件与 hash size。
+  disclaimer: k-mer 分布受基因组大小、重复内容与测序错误影响。
+report:
+  title: Jellyfish k-mer 分析报告

@@ -1,0 +1,43 @@
+schema_version: "1.0"
+id: trimal
+name: trimAl
+version: "1.5.1"
+summary: 多序列比对的自动修剪与质量过滤
+homepage: https://github.com/inab/trimal
+repo: https://github.com/inab/trimal
+license: GPL-3.0
+omics: [genomics, evolution]
+stages: [qc_preprocessing, phylogenetic_analysis]
+tool_type: cli
+tags: [msa, trimming]
+execution:
+  container: quay.io/biocontainers/trimal:1.5.1--h9948957_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    trimal -in {inputs.alignment} -out {outputs.trimmed} -automated1
+inputs:
+  - {name: alignment, type: file, format: fasta, required: true}
+params: []
+outputs:
+  - {name: trimmed, type: file, path: "{sample}_trimmed.fa"}
+results:
+  - {id: trimmed, path: "{sample}_trimmed.fa", format: fasta, description: 修剪后多序列比对, primary: true}
+metrics:
+  - id: trimmed_alignment
+    label: 修剪后比对
+    type: int
+    source: {kind: files, file: "*_trimmed.fa", aggregate: count}
+    reference: ">= 1"
+    meaning: 修剪后的比对文件是否生成。
+interpretation:
+  rules:
+    - id: no_output
+      when: trimmed_alignment < 1
+      level: critical
+      title: 未生成修剪比对
+      message: trimAl 未输出修剪后文件。
+      suggestion: 检查输入是否为有效多序列比对。
+  disclaimer: automated1 适用于蛋白比对；核酸比对建议手动调参。
+report:
+  title: trimAl 分析报告

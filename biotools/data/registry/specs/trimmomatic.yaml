@@ -41,7 +41,7 @@ metrics:
   - id: kept_r1
     label: 保留 R1 reads
     type: int
-    source: {kind: files, file: r1, aggregate: count}
+    source: {kind: files, file: "*_trim_R1.fastq.gz", aggregate: count}
     reference: ">= 0"
     meaning: 修剪后生成的 R1 文件存在性；实际 reads 数需自行统计 FASTQ 行数。
 interpretation:

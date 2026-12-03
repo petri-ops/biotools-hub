@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_171915_jellyfish_jellyfish",
+  "tool": {
+    "id": "jellyfish",
+    "name": "Jellyfish",
+    "version": "2.2.6",
+    "summary": "快速 k-mer 计数与统计，用于基因组特征与组装评估"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "jellyfish",
+  "started_at": "2026-12-03T09:19:15+00:00",
+  "finished_at": "2026-12-03T09:19:23+00:00",
+  "duration_sec": 8.13,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish",
+  "inputs": [
+    {
+      "name": "sequence",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/inputs/sequence/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "kmer_size": 21,
+    "hash_size": "100M",
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish:/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish -v /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/inputs/sequence/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/inputs/sequence/ecoli_ref.fna -w /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish quay.io/biocontainers/jellyfish:2.2.6--0 bash -lc 'jellyfish count -C -m 21 -s 100M -t 2 -o /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs/kmer.jf /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/inputs/sequence/ecoli_ref.fna && jellyfish dump -c -t /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs/kmer.jf > /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs/kmer_counts.tsv'",
+  "script": null,
+  "reproduce": "biotools run jellyfish -i sequence=/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/inputs/sequence/ecoli_ref.fna -p kmer_size=21 -p hash_size=100M -p threads=2 --sample jellyfish --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "counts",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/jellyfish/runs/20261203_171915_jellyfish_jellyfish/outputs/kmer_counts.tsv",
+      "description": "k-mer 计数表",
+      "format": "tsv",
+      "exists": true,
+      "size": 109054706,
+      "size_human": "104.0 MB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "kmer_table",
+      "label": "k-mer 计数表",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}

@@ -228,6 +228,7 @@ tools:
     install: {bioconda: jellyfish}
     io: {in: [fastq, fasta], out: [txt, binary]}
     tags: [kmer, counting]
+    wrapper: {status: runnable, spec: specs/jellyfish.yaml}
 
   - id: kmc
     name: KMC

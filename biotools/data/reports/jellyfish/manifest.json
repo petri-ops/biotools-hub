@@ -1,0 +1,31 @@
+{
+  "tool": "jellyfish",
+  "dataset": "fasta-ecoli-reference",
+  "source_run_id": "20261203_171915_jellyfish_jellyfish",
+  "source_status": "success",
+  "started_at": "2026-12-03T09:19:15+00:00",
+  "published_at": "2026-12-03T09:19:56+00:00",
+  "tool_version": "2.2.6",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "kmer_table": "kmer_table >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "kmer_table",
+      "label": "k-mer 计数表",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
