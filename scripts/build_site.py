@@ -147,6 +147,18 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://github.com/ncbi/amr/wiki/Installation",
         "command": "amrfinder -p proteins.faa --database /path/to/amrfinder_db -o amrfinder.out",
     },
+    "bwa": {
+        "resource": "BWA 参考基因组索引（.bwt/.fai/.sa 等，需 bwa index 建立）",
+        "size": "约 3–5 GB（人）/ 数 MB（细菌）",
+        "source": "https://bio-bwa.sourceforge.net/bwa.shtml",
+        "command": "bwa index reference.fa && bwa mem -t 8 reference.fa R1.fq.gz R2.fq.gz | samtools sort -@ 8 -o aligned.bam -",
+    },
+    "metabat2": {
+        "resource": "宏基因组 assembly（多 contig FASTA）+ 同源 depth 文件",
+        "size": "依数据而异；depth 需与 contig 名严格匹配",
+        "source": "https://bitbucket.org/berkeleylab/metabat/src/master/",
+        "command": "metabat2 -i assembly.fa -a depth.txt -o bins -m 1500 -t 8",
+    },
     "macs3": {
         "resource": "无需大型数据库；需处理组/对照组 BAM 与有效基因组大小",
         "size": "—",
