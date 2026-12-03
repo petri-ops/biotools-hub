@@ -1,0 +1,27 @@
+schema_version: '1.0'
+tool: htseq
+dataset: bam-indexed-airway
+title: HTSeq-count：真实 airway RNA-seq 基因计数
+description: 用真实 airway BAM 与配套 GTF 运行 HTSeq-count，观察基因计数表行数。
+inputs:
+- name: bam
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+- name: gtf
+  path: airway/inst/extdata/Homo_sapiens.GRCh37.75_subset.gtf
+  type: file
+params:
+  stranded: "no"
+expect:
+  status: success
+  metrics:
+    genes_counted: genes_counted >= 0
+steps:
+- title: 准备
+  text: 数据集含真实 airway BAM、BAI 索引与配套 GTF。
+- title: 运行
+  text: biotools practice run htseq。
+- title: 解读
+  text: 计数表用于 DESeq2/edgeR；链特异性需按文库协议选择。
+runtime: short
+notes: 数据来自 Bioconductor airway（GEO GSE52778），真实公开数据。
