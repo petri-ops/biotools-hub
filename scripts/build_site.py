@@ -54,6 +54,107 @@ GROUP_COLORS = [
     "#a0522d", "#3f6f9c", "#7a8b3c", "#9c4f6f", "#4b6f5a", "#8a6d3b",
 ]
 
+# Tools whose real execution needs a large external database/reference bundle.
+# No practice kit: document requirements and give a directly runnable command.
+DB_REQUIRED: dict[str, dict[str, str]] = {
+    "kraken2": {
+        "resource": "Kraken 2 微生物参考库（Standard 或 Core）",
+        "size": "Standard ≈ 50–100 GB；Core ≈ 4 GB",
+        "source": "https://benlangmead.github.io/aws-indexes/k2",
+        "command": "kraken2 --db /path/to/kraken2-db --threads 8 --paired R1.fq.gz R2.fq.gz --report kraken2.report --output kraken2.out",
+    },
+    "bracken": {
+        "resource": "Bracken kmer 分布数据库（由 Kraken 2 报告配套）",
+        "size": "与 Kraken 2 库同量级（数十 GB）",
+        "source": "https://ccb.jhu.edu/software/bracken/",
+        "command": "bracken -d /path/to/kraken2-db -i kraken2.report -o bracken.out -r 150",
+    },
+    "metaphlan": {
+        "resource": "MetaPhlAn 标记基因数据库",
+        "size": "约 5–10 GB",
+        "source": "https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.1",
+        "command": "metaphlan reads.fq.gz --input_type fastq --nproc 8 --bowtie2db /path/to/metaphlan_db -o metaphlan.txt",
+    },
+    "busco": {
+        "resource": "BUSCO 谱系数据集（如 eukaryota_odb10）",
+        "size": "约 100 MB–数 GB（按谱系）",
+        "source": "https://busco.ezlab.org/",
+        "command": "busco -i assembly.fa -l eukaryota_odb10 -o busco_out -m genome -c 8",
+    },
+    "cellranger": {
+        "resource": "10x Genomics 参考转录组（需 cellranger mkref 建索引）",
+        "size": "约 5–20 GB",
+        "source": "https://www.10xgenomics.com/support/software/cell-ranger/downloads",
+        "command": "cellranger count --id=sample --transcriptome=/path/to/ref --fastqs=/path/to/fastqs --sample=sample",
+    },
+    "starsolo": {
+        "resource": "STAR 基因组索引 + 10x barcode whitelist",
+        "size": "索引约 20–40 GB",
+        "source": "https://github.com/alexdobin/STAR/blob/master/docs/STARsolo.md",
+        "command": "STAR --runThreadN 16 --genomeDir /path/to/star_index --readFilesIn R2.fq.gz R1.fq.gz --readFilesCommand zcat --soloType CB_UMI_Simple --soloCellFilter EmptyDrops_CR --soloFeatures Gene --outFileNamePrefix starsolo_",
+    },
+    "star": {
+        "resource": "STAR 基因组索引（需 genomeGenerate）",
+        "size": "约 20–40 GB（人/小鼠）",
+        "source": "https://github.com/alexdobin/STAR",
+        "command": "STAR --runThreadN 16 --genomeDir /path/to/star_index --readFilesIn R1.fq.gz R2.fq.gz --readFilesCommand zcat --outFileNamePrefix star_",
+    },
+    "hisat2": {
+        "resource": "HISAT2 基因组索引",
+        "size": "约 10–20 GB（人）",
+        "source": "https://daehwankimlab.github.io/hisat2/download/",
+        "command": "hisat2 -x /path/to/hisat2_index -1 R1.fq.gz -2 R2.fq.gz -p 8 -S aligned.sam",
+    },
+    "salmon": {
+        "resource": "Salmon 转录组索引（需 salmon index 建索引）",
+        "size": "约 1–5 GB",
+        "source": "https://salmon.readthedocs.io/en/latest/salmon.html",
+        "command": "salmon quant -i /path/to/salmon_index -l A -1 R1.fq.gz -2 R2.fq.gz -p 8 -o salmon_quant",
+    },
+    "bismark": {
+        "resource": "Bisulfite 基因组索引（需 bismark_genome_preparation）",
+        "size": "约 10–30 GB（人）",
+        "source": "https://www.bioinformatics.babraham.ac.uk/projects/bismark/",
+        "command": "bismark --genome /path/to/bisulfite_genome -1 R1.fq.gz -2 R2.fq.gz --parallel 4",
+    },
+    "vep": {
+        "resource": "Ensembl VEP cache + FASTA",
+        "size": "约 10–30 GB",
+        "source": "https://www.ensembl.org/info/docs/tools/vep/index.html",
+        "command": "vep -i variants.vcf --cache --dir_cache /path/to/vep_cache --fasta /path/to/genome.fa --assembly GRCh38 -o vep_annotated.vcf",
+    },
+    "snpeff": {
+        "resource": "snpEff 基因组数据库",
+        "size": "约 100 MB–数 GB",
+        "source": "https://pcingola.github.io/SnpEff/",
+        "command": "snpEff GRCh38.86 variants.vcf > snpeff_annotated.vcf",
+    },
+    "gatk": {
+        "resource": "GATK 参考基因组 + 资源包（dbsnp、1000G、Mills indels）",
+        "size": "数十 GB",
+        "source": "https://gatk.broadinstitute.org/hc/en-us/articles/360035890811-Resource-bundle",
+        "command": "gatk HaplotypeCaller -R /path/to/reference.fa -I sample.bam -O variants.g.vcf.gz -ERC GVCF",
+    },
+    "checkm2": {
+        "resource": "CheckM2 模型数据库（首次运行自动下载）",
+        "size": "约 100 MB",
+        "source": "https://github.com/chklovski/CheckM2",
+        "command": "checkm2 predict --input bins_dir --output-directory checkm2_out --threads 8",
+    },
+    "amrfinderplus": {
+        "resource": "NCBI AMRFinderPlus 数据库（amrfinder_update 下载）",
+        "size": "约 100–300 MB",
+        "source": "https://github.com/ncbi/amr/wiki/Installation",
+        "command": "amrfinder -p proteins.faa --database /path/to/amrfinder_db -o amrfinder.out",
+    },
+    "macs3": {
+        "resource": "无需大型数据库；需处理组/对照组 BAM 与有效基因组大小",
+        "size": "—",
+        "source": "https://macs3-project.github.io/MACS/",
+        "command": "macs3 callpeak -t treatment.bam -c control.bam -f BAM -g hs -n macs3_out",
+    },
+}
+
 DOCS = [
     ("spec", "封装规范", ROOT / "docs" / "SPEC.md"),
     ("data", "数据规范", ROOT / "docs" / "DATA.md"),
@@ -549,7 +650,22 @@ def build_tool(site: Path, tool_id: str) -> None:
             f'<p>输入 {len(spec.inputs)} · 参数 {len(spec.params)} · 输出 {len(spec.outputs)} · 指标 {len(spec.metrics)}</p>',
             f'<p><a href="report/index.html">查看完整报告与解读 →</a></p></section>',
         ]
-    else:
+    if tool_id in DB_REQUIRED and not practice:
+        info = DB_REQUIRED[tool_id]
+        parts += [
+            '<section><div class="sec-kicker">DATABASE REQUIRED</div><h2>数据库/参考资源</h2>',
+            '<div class="note">',
+            f'<b>该工具需要大型外部数据库或参考索引，不提供一键练习包。</b>'
+            f' 资源：<b>{esc(info["resource"])}</b> · 体量：{esc(info["size"])}。',
+            f'<br>获取方式：<a href="{esc(info["source"])}" target="_blank" rel="noopener">{esc(info["source"])} ↗</a>',
+            '</div>',
+            '<h3>可直接运行的命令</h3>',
+            '<div class="codewrap"><pre><code>' + esc(info["command"]) + '</code></pre></div>',
+            '<p class="sub">按实际路径替换 <code>/path/to/…</code> 与文件名；数据库需自行下载并用工具自带命令建索引。</p>',
+            '</section>',
+        ]
+
+    if not spec:
         parts += [
             '<section><div class="sec-kicker">CATALOG ONLY</div><h2>目录条目</h2>',
             "<p>该条目目前只有目录元数据，尚未提供可运行 spec。</p>",
