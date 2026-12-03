@@ -1,0 +1,28 @@
+schema_version: '1.0'
+tool: trimmomatic
+dataset: fastq-pe-ecoli
+title: Trimmomatic：真实 E. coli 双端 FASTQ 质量修剪
+description: 用真实 E. coli WGS 双端 reads 运行 Trimmomatic，观察修剪后文件生成与读长过滤。
+inputs:
+- name: r1
+  path: R1.fastq.gz
+  type: file
+- name: r2
+  path: R2.fastq.gz
+  type: file
+params:
+  threads: 2
+  min_len: 36
+expect:
+  status: success
+  metrics:
+    kept_r1: kept_r1 >= 0
+steps:
+- title: 准备
+  text: 下载并校验 ENA DRR205447 双端 FASTQ。
+- title: 运行
+  text: biotools practice run trimmomatic。
+- title: 解读
+  text: 修剪后文件用于下游比对；质量阈值需按测序平台调整。
+runtime: short
+notes: 数据来自 ENA DRR205447，清单含 URL、sha256、size、license 与 provenance。

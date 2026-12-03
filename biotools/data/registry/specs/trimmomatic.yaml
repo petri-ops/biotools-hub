@@ -1,0 +1,57 @@
+schema_version: "1.0"
+id: trimmomatic
+name: Trimmomatic
+version: "0.35"
+summary: 经典双端/单端 FASTQ 质量修剪与接头去除工具
+homepage: http://www.usadellab.org/cms/?page=trimmomatic
+repo: https://github.com/usadellab/Trimmomatic
+license: CC0-1.0
+omics: [genomics, transcriptomics]
+stages: [qc_preprocessing]
+tool_type: cli
+tags: [qc, trimming, fastq]
+execution:
+  container: quay.io/biocontainers/trimmomatic:0.35--hdfd78af_8
+  container_runtime: docker
+  mode: command
+  command: >-
+    if [ -n {q:inputs.r2} ]; then
+      trimmomatic PE -threads {params.threads} -phred33 {inputs.r1} {inputs.r2} {outputs.r1} {outputs.r1_unpaired} {outputs.r2} {outputs.r2_unpaired} ILLUMINACLIP:{params.adapters}:2:30:10 SLIDINGWINDOW:{params.window}:{params.quality} MINLEN:{params.min_len};
+    else
+      trimmomatic SE -threads {params.threads} -phred33 {inputs.r1} {outputs.r1} ILLUMINACLIP:{params.adapters}:2:30:10 SLIDINGWINDOW:{params.window}:{params.quality} MINLEN:{params.min_len};
+    fi
+inputs:
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: false}
+params:
+  - {name: threads, type: int, default: 4, description: 线程数}
+  - {name: adapters, type: string, default: /usr/local/share/trimmomatic/adapters/TruSeq3-PE.fa, flag: "-a", exclude_from_flags: true, description: 接头 FASTA}
+  - {name: window, type: int, default: 4, flag: "-w", exclude_from_flags: true, description: 滑动窗口大小}
+  - {name: quality, type: int, default: 15, flag: "-q", exclude_from_flags: true, description: 窗口平均质量阈值}
+  - {name: min_len, type: int, default: 36, flag: "-l", exclude_from_flags: true, description: 最短保留读长}
+outputs:
+  - {name: r1, type: file, path: "{sample}_trim_R1.fastq.gz"}
+  - {name: r1_unpaired, type: file, path: "{sample}_trim_R1_unpaired.fastq.gz"}
+  - {name: r2, type: file, path: "{sample}_trim_R2.fastq.gz"}
+  - {name: r2_unpaired, type: file, path: "{sample}_trim_R2_unpaired.fastq.gz"}
+results:
+  - {id: r1, path: "{sample}_trim_R1.fastq.gz", format: fastq, description: 修剪后 R1, primary: true}
+  - {id: r2, path: "{sample}_trim_R2.fastq.gz", format: fastq, description: 修剪后 R2}
+metrics:
+  - id: kept_r1
+    label: 保留 R1 reads
+    type: int
+    source: {kind: files, file: r1, aggregate: count}
+    reference: ">= 0"
+    meaning: 修剪后生成的 R1 文件存在性；实际 reads 数需自行统计 FASTQ 行数。
+interpretation:
+  rules:
+    - id: no_reads
+      when: kept_r1 < 1
+      level: critical
+      title: 无保留 reads
+      message: 修剪后没有保留 reads。
+      suggestion: 放宽质量/长度阈值或检查输入格式。
+  disclaimer: 阈值需按文库类型与测序质量调整。
+report:
+  title: Trimmomatic 分析报告

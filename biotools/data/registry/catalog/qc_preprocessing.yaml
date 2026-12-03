@@ -103,7 +103,9 @@ tools:
     install: {bioconda: trimmomatic, container: quay.io/biocontainers/trimmomatic}
     io: {in: [fastq], out: [fastq, log]}
     tags: [trimming, short-read]
-    wrapper: catalog_only
+    wrapper:
+      status: runnable
+      spec: specs/trimmomatic.yaml
 
   - id: porechop
     name: Porechop

@@ -18,7 +18,30 @@ on one line.
 Unknown params are rendered into `{flags}` and can break execution. MACS3
 had a `threads` param that produced `--threads`, which `macs3 callpeak`
 rejects. Remove invalid params from the spec rather than working around them
-in a practice kit.
+in a practice kit. Also note: `flag: ""` is invalid — every param needs a
+non-empty flag starting with `-`. For params interpolated directly in the
+command template, keep `exclude_from_flags: true` and give a harmless
+placeholder flag (e.g. `-w`) for validation.
+
+## Catalog wrapper status
+
+After adding a spec, update the matching catalog entry:
+
+```yaml
+wrapper:
+  status: runnable
+  spec: specs/<id>.yaml
+```
+
+`spec` must include the `specs/` prefix. `catalog validate` reports a warning
+if the spec exists but the catalog still says `catalog_only`.
+
+## Metric source kinds
+
+Allowed `kind` values are `json`, `json_count`, `regex`, `tsv`, `table`,
+`files`, `constant`, `custom`. There is no `fastq_count`. Use `files` with
+`aggregate: count` for simple presence checks, or `custom` with a handler for
+more complex extraction.
 
 ## Container input visibility
 
