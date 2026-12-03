@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_135633_deeptools_deeptools",
+  "tool": {
+    "id": "deeptools",
+    "name": "deepTools bamCoverage",
+    "version": "3.5.5",
+    "summary": "从 BAM 生成标准化覆盖度轨道（BigWig），用于 ChIP/ATAC/RNA 可视化"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "deeptools",
+  "started_at": "2026-12-03T05:56:33+00:00",
+  "finished_at": "2026-12-03T05:56:45+00:00",
+  "duration_sec": 12.204,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools",
+  "inputs": [
+    {
+      "name": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 645733,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2,
+    "normalize": "RPKM",
+    "bin_size": 50,
+    "extend_reads": null,
+    "ignore_duplicates": true
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools:/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools -v /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam:/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam -v /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam.bai:/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam.bai -w /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools quay.io/biocontainers/deeptools:3.5.5--pyhdfd78af_0 bash -lc 'bamCoverage -b /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam -o /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/outputs/deeptools.bw -p 2 --normalizeUsing RPKM --binSize 50 --ignoreDuplicates'",
+  "script": null,
+  "reproduce": "biotools run deeptools -i bam=/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/inputs/bam/SRR1039508_subset.bam -p threads=2 -p normalize=RPKM -p bin_size=50 -p ignore_duplicates=True --sample deeptools --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "bw",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/deeptools/runs/20261203_135633_deeptools_deeptools/outputs/deeptools.bw",
+      "description": "标准化覆盖度轨道",
+      "format": "bigwig",
+      "exists": true,
+      "size": 17156,
+      "size_human": "16.8 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "tracks",
+      "label": "生成的轨道数",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "track_size",
+      "label": "轨道文件大小",
+      "value": 17156,
+      "display": "17,156",
+      "unit": "bytes",
+      "reference": null,
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}

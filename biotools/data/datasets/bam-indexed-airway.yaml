@@ -1,0 +1,31 @@
+schema_version: "1.0"
+id: bam-indexed-airway
+title: Indexed airway RNA-seq BAM subset (with BAI)
+description: 真实 airway RNA-seq BAM 子集及其 samtools 建立的 BAI 索引，用于需要索引的 BAM 工具练习。
+format: bam_gtf
+omics: [transcriptomics]
+stages: [alignment_assembly, quantification]
+source:
+  type: bioconductor
+  accession: airway
+  url: https://bioconductor.org/packages/release/data/experiment/html/airway.html
+  license: "LGPL (R package); GEO GSE52778 public data"
+  provenance: >-
+    BAM from Bioconductor airway 1.34.0 (GEO GSE52778); BAI derived from the same
+    public BAM with samtools 1.21 via biocontainers, deterministic index build.
+  citation: "GSE52778"
+files:
+  - name: airway.tar.gz
+    url: https://bioconductor.org/packages/release/data/experiment/src/contrib/airway_1.34.0.tar.gz
+    sha256: e317068add8ee4e27089712e4c131dbee21452622781700fb08ce2a946e189bd
+    size_bytes: 24756330
+    unpack: tar.gz
+    description: 解压后包含 airway/inst/extdata 下的 BAM 与 GTF
+  - name: airway/inst/extdata/SRR1039508_subset.bam.bai
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/SRR1039508_subset.bam.bai
+    sha256: 7764b0b39e1ffdb4ea4c8ff6017d50351370350f11fb3b0ec0fbb90ae9e3fb38
+    size_bytes: 6480
+    unpack: none
+    description: 从同一真实 BAM 用 samtools 1.21 派生的索引
+tags: [bam, bai, rna-seq, airway]
+notes: BAI 是元数据派生文件，不是原始测序数据；由 samtools 确定性建立。

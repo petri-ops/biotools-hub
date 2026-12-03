@@ -1,0 +1,27 @@
+schema_version: '1.0'
+tool: deeptools
+dataset: bam-indexed-airway
+title: deepTools：真实 airway RNA-seq BAM 覆盖度
+description: 用带索引的真实 airway RNA-seq BAM 子集运行 bamCoverage，生成 RPKM 归一化 bigWig 轨迹。
+inputs:
+- name: bam
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+params:
+  threads: 2
+  normalize: RPKM
+  bin_size: 50
+expect:
+  status: success
+  metrics:
+    tracks: tracks > 0
+    track_size: track_size > 0
+steps:
+- title: 准备
+  text: 数据集含真实 BAM 与 samtools 派生的 BAI 索引，prepare 会自动一并复制。
+- title: 运行
+  text: biotools practice run deeptools。
+- title: 解读
+  text: bigWig 是覆盖度轨迹；结合 IGV 观察 exon 区域信号。
+runtime: short
+notes: 索引由 samtools 1.21 从同一公开 BAM 建立，非手写数据。

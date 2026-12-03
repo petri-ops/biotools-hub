@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: bedtools
+dataset: bed-yeast
+title: bedtools intersect：真实酵母外显子区间
+description: 用从公开 SGD GTF 派生的 chrI/chrII 外显子 BED 运行 bedtools intersect，观察重叠区间。
+inputs:
+- name: a
+  path: bed_chrI.bed
+  type: file
+- name: b
+  path: bed_chrII.bed
+  type: file
+params: {}
+expect:
+  status: success
+  metrics:
+    hits: hits >= 0
+steps:
+- title: 准备
+  text: 从公开 SGD 酵母 GTF 派生真实 BED 区间（chrI/chrII）。
+- title: 运行
+  text: biotools practice run bedtools。
+- title: 解读
+  text: 不同染色体外显子通常无重叠；此练习熟悉 bedtools intersect 的输出格式。
+runtime: short
+notes: BED 从公开 GTF 确定性派生，可复现；非手写数据。

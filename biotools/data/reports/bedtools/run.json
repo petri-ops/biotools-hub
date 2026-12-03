@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_135850_bedtools_bedtools",
+  "tool": {
+    "id": "bedtools",
+    "name": "BEDTools",
+    "version": "2.31.1",
+    "summary": "基因组区间交集、合并与覆盖统计；本封装运行 intersect"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "bedtools",
+  "started_at": "2026-12-03T05:58:50+00:00",
+  "finished_at": "2026-12-03T05:58:51+00:00",
+  "duration_sec": 0.638,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools",
+  "inputs": [
+    {
+      "name": "a",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/a/bed_chrI.bed",
+      "format": "bed",
+      "exists": true,
+      "size": 2678,
+      "sha256": null
+    },
+    {
+      "name": "b",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/b/bed_chrII.bed",
+      "format": "bed",
+      "exists": true,
+      "size": 2570,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "wa": true,
+    "wb": true,
+    "fraction": null,
+    "sorted": false
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools:/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools -v /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/a/bed_chrI.bed:/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/a/bed_chrI.bed -v /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/b/bed_chrII.bed:/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/b/bed_chrII.bed -w /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools quay.io/biocontainers/bedtools:2.31.1--h13024bc_3 bash -lc 'bedtools intersect -a /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/a/bed_chrI.bed -b /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/b/bed_chrII.bed -wa -wb > /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/outputs/intersect.tsv'",
+  "script": null,
+  "reproduce": "biotools run bedtools -i a=/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/a/bed_chrI.bed -i b=/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/inputs/b/bed_chrII.bed -p wa=True -p wb=True -p sorted=False --sample bedtools --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "intersect",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bedtools/runs/20261203_135850_bedtools_bedtools/outputs/intersect.tsv",
+      "description": "交集区间表",
+      "format": "tsv",
+      "exists": true,
+      "size": 0,
+      "size_human": "0 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hits",
+      "label": "交集记录数",
+      "value": 0,
+      "display": "0",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "warn",
+    "triggered": [
+      {
+        "id": "no_hits",
+        "level": "warning",
+        "title": "未发现交集",
+        "message": "A 与 B 区间没有交集记录。",
+        "suggestion": "检查染色体命名（chr1 vs 1）、坐标体系（0-based/1-based）与排序状态。"
+      },
+      {
+        "id": "few_hits",
+        "level": "info",
+        "title": "交集记录较少",
+        "message": "仅 0 条交集记录。",
+        "suggestion": "结合预期的 peak/区间数量判断是否正常；少量交集可能是生物学信号，也可能是格式问题。"
+      }
+    ],
+    "errors": []
+  },
+  "grade": "warn",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}

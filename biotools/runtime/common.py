@@ -98,8 +98,14 @@ def _container_binds(spec: ToolSpec, ctx: RenderContext) -> list[str]:
         items = value if isinstance(value, (list, tuple)) else [value]
         for item in items:
             text = str(item)
-            if text:
-                paths.append(text)
+            if not text:
+                continue
+            paths.append(text)
+            source = Path(text)
+            for suffix in (".bai", ".tbi", ".fai", ".dict"):
+                sidecar = Path(str(source) + suffix)
+                if sidecar.is_file():
+                    paths.append(str(sidecar))
     unique: list[str] = []
     for path in paths:
         if path not in unique:

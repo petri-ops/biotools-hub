@@ -215,6 +215,13 @@ class DatasetManager:
                 shutil.copytree(source, target)
             else:
                 shutil.copy2(source, target)
+                # Copy index sidecars (.bai/.tbi/.fai) that sit next to the
+                # source file so BAM/VCF/FASTA tools can use them. They live
+                # in the same dataset and are not separate practice inputs.
+                for suffix in (".bai", ".tbi", ".fai", ".dict"):
+                    sidecar = source.with_name(source.name + suffix)
+                    if sidecar.is_file():
+                        shutil.copy2(sidecar, target.parent / sidecar.name)
             inputs[slot.name] = str(target)
 
         command = _practice_command(tool_id, practice, inputs)

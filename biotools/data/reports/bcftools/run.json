@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_135502_bcftools_bcftools",
+  "tool": {
+    "id": "bcftools",
+    "name": "BCFtools",
+    "version": "1.21",
+    "summary": "mpileup/call 变异检测，输出压缩 VCF、索引与 bcftools stats"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "bcftools",
+  "started_at": "2026-12-03T05:55:02+00:00",
+  "finished_at": "2026-12-03T05:56:08+00:00",
+  "duration_sec": 66.731,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/bam/SRR1039508_subset.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 645733,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2,
+    "max_depth": 100,
+    "min_mapping_quality": 20,
+    "skip_indels": false
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools:/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools -v /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/bam/SRR1039508_subset.bam:/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/bam/SRR1039508_subset.bam -w /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools quay.io/biocontainers/bcftools:1.21--h3a4d415_1 bash -lc 'bcftools mpileup -f /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/reference/ecoli_ref.fna --threads 2 -d 100 -Q 20 -Ou /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/bam/SRR1039508_subset.bam | bcftools call -mv -Oz --threads 2 -o /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools.bcf.vcf.gz && bcftools index -t /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools.bcf.vcf.gz && bcftools stats /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools.bcf.vcf.gz > /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools_stats.txt'",
+  "script": null,
+  "reproduce": "biotools run bcftools -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/reference/ecoli_ref.fna -i bam=/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/inputs/bam/SRR1039508_subset.bam -p threads=2 -p max_depth=100 -p min_mapping_quality=20 -p skip_indels=False --sample bcftools --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "vcf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools.bcf.vcf.gz",
+      "description": "压缩 VCF",
+      "format": "vcf",
+      "exists": true,
+      "size": 1732,
+      "size_human": "1.7 KB"
+    },
+    {
+      "id": "index",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools.bcf.vcf.gz.tbi",
+      "description": "VCF 索引",
+      "format": "tbi",
+      "exists": true,
+      "size": 72,
+      "size_human": "72 B"
+    },
+    {
+      "id": "stats",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bcftools/runs/20261203_135502_bcftools_bcftools/outputs/bcftools_stats.txt",
+      "description": "bcftools 统计",
+      "format": "txt",
+      "exists": true,
+      "size": 3532,
+      "size_human": "3.4 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "records",
+      "label": "变异记录数",
+      "value": 0,
+      "display": "0",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "snps",
+      "label": "SNP 数",
+      "value": 0,
+      "display": "0",
+      "unit": "",
+      "reference": null,
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "indels",
+      "label": "Indel 数",
+      "value": 0,
+      "display": "0",
+      "unit": "",
+      "reference": null,
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "warn",
+    "triggered": [
+      {
+        "id": "no_records",
+        "level": "warning",
+        "title": "未检出变异",
+        "message": "bcftools 未输出任何变异记录。",
+        "suggestion": "检查覆盖度、比对质量、参考版本与 calling 参数。"
+      }
+    ],
+    "errors": []
+  },
+  "grade": "warn",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}

@@ -1,0 +1,24 @@
+schema_version: '1.0'
+tool: multiqc
+dataset: bam-rnaseq-airway
+title: MultiQC：真实 airway salmon quant 结果汇总
+description: 用 Bioconductor airway 包中真实的 salmon quant 输出目录运行 MultiQC，汇总样本质控与定量指标。
+inputs:
+- name: analysis_dir
+  path: airway/inst/extdata/quants
+  type: dir
+params:
+  filename: multiqc
+expect:
+  status: success
+  metrics:
+    samples: samples > 0
+steps:
+- title: 准备
+  text: 解压 airway 包，使用 inst/extdata/quants 下真实 salmon 输出。
+- title: 运行
+  text: biotools practice run multiqc。
+- title: 解读
+  text: MultiQC 自动识别 salmon 日志并汇总；检查 HTML 报告的样本数与模块数。
+runtime: short
+notes: salmon quant 输出来自 Bioconductor airway 包（GEO GSE52778），是真实工具输出，非手写数据。

@@ -1,0 +1,45 @@
+{
+  "tool": "multiqc",
+  "dataset": "bam-rnaseq-airway",
+  "source_run_id": "20261203_140150_multiqc_multiqc",
+  "source_status": "success",
+  "started_at": "2026-12-03T06:01:50+00:00",
+  "published_at": "2026-12-03T06:02:02+00:00",
+  "tool_version": "1.21",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "samples": "samples > 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "samples",
+      "label": "纳入样本数",
+      "value": 2,
+      "display": "2",
+      "unit": ""
+    },
+    {
+      "id": "modules",
+      "label": "检测到的模块数",
+      "value": null,
+      "display": "N/A",
+      "unit": ""
+    },
+    {
+      "id": "plot_groups",
+      "label": "图表组数",
+      "value": null,
+      "display": "N/A",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}

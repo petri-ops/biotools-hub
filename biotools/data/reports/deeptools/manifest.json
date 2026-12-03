@@ -1,0 +1,39 @@
+{
+  "tool": "deeptools",
+  "dataset": "bam-indexed-airway",
+  "source_run_id": "20261203_135633_deeptools_deeptools",
+  "source_status": "success",
+  "started_at": "2026-12-03T05:56:33+00:00",
+  "published_at": "2026-12-03T06:02:00+00:00",
+  "tool_version": "3.5.5",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "tracks": "tracks > 0",
+      "track_size": "track_size > 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "tracks",
+      "label": "生成的轨道数",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    },
+    {
+      "id": "track_size",
+      "label": "轨道文件大小",
+      "value": 17156,
+      "display": "17,156",
+      "unit": "bytes"
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}

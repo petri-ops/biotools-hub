@@ -1,0 +1,28 @@
+schema_version: "1.0"
+id: bed-yeast
+title: Yeast exon BED intervals (derived from SGD GTF)
+description: 从公开 SGD 酵母 GTF 派生的真实外显子 BED 区间，含 chrI/chrII 子集，用于区间运算练习。
+format: bed
+omics: [genomics]
+stages: [alignment_assembly, quantification]
+source:
+  type: other
+  url: https://www.yeastgenome.org/
+  license: "SGD public data"
+  provenance: >-
+    Derived from public SGD yeast GTF (gtf-yeast dataset) by scripts/derive_yeast_bed.py:
+    exon intervals converted to BED, chrI/chrII subsets for intersect. Deterministic.
+  citation: "SGD"
+files:
+  - name: bed_chrI.bed
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/bed_chrI.bed
+    sha256: 46815abe5a57b45450040e1ce52234f711ca785fd47f019dc0ad061635cb0084
+    size_bytes: 2678
+    unpack: none
+  - name: bed_chrII.bed
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/bed_chrII.bed
+    sha256: a4b6912ac5d2fc2b4440792db4bd4c8f9a3ab833a7737430600b1817b6c8a1ad
+    size_bytes: 2570
+    unpack: none
+tags: [bed, intervals, yeast]
+notes: 派生区间文件，由公开 GTF 确定性生成，可复现；非手写数据。

@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool: bcftools
+dataset: bam-indexed-airway
+title: bcftools：真实 airway RNA-seq BAM 变异检测
+description: 用带索引的真实 airway BAM 与 E. coli 参考基因组运行 bcftools mpileup/call，观察 VCF 记录与 SNP 数。
+inputs:
+- name: bam
+  path: airway/inst/extdata/SRR1039508_subset.bam
+  type: file
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+  dataset: fasta-ecoli-reference
+params:
+  threads: 2
+  max_depth: 100
+expect:
+  status: success
+  metrics:
+    records: records >= 0
+steps:
+- title: 准备
+  text: 数据集含真实 BAM 与 BAI 索引；参考基因组来自 NCBI RefSeq。
+- title: 运行
+  text: biotools practice run bcftools。
+- title: 解读
+  text: 注意这里用 E. coli 参考检测人 RNA-seq BAM，主要用于熟悉 mpileup/call 流程；真实变异分析需同源参考。
+runtime: short
+notes: 跨物种仅用于流程演示，不用于生物学结论；数据均为真实公开数据。
