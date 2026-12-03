@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203_174219_bwa-mem2_bwa-mem2",
+  "tool": {
+    "id": "bwa-mem2",
+    "name": "BWA-MEM2",
+    "version": "2.3",
+    "summary": "BWA-MEM 的高速多线程实现，用于短读参考基因组比对"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "bwa-mem2",
+  "started_at": "2026-12-03T09:42:19+00:00",
+  "finished_at": "2026-12-03T09:42:24+00:00",
+  "duration_sec": 4.821,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "r1",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r1/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    },
+    {
+      "name": "r2",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r2/R2.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1632797,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2:/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2 -v /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r1/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r1/R1.fastq.gz -v /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r2/R2.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r2/R2.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2 quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0 bash -lc 'bwa-mem2 index /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna > /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs/index.log 2>&1 && bwa-mem2 mem -t 2 /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r1/R1.fastq.gz /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r2/R2.fastq.gz > /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs/bwa-mem2.sam 2> /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs/bwa-mem2.log'",
+  "script": null,
+  "reproduce": "biotools run bwa-mem2 -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/reference/ecoli_ref.fna -i r1=/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r1/R1.fastq.gz -i r2=/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/inputs/r2/R2.fastq.gz -p threads=2 --sample bwa-mem2 --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "sam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs/bwa-mem2.sam",
+      "description": "比对结果 SAM",
+      "format": "sam",
+      "exists": true,
+      "size": 9877235,
+      "size_human": "9.4 MB"
+    },
+    {
+      "id": "mem_log",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/bwa-mem2/runs/20261203_174219_bwa-mem2_bwa-mem2/outputs/bwa-mem2.log",
+      "description": "比对日志",
+      "format": "log",
+      "exists": true,
+      "size": 3583,
+      "size_human": "3.5 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "alignment_sam",
+      "label": "比对 SAM",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
