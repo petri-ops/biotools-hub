@@ -492,11 +492,25 @@ def build_tool(site: Path, tool_id: str) -> None:
         f'<p class="lead">{esc(tool.summary)}</p></div>',
     ]
     if spec:
-        quick = f"biotools practice run {tool_id}" if practice else f"biotools run {tool_id} -i <input> ..."
+        input_args = " ".join(
+            f"-i {slot.name}=<{slot.format or 'path'}>"
+            + (",..." if slot.type == "files" else "")
+            for slot in spec.inputs[:4]
+        )
+        own_command = f"biotools run {tool_id} {input_args}".strip()
+        quick = f"biotools practice run {tool_id}" if practice else own_command
         parts += [
             '<section><div class="sec-kicker">01 / RUN</div><h2>运行命令</h2>',
-            f'<div class="codewrap"><pre><code>{esc(quick)}</code></pre></div>',
         ]
+        if practice:
+            parts += [
+                '<p><strong>真实数据一键运行</strong>（推荐）</p>',
+                f'<div class="codewrap"><pre><code>{esc(quick)}</code></pre></div>',
+                '<p><strong>用自己的数据</strong></p>',
+                f'<div class="codewrap"><pre><code>{esc(own_command)}</code></pre></div>',
+            ]
+        else:
+            parts += [f'<div class="codewrap"><pre><code>{esc(own_command)}</code></pre></div>']
         if practice:
             parts.append(
                 f'<p>真实数据练习：<code>{esc(practice.dataset)}</code>，自动下载校验、运行并检查指标。'
@@ -507,8 +521,9 @@ def build_tool(site: Path, tool_id: str) -> None:
         parts += [
             f'<p>瘦核心镜像：<code>{GHCR_IMAGE}</code>。'
             + (
-                f"本工具 spec 声明容器 <code>{esc(spec.execution.container)}</code>，"
-                "宿主机 CLI + Docker 会自动调用。"
+                f"本工具 spec 声明容器 <code>{esc(spec.execution.container)}</code>："
+                f"在宿主机安装 CLI + Docker 后，直接执行上面的 <code>biotools run {tool_id} …</code> "
+                "即可自动拉取并调用该工具容器，无需手写 docker run 命令。"
                 if spec.execution.container else "本工具暂无精确匹配的 biocontainers 镜像，用本地/Conda 安装。"
             )
             + "</p></section>",
