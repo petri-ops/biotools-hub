@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: spades
+name: SPAdes
+version: "4.3.0"
+summary: 短读基因组组装器，适合细菌与小型基因组
+homepage: https://github.com/ablab/spades
+repo: https://github.com/ablab/spades
+license: GPL-3.0
+omics: [genomics]
+stages: [alignment_assembly]
+tool_type: cli
+tags: [assembly, short-read]
+execution:
+  container: quay.io/biocontainers/spades:4.3.0--hde4eca7_2
+  container_runtime: docker
+  mode: command
+  command: >-
+    spades.py -1 {inputs.r1} -2 {inputs.r2} -o {outdir}/assembly -t {params.threads} --memory {params.memory} > {outdir}/spades.log 2>&1
+inputs:
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+  - {name: memory, type: int, default: 8, flag: "--memory", exclude_from_flags: true}
+outputs:
+  - {name: contigs, type: file, path: "assembly/contigs.fasta"}
+  - {name: log, type: file, path: "spades.log"}
+results:
+  - {id: contigs, path: "assembly/contigs.fasta", format: fasta, description: 组装 contigs, primary: true}
+metrics:
+  - id: contigs_file
+    label: 组装 contigs
+    type: int
+    source: {kind: files, file: "assembly/contigs.fasta*", aggregate: count}
+    reference: ">= 1"
+    meaning: SPAdes 组装 contigs 文件是否生成。
+interpretation:
+  rules:
+    - id: no_contigs
+      when: contigs_file < 1
+      level: critical
+      title: 未生成 contigs
+      message: SPAdes 未输出组装结果。
+      suggestion: 检查 reads 质量、内存与覆盖度。
+  disclaimer: 小数据仅验证流程，组装质量需 QUAST 等工具评估。
+report:
+  title: SPAdes 组装报告
