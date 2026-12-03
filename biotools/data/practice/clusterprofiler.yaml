@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool: clusterprofiler
+dataset: genes-gse122709
+title: clusterProfiler：真实 GEO 高表达基因 GO 富集
+description: 用从 GSE122709 真实计数矩阵派生的高表达基因列表运行 clusterProfiler GO BP 富集。
+inputs:
+- name: gene_list
+  path: top_genes.txt
+  type: file
+params:
+  orgdb: org.Hs.eg.db
+  key_type: SYMBOL
+  ontology: BP
+  pvalue_cutoff: 0.05
+  qvalue_cutoff: 0.2
+  readable: true
+expect:
+  status: success
+  metrics:
+    terms: terms > 0
+    significant_terms: significant_terms >= 0
+steps:
+- title: 准备
+  text: 从 GEO count matrix 派生真实高表达基因列表（300 个）。
+- title: 运行
+  text: biotools practice run clusterprofiler（需要 R/clusterProfiler/org.Hs.eg.db）。
+- title: 解读
+  text: GO BP 富集条目反映高表达基因的功能倾向；高表达基因偏向核糖体/代谢等基础过程很常见。
+runtime: medium
+notes: 基因列表从公开 GEO 数据确定性派生；本机无 R 时走 Binder/Colab notebook。
