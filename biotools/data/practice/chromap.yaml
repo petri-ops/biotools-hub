@@ -1,0 +1,32 @@
+schema_version: '1.0'
+tool: chromap
+dataset: fasta-ecoli-reference
+title: Chromap：真实 E. coli reads 比对流程
+description: 用真实 E. coli 参考与双端 reads 运行 Chromap，观察 BAM 输出。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+- name: r1
+  path: R1.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+- name: r2
+  path: R2.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    alignment_bam: alignment_bam >= 1
+steps:
+- title: 准备
+  text: 解压 E. coli 参考基因组与双端 reads。
+- title: 运行
+  text: biotools practice run chromap，容器内自动建索引再比对。
+- title: 解读
+  text: Chromap 面向染色质数据；普通 DNA-seq 仅用于流程验证。
+runtime: short
+notes: 数据来自 NCBI RefSeq GCF_000005845.2 与 ENA DRR205447。
