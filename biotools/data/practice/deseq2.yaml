@@ -1,0 +1,33 @@
+schema_version: '1.0'
+tool: deseq2
+dataset: counts-gse122709
+title: DESeq2：真实 GEO 卒中 RNA-seq 差异表达
+description: 用 GEO GSE122709 的真实基因计数矩阵与样本分组表运行 DESeq2，观察显著差异基因数与上下调比例。
+inputs:
+- name: counts
+  path: counts.txt
+  type: file
+- name: coldata
+  path: coldata.tsv
+  type: file
+params:
+  condition_column: condition
+  alpha: 0.05
+  lfc_threshold: 1.0
+expect:
+  status: success
+  metrics:
+    genes: genes > 0
+    tested: tested > 0
+    significant: significant >= 0
+steps:
+- title: 准备
+  text: 下载并校验 GEO count matrix，coldata 从 GEO series matrix 派生。
+- title: 运行
+  text: biotools practice run deseq2（需要 R/DESeq2；云端 notebook 已预装）。
+- title: 解读
+  text: 对比 D1/D2 与 NC 的显著差异基因；阈值与独立验证需结合论文与实验设计。
+runtime: medium
+notes: >-
+  数据是真实 GEO GSE122709（54,262 基因 × 15 样本）。本机无 R 时走 Binder/Colab notebook；
+  CLI 本地运行需自行安装 R + DESeq2。

@@ -1,0 +1,36 @@
+schema_version: "1.0"
+id: counts-gse122709
+title: GSE122709 raw gene counts + coldata (human PBMC stroke)
+description: >-
+  GEO GSE122709 的真实 RNA-seq 原始基因计数矩阵（54,262 基因 × 15 样本，D1/D2 缺血性卒中组与 NC 健康对照）
+  与从 GEO series matrix 派生的样本分组表。用于差异表达、富集与通路分析练习。
+format: count_matrix
+omics: [transcriptomics, immunomics]
+stages: [quantification, differential_analysis, statistical_testing]
+source:
+  type: ncbi
+  accession: GSE122709
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122709
+  license: "GEO public data; Brooks et al. 2018"
+  provenance: >-
+    GEO GSE122709; raw gene counts from GSE122709_all.counts.txt.gz (NCBI GEO FTP);
+    coldata derived from GSE122709_series_matrix.txt.gz sample_title and
+    sample_characteristics_ch1 (condition) via scripts/derive_gse122709_coldata.py.
+  citation: "GSE122709"
+files:
+  - name: counts.txt.gz
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122709/suppl/GSE122709_all.counts.txt.gz
+    sha256: 9049a8f63dc63df2127f629b5c06597c3b7e1a98a489fab7136e91d072451ce9
+    size_bytes: 812897
+    unpack: gzip
+    description: 原始基因计数矩阵，TSV，含表头与 15 个样本列
+  - name: coldata.tsv
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/GSE122709_coldata.tsv
+    sha256: a997390c4fb3308962d302515874248f33cfe6d3fe3e369807baf834275089cc
+    size_bytes: 407
+    unpack: none
+    description: 从 GEO series matrix 派生的样本分组表（sample, condition）
+tags: [rna-seq, count-matrix, gse122709, pbmc, stroke]
+notes: >-
+  coldata 是元数据派生文件，不是原始测序数据；由 scripts/derive_gse122709_coldata.py 从公开
+  GEO series matrix 生成，sha256 固定，可复现。计数矩阵来自 NCBI GEO 官方汇总文件。
