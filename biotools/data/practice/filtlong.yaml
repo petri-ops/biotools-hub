@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool: filtlong
+dataset: fastq-pe-ecoli
+title: Filtlong：真实 FASTQ 读长过滤流程
+description: 用真实 E. coli 双端 R1 FASTQ 运行 Filtlong，熟悉基于长度/质量的 reads 过滤输出。
+inputs:
+- name: reads
+  path: R1.fastq.gz
+  type: file
+params:
+  min_length: 50
+  keep_percent: 90
+  target_bases: 1000000
+expect:
+  status: success
+  metrics:
+    filtered_fastq: filtered_fastq >= 1
+steps:
+- title: 准备
+  text: 下载并校验 ENA DRR205447 R1 FASTQ。
+- title: 运行
+  text: biotools practice run filtlong。
+- title: 解读
+  text: Filtlong 面向长读；短读数据仅用于验证命令与输出格式，不代表生物学适用性。
+runtime: short
+notes: 数据来自 ENA DRR205447，清单含 URL、sha256、size、license 与 provenance。
