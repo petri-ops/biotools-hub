@@ -178,6 +178,12 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://macs3-project.github.io/MACS/",
         "command": "macs3 callpeak -t treatment.bam -c control.bam -f BAM -g hs -n macs3_out",
     },
+    "fasttree": {
+        "resource": "多序列比对文件（蛋白或核酸 FASTA/Phylip），至少多条同源序列",
+        "size": "依序列数与长度",
+        "source": "http://www.microbesonline.org/fasttree/",
+        "command": "FastTree -nt alignment.fa > tree.nwk",
+    },
     "vcftools": {
         "resource": "真实 VCF/BCF 文件（通常来自变异检测流程）",
         "size": "依样本与位点数量；可小至数百 KB",
