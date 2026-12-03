@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: stringtie
+name: StringTie
+version: "3.0.3"
+summary: 从 RNA-seq 比对结果进行转录本组装与表达定量
+homepage: https://ccb.jhu.edu/software/stringtie/
+repo: https://github.com/gpertea/stringtie
+license: GPL-2.0
+omics: [transcriptomics]
+stages: [quantification, alignment_assembly]
+tool_type: cli
+tags: [assembly, quantification, rna-seq]
+execution:
+  container: quay.io/biocontainers/stringtie:3.0.3--h29c0135_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    stringtie {inputs.bam} -G {inputs.gtf} -o {outdir}/{sample}_transcripts.gtf -p {params.threads} -l {sample} > {outdir}/stringtie.log 2>&1
+inputs:
+  - {name: bam, type: file, format: bam, required: true}
+  - {name: gtf, type: file, format: gtf, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-p", exclude_from_flags: true}
+outputs:
+  - {name: gtf, type: file, path: "{sample}_transcripts.gtf"}
+  - {name: log, type: file, path: "stringtie.log"}
+results:
+  - {id: gtf, path: "{sample}_transcripts.gtf", format: gtf, description: 组装转录本 GTF, primary: true}
+metrics:
+  - id: transcripts_gtf
+    label: 转录本 GTF
+    type: int
+    source: {kind: files, file: "*_transcripts.gtf", aggregate: count}
+    reference: ">= 1"
+    meaning: 组装转录本文件是否生成。
+interpretation:
+  rules:
+    - id: no_gtf
+      when: transcripts_gtf < 1
+      level: critical
+      title: 未生成转录本 GTF
+      message: StringTie 未输出转录本文件。
+      suggestion: 检查 BAM 与参考 GTF。
+  disclaimer: 转录本组装依赖注释质量与测序深度。
+report:
+  title: StringTie 报告
