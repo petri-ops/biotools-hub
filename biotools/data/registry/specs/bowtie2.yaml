@@ -1,0 +1,55 @@
+schema_version: "1.0"
+id: bowtie2
+name: Bowtie 2
+version: "2.5.5"
+summary: 短读序列到参考基因组的快速比对工具
+homepage: https://bowtie-bio.sourceforge.net/bowtie2/
+repo: https://github.com/BenLangmead/bowtie2
+license: GPL-3.0
+omics: [genomics, transcriptomics]
+stages: [alignment_assembly]
+tool_type: cli
+tags: [alignment, short-read]
+execution:
+  container: quay.io/biocontainers/bowtie2:2.5.5--h63e9258_2
+  container_runtime: docker
+  mode: command
+  command: >-
+    bowtie2-build {inputs.reference} {outdir}/ref_index > {outdir}/index.log 2>&1 && bowtie2 -x {outdir}/ref_index -1 {inputs.r1} -2 {inputs.r2} -p {params.threads} -S {outdir}/{sample}.sam > {outdir}/bowtie2.log 2>&1
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-p", exclude_from_flags: true}
+outputs:
+  - {name: sam, type: file, path: "{sample}.sam"}
+  - {name: index_log, type: file, path: "index.log"}
+  - {name: bowtie2_log, type: file, path: "bowtie2.log"}
+results:
+  - {id: sam, path: "{sample}.sam", format: sam, description: 比对结果 SAM, primary: true}
+  - {id: bowtie2_log, path: "bowtie2.log", format: log, description: 比对统计日志}
+metrics:
+  - id: alignment_sam
+    label: 比对 SAM
+    type: int
+    source: {kind: files, file: "*.sam", aggregate: count}
+    reference: ">= 1"
+    meaning: 比对结果 SAM 是否生成。
+  - id: aligned_reads
+    label: 比对 reads
+    type: int
+    source: {kind: regex, file: bowtie2_log, pattern: '^(\\d+) reads; of these:', group: 1}
+    reference: ">= 0"
+    meaning: bowtie2 日志中的总 reads 数。
+interpretation:
+  rules:
+    - id: no_sam
+      when: alignment_sam < 1
+      level: critical
+      title: 未生成 SAM
+      message: Bowtie2 未输出比对文件。
+      suggestion: 检查参考 FASTA 与 reads 格式。
+  disclaimer: 跨物种参考会导致低比对率；此处仅验证流程。
+report:
+  title: Bowtie2 比对报告
