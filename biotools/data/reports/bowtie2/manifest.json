@@ -1,0 +1,38 @@
+{
+  "tool": "bowtie2",
+  "dataset": "fasta-ecoli-reference",
+  "source_run_id": "20261203_174214_bowtie2_bowtie2",
+  "source_status": "success",
+  "started_at": "2026-12-03T09:42:14+00:00",
+  "published_at": "2026-12-03T09:42:38+00:00",
+  "tool_version": "2.5.5",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "alignment_sam": "alignment_sam >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "alignment_sam",
+      "label": "比对 SAM",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    },
+    {
+      "id": "aligned_reads",
+      "label": "比对 reads",
+      "value": null,
+      "display": "N/A",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
