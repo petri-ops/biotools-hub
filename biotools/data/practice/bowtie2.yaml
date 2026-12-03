@@ -1,0 +1,32 @@
+schema_version: '1.0'
+tool: bowtie2
+dataset: fasta-ecoli-reference
+title: Bowtie2：真实 E. coli reads 比对
+description: 用真实 E. coli K-12 参考与 ENA DRR205447 双端 reads 运行 Bowtie2，从建索引到 SAM 输出。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+- name: r1
+  path: R1.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+- name: r2
+  path: R2.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    alignment_sam: alignment_sam >= 1
+steps:
+- title: 准备
+  text: 解压 E. coli 参考与双端 reads。
+- title: 运行
+  text: biotools practice run bowtie2，容器内自动建索引再比对。
+- title: 解读
+  text: 用 bowtie2.log 查看总体比对率；ST131 reads 对 K-12 参考为跨菌株比对，率偏低属预期。
+runtime: short
+notes: 参考来自 NCBI RefSeq GCF_000005845.2，reads 来自 ENA DRR205447。
