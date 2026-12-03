@@ -46,7 +46,7 @@ jobs:
           name: wheel
           path: dist/*.whl
 
-  mkdocs:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -57,13 +57,9 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[docs]"
-      - name: Build MkDocs site
-        env:
-          NO_MKDOCS_2_WARNING: "1"
-        run: |
-          mkdir -p .mkdocs-src
-          mkdocs build --strict
+          pip install -e .
+      - name: Build site
+        run: python scripts/build_site.py --out site-mkdocs
       - name: Check internal links
         run: python scripts/check_site_links.py
 

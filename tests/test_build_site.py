@@ -1,0 +1,19 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_build_site_script_exists():
+    script = ROOT / "scripts" / "build_site.py"
+    assert script.is_file()
+    text = script.read_text(encoding="utf-8")
+    assert "BIOTOOLS / HUB" in text
+    assert "treemap" in text.lower()
+    assert "build_explanation" in text
+
+
+def test_link_checker_script_exists():
+    script = ROOT / "scripts" / "check_site_links.py"
+    assert script.is_file()
