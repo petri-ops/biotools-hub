@@ -1,0 +1,25 @@
+schema_version: "1.0"
+id: genes-gse122709
+title: GSE122709 top expressed genes (derived)
+description: 从 GEO GSE122709 真实计数矩阵派生的高表达基因列表，用于富集分析练习。
+format: gene_list
+omics: [transcriptomics]
+stages: [functional_analysis]
+source:
+  type: ncbi
+  accession: GSE122709
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122709
+  license: "GEO public data"
+  provenance: >-
+    Derived from GSE122709_all.counts.txt.gz by scripts/derive_gse122709_genes.py:
+    top 300 genes by mean count across 15 PBMC samples. Deterministic from public data.
+  citation: "GSE122709"
+files:
+  - name: top_genes.txt
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/GSE122709_top_genes.txt
+    sha256: 9b41055c5c68e465a87c1c7052c11219e9a350d284929f04c115b8df07a8b10f
+    size_bytes: 1819
+    unpack: none
+    description: 300 个高表达基因符号，每行一个
+tags: [gene-list, gse122709, enrichment]
+notes: 派生文件，由公开 GEO 数据确定性生成，可复现；非手写或合成数据。
