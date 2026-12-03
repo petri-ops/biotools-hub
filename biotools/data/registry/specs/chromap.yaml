@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: chromap
+name: Chromap
+version: "0.3.2"
+summary: 快速短读比对与染色质可及性/构象分析工具
+homepage: https://github.com/haowenz/chromap
+repo: https://github.com/haowenz/chromap
+license: BSD-3-Clause
+omics: [genomics, epigenomics]
+stages: [alignment_assembly]
+tool_type: cli
+tags: [alignment, chromatin]
+execution:
+  container: quay.io/biocontainers/chromap:0.3.2--h077b44d_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    chromap -i -r {inputs.reference} -o {outdir}/ref.index > {outdir}/index.log 2>&1 && chromap -x {outdir}/ref.index -r {inputs.reference} -1 {inputs.r1} -2 {inputs.r2} -o {outdir}/{sample}.bam -t {params.threads} > {outdir}/chromap.log 2>&1
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+outputs:
+  - {name: bam, type: file, path: "{sample}.bam"}
+  - {name: log, type: file, path: "chromap.log"}
+results:
+  - {id: bam, path: "{sample}.bam", format: bam, description: 比对结果 BAM, primary: true}
+metrics:
+  - id: alignment_bam
+    label: 比对 BAM
+    type: int
+    source: {kind: files, file: "*.bam", aggregate: count}
+    reference: ">= 1"
+    meaning: 比对结果 BAM 是否生成。
+interpretation:
+  rules:
+    - id: no_bam
+      when: alignment_bam < 1
+      level: critical
+      title: 未生成 BAM
+      message: Chromap 未输出比对文件。
+      suggestion: 检查参考索引与 reads 格式。
+  disclaimer: Chromap 面向染色质数据；普通 DNA-seq 仅用于流程验证。
+report:
+  title: Chromap 比对报告
