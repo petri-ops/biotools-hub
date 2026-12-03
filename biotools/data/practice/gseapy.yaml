@@ -1,0 +1,28 @@
+schema_version: '1.0'
+tool: gseapy
+dataset: genes-gse122709
+title: GSEApy：真实 GEO 高表达基因 Enrichr 富集
+description: 用从 GSE122709 真实计数矩阵派生的高表达基因列表运行 GSEApy Enrichr（KEGG 2021 Human）。
+inputs:
+- name: gene_list
+  path: top_genes.txt
+  type: file
+params:
+  method: enrichr
+  gene_sets: KEGG_2021_Human
+  pvalue_cutoff: 0.05
+  threads: 2
+expect:
+  status: success
+  metrics:
+    terms: terms > 0
+    significant_terms: significant_terms >= 0
+steps:
+- title: 准备
+  text: 从 GEO count matrix 派生真实高表达基因列表（300 个）。
+- title: 运行
+  text: biotools practice run gseapy（需要 Python gseapy；Enrichr 需联网）。
+- title: 解读
+  text: 对比 KEGG 与 GO 的富集结果，理解不同基因集库的侧重。
+runtime: medium
+notes: 基因列表从公开 GEO 数据确定性派生；非手写数据。
