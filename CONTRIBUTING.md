@@ -24,6 +24,9 @@ biotools portal build --out site
 
 ## 2. 新增一个工具（目录条目）
 
+> 项目内已固化 `add-biotools-tool` skill：`.codebuddy/skills/add-biotools-tool/SKILL.md`。
+> 新增/迁移/批量补工具时，优先按该 skill 的流程和规则执行；它汇总了 ToolSpec、真实数据、容器、练习包、说明型工具、报告/notebook 与站点发布的现行标准。
+
 1. 在 `biotools/data/registry/catalog/<domain>.yaml` 增加条目。
 2. 在 `biotools/data/registry/specs/<id>.yaml` 增加可运行规范（如果已有真实命令/参数）。
 3. 确认 `omics`、`stages` 使用 `biotools/data/registry/taxonomy.yaml` 中的 ID。
