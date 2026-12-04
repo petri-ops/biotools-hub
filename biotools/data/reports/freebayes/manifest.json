@@ -1,0 +1,31 @@
+{
+  "tool": "freebayes",
+  "dataset": "bam-ecoli-aligned",
+  "source_run_id": "20261204_131923_freebayes_freebayes",
+  "source_status": "success",
+  "started_at": "2026-12-04T05:19:23+00:00",
+  "published_at": "2026-12-04T05:19:39+00:00",
+  "tool_version": "1.3.10",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "vcf_file": "vcf_file >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "vcf_file",
+      "label": "变异 VCF",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
