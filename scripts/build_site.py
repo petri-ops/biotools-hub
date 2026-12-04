@@ -184,6 +184,12 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://iqtree.github.io/",
         "command": "iqtree2 -s alignment.fa -m MFP -B 1000 --prefix iqtree_out",
     },
+    "checkv": {
+        "resource": "CheckV 数据库（checkv download-database）与病毒/噬菌体 contigs FASTA",
+        "size": "数据库约数 GB",
+        "source": "https://bitbucket.org/berkeleylab/checkv/src/master/",
+        "command": "checkv end_to_end contigs.fa checkv_out -d /path/to/checkv_db -t 8",
+    },
     "fasttree": {
         "resource": "多序列比对文件（蛋白或核酸 FASTA/Phylip），至少多条同源序列",
         "size": "依序列数与长度",
