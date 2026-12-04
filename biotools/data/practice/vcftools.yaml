@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool: vcftools
+dataset: vcf-1000g-chr22
+title: VCFtools：真实 1000 Genomes 变异过滤
+description: 用真实 1000 Genomes chr22 基因型 VCF 运行 VCFtools，按质量与深度过滤并输出 recode VCF。
+inputs:
+- name: vcf
+  path: chr22.vcf
+  type: file
+params:
+  min_qual: 20
+  min_depth: 10
+expect:
+  status: success
+  metrics:
+    kept_variants: kept_variants >= 1
+steps:
+- title: 准备
+  text: 下载并校验 1000 Genomes chr22 16-16.5Mb 真实 VCF。
+- title: 运行
+  text: biotools practice run vcftools。
+- title: 解读
+  text: 过滤后 VCF 可用于下游群体遗传分析；QUAL/DP 阈值需按测序与 calling 流程调整。
+runtime: short
+notes: 数据来自 1000 Genomes Phase III，真实公开数据，清单含 URL、sha256、size、license 与 provenance。
