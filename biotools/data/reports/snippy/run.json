@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_155941_snippy_snippy",
+  "tool": {
+    "id": "snippy",
+    "name": "Snippy",
+    "version": "4.6.0",
+    "summary": "快速细菌基因组 SNP 检测与注释流程"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "snippy",
+  "started_at": "2026-12-04T07:59:41+00:00",
+  "finished_at": "2026-12-04T07:59:48+00:00",
+  "duration_sec": 7.142,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "r1",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r1/R1.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1390324,
+      "sha256": null
+    },
+    {
+      "name": "r2",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r2/R2.fastq.gz",
+      "format": "fastq",
+      "exists": true,
+      "size": 1632797,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy:/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy -v /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r1/R1.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r1/R1.fastq.gz -v /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r2/R2.fastq.gz:/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r2/R2.fastq.gz -w /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy quay.io/biocontainers/snippy:4.6.0--hdfd78af_6 bash -lc 'snippy --cpus 2 --ref /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/reference/ecoli_ref.fna --R1 /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r1/R1.fastq.gz --R2 /mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r2/R2.fastq.gz --outdir /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs/snippy --force > /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs/snippy.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run snippy -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/reference/ecoli_ref.fna -i r1=/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r1/R1.fastq.gz -i r2=/mnt/d/1.WorkDir/biotools/practice_runs/snippy/inputs/r2/R2.fastq.gz -p threads=2 --sample snippy --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "vcf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/snippy/runs/20261204_155941_snippy_snippy/outputs/snippy/snps.vcf",
+      "description": "SNP 检测结果 VCF",
+      "format": "vcf",
+      "exists": true,
+      "size": 4916,
+      "size_human": "4.8 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "snps_vcf",
+      "label": "SNP VCF",
+      "value": 3,
+      "display": "3",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
