@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: snippy
+name: Snippy
+version: "4.6.0"
+summary: 快速细菌基因组 SNP 检测与注释流程
+homepage: https://github.com/tseemann/snippy
+repo: https://github.com/tseemann/snippy
+license: GPL-3.0
+omics: [genomics, microbiomics]
+stages: [variant_calling, variant_annotation]
+tool_type: cli
+tags: [snp, bacteria, variant]
+execution:
+  container: quay.io/biocontainers/snippy:4.6.0--hdfd78af_6
+  container_runtime: docker
+  mode: command
+  command: >-
+    snippy --cpus {params.threads} --ref {inputs.reference} --R1 {inputs.r1} --R2 {inputs.r2} --outdir {outdir}/snippy --force > {outdir}/snippy.log 2>&1
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "--cpus", exclude_from_flags: true}
+outputs:
+  - {name: vcf, type: file, path: "snippy/snps.vcf"}
+  - {name: log, type: file, path: "snippy.log"}
+results:
+  - {id: vcf, path: "snippy/snps.vcf", format: vcf, description: SNP 检测结果 VCF, primary: true, preview: true}
+metrics:
+  - id: snps_vcf
+    label: SNP VCF
+    type: int
+    source: {kind: files, file: "snippy/snps.vcf*", aggregate: count}
+    reference: ">= 1"
+    meaning: Snippy SNP 结果 VCF 是否生成。
+interpretation:
+  rules:
+    - id: no_vcf
+      when: snps_vcf < 1
+      level: critical
+      title: 未生成 SNP VCF
+      message: Snippy 未输出 snps.vcf。
+      suggestion: 检查参考基因组与 reads 是否同源、质量是否足够。
+  disclaimer: 跨菌株比对会产生大量 SNP；真实解释需同源参考与严格质控。
+report:
+  title: Snippy SNP 分析报告
