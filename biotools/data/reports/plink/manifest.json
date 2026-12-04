@@ -1,0 +1,31 @@
+{
+  "tool": "plink",
+  "dataset": "plink-chr22",
+  "source_run_id": "20261204_160034_plink_plink",
+  "source_status": "success",
+  "started_at": "2026-12-04T08:00:34+00:00",
+  "published_at": "2026-12-04T08:00:46+00:00",
+  "tool_version": "1.90",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "freq_table": "freq_table >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "freq_table",
+      "label": "频率表",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
