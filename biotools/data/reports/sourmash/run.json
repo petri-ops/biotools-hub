@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_164439_sourmash_sourmash",
+  "tool": {
+    "id": "sourmash",
+    "name": "sourmash",
+    "version": "4.9.4",
+    "summary": "快速 k-mer 签名计算、比较与基因组相似性检索"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "sourmash",
+  "started_at": "2026-12-04T08:44:39+00:00",
+  "finished_at": "2026-12-04T08:44:41+00:00",
+  "duration_sec": 1.943,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash",
+  "inputs": [
+    {
+      "name": "sequence",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/inputs/sequence/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    }
+  ],
+  "params": {},
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash:/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash -v /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/inputs/sequence/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/inputs/sequence/ecoli_ref.fna -w /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash quay.io/biocontainers/sourmash:4.9.4--hdfd78af_0 bash -lc 'sourmash sketch dna -p k=21,num=1000 --name sourmash -o /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs/sourmash.sig /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/inputs/sequence/ecoli_ref.fna > /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs/sourmash.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run sourmash -i sequence=/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/inputs/sequence/ecoli_ref.fna --sample sourmash --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "signature",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/sourmash/runs/20261204_164439_sourmash_sourmash/outputs/sourmash.sig",
+      "description": "sourmash 签名文件",
+      "format": "sig",
+      "exists": true,
+      "size": 17099,
+      "size_human": "16.7 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "signature_file",
+      "label": "签名文件",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
