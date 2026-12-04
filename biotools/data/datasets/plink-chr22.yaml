@@ -1,0 +1,33 @@
+schema_version: "1.0"
+id: plink-chr22
+title: PLINK binary from 1000 Genomes chr22
+description: 由公开 1000 Genomes chr22 真实 VCF 经 PLINK 1.90 转换得到的 .bed/.bim/.fam 基因型数据。
+format: plink_binary
+omics: [genomics, population_genomics]
+stages: [gwas_analysis, qc_preprocessing]
+source:
+  type: other
+  url: https://www.cog-genomics.org/plink/1.9/
+  license: "1000 Genomes public data"
+  provenance: >-
+    Derived from public vcf-1000g-chr22 dataset by scripts/derive_plink_binary.py
+    using biocontainers plink 1.90 --make-bed. Deterministic from public data.
+  citation: "1000 Genomes Project Consortium"
+files:
+  - name: chr22.bed
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/plink_chr22/chr22.bed
+    sha256: 664b662416cf2a1eb2f3f7452d24ad36801b28b22f5e7967768f707e92523c4e
+    size_bytes: 3824237
+    unpack: none
+  - name: chr22.bim
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/plink_chr22/chr22.bim
+    sha256: b0ba03a0fb55808a3ec7b43c8ebc238bb875615d5663430248eaacb6af554234
+    size_bytes: 183050
+    unpack: none
+  - name: chr22.fam
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/plink_chr22/chr22.fam
+    sha256: fbda960fb539b8091b6e661fe228b8c92e5d733c60aa425c61ef9e2239608f9d
+    size_bytes: 62602
+    unpack: none
+tags: [plink, genotypes, 1000-genomes]
+notes: 派生基因型数据，非原始测序数据；由公开 VCF 与脚本确定性生成。
