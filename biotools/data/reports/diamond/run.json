@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_083946_diamond_diamond",
+  "tool": {
+    "id": "diamond",
+    "name": "DIAMOND",
+    "version": "2.2.9",
+    "summary": "高速蛋白序列比对与同源搜索工具"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "diamond",
+  "started_at": "2026-12-04T00:39:46+00:00",
+  "finished_at": "2026-12-04T00:39:47+00:00",
+  "duration_sec": 0.911,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond",
+  "inputs": [
+    {
+      "name": "query",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa",
+      "format": "fasta",
+      "exists": true,
+      "size": 1380,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond:/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond -v /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa:/mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa -w /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond quay.io/biocontainers/diamond:2.2.9--he361c42_0 bash -lc 'diamond makedb --in /mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa -d /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/ref > /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/makedb.log 2>&1 && diamond blastp -d /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/ref -q /mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa -o /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/diamond_hits.tsv -f 6 qseqid sseqid pident evalue --threads 2 > /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/blastp.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run diamond -i query=/mnt/d/1.WorkDir/biotools/practice_runs/diamond/inputs/query/spike.fa -p threads=2 --sample diamond --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "hits",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/diamond/runs/20261204_083946_diamond_diamond/outputs/diamond_hits.tsv",
+      "description": "同源命中表",
+      "format": "tsv",
+      "exists": true,
+      "size": 38,
+      "size_human": "38 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "hit_table",
+      "label": "命中表",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
