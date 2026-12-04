@@ -1,0 +1,27 @@
+schema_version: '1.0'
+tool: freebayes
+dataset: bam-ecoli-aligned
+title: FreeBayes：真实 E. coli 比对 BAM 变异检测
+description: 用真实 E. coli reads 比对得到的 BAM 与参考基因组运行 FreeBayes，检出真实 SNP/indel。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+  dataset: fasta-ecoli-reference
+- name: bam
+  path: ecoli_aligned.bam
+  type: file
+params: {}
+expect:
+  status: success
+  metrics:
+    vcf_file: vcf_file >= 1
+steps:
+- title: 准备
+  text: 数据集含真实 E. coli BAM 与 BAI；参考来自 NCBI RefSeq。
+- title: 运行
+  text: biotools practice run freebayes，容器内先 samtools faidx 建参考索引。
+- title: 解读
+  text: VCF 含真实测序 reads 检出的变异；ST131 reads 对 K-12 参考的变异较多属预期。
+runtime: short
+notes: BAM 由公开 ENA reads 与 NCBI 参考经 bowtie2/samtools 派生，脚本可复现。
