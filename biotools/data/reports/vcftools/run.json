@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_131359_vcftools_vcftools",
+  "tool": {
+    "id": "vcftools",
+    "name": "VCFtools",
+    "version": "0.1.17",
+    "summary": "VCF 质控、过滤、统计与格式转换的经典工具"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "vcftools",
+  "started_at": "2026-12-04T05:13:59+00:00",
+  "finished_at": "2026-12-04T05:14:24+00:00",
+  "duration_sec": 25.419,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools",
+  "inputs": [
+    {
+      "name": "vcf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/inputs/vcf/chr22.vcf",
+      "format": "vcf",
+      "exists": true,
+      "size": 62158281,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "min_qual": 20,
+    "min_depth": 10
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools:/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools -v /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/inputs/vcf/chr22.vcf:/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/inputs/vcf/chr22.vcf -w /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools quay.io/biocontainers/vcftools:0.1.17--pl5321h077b44d_0 bash -lc 'vcftools --vcf /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/inputs/vcf/chr22.vcf --minQ 20 --minDP 10 --recode --recode-INFO-all --out /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/outputs/vcftools_filtered'",
+  "script": null,
+  "reproduce": "biotools run vcftools -i vcf=/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/inputs/vcf/chr22.vcf -p min_qual=20 -p min_depth=10 --sample vcftools --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "filtered_vcf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/vcftools/runs/20261204_131359_vcftools_vcftools/outputs/vcftools_filtered.recode.vcf",
+      "description": "过滤后 VCF",
+      "format": "vcf",
+      "exists": true,
+      "size": 62158281,
+      "size_human": "59.3 MB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "kept_variants",
+      "label": "保留变异数",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 0",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
