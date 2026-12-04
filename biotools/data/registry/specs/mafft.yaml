@@ -1,7 +1,7 @@
 schema_version: "1.0"
 id: mafft
 name: MAFFT
-version: "7.526"
+version: "7.470"
 summary: 快速多序列比对，输出对齐 FASTA 与序列数统计
 homepage: https://mafft.cbrc.jp/alignment/software/
 license: BSD-3-Clause
@@ -9,6 +9,8 @@ omics: [phylogenomics, genomics, microbiomics]
 stages: [alignment_assembly, phylogenetic_analysis]
 tool_type: cli
 execution:
+  container: quay.io/biocontainers/mafft:7.470--h516909a_0
+  container_runtime: docker
   mode: command
   command: mafft --auto --thread {params.threads} {flags} {inputs.fasta} > {outputs.aln}
   post_commands:
