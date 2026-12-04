@@ -1,0 +1,32 @@
+schema_version: '1.0'
+tool: kallisto
+dataset: fasta-ecoli-reference
+title: kallisto：真实 E. coli reads 快速定量流程
+description: 用真实 E. coli 参考与双端 reads 运行 kallisto 建索引与伪比对，观察 abundance.tsv。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+- name: r1
+  path: R1.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+- name: r2
+  path: R2.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    abundance_table: abundance_table >= 1
+steps:
+- title: 准备
+  text: 解压 E. coli 参考与双端 reads。
+- title: 运行
+  text: biotools practice run kallisto。
+- title: 解读
+  text: 真实定量需转录组 FASTA；此处用基因组验证流程。
+runtime: short
+notes: 参考来自 NCBI RefSeq，reads 来自 ENA DRR205447。
