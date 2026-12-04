@@ -1,0 +1,39 @@
+{
+  "tool": "mafft",
+  "dataset": "msa-protein",
+  "source_run_id": "20261204_151627_mafft_mafft",
+  "source_status": "success",
+  "started_at": "2026-12-04T07:16:27+00:00",
+  "published_at": "2026-12-04T07:16:54+00:00",
+  "tool_version": "7.470",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "sequences": "sequences > 0",
+      "alignment_length": "alignment_length > 0"
+    }
+  },
+  "metrics": [
+    {
+      "id": "sequences",
+      "label": "序列数",
+      "value": 20,
+      "display": "20",
+      "unit": ""
+    },
+    {
+      "id": "alignment_length",
+      "label": "比对长度",
+      "value": 371,
+      "display": "371",
+      "unit": "bp"
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
