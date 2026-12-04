@@ -178,6 +178,12 @@ DB_REQUIRED: dict[str, dict[str, str]] = {
         "source": "https://macs3-project.github.io/MACS/",
         "command": "macs3 callpeak -t treatment.bam -c control.bam -f BAM -g hs -n macs3_out",
     },
+    "iqtree2": {
+        "resource": "多序列比对文件（FASTA/Phylip），需足够同源位点",
+        "size": "依序列数与长度",
+        "source": "https://iqtree.github.io/",
+        "command": "iqtree2 -s alignment.fa -m MFP -B 1000 --prefix iqtree_out",
+    },
     "fasttree": {
         "resource": "多序列比对文件（蛋白或核酸 FASTA/Phylip），至少多条同源序列",
         "size": "依序列数与长度",
