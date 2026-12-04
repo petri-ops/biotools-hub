@@ -71,6 +71,7 @@ tools:
     install: {bioconda: kallisto}
     io: {in: [fastq, fasta], out: [h5, tsv, json]}
     tags: [rna-seq, quantification, pseudoalignment]
+    wrapper: {status: runnable, spec: specs/kallisto.yaml}
 
   - id: rsem
     name: RSEM
