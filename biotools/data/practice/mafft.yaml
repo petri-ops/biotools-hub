@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool: mafft
+dataset: msa-protein
+title: MAFFT：真实蛋白序列多序列比对
+description: 用真实蛋白序列集运行 MAFFT --auto，观察比对序列数与比对长度。
+inputs:
+- name: fasta
+  path: protein_msa.fa
+  type: file
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    sequences: sequences > 0
+    alignment_length: alignment_length > 0
+steps:
+- title: 准备
+  text: 数据集含真实蛋白序列（已比对，MAFFT 会重新比对）。
+- title: 运行
+  text: biotools practice run mafft。
+- title: 解读
+  text: 输入已是 MSA，重新比对用于验证命令与输出格式。
+runtime: short
+notes: 序列来自公开 GitHub gist，真实公开数据。
