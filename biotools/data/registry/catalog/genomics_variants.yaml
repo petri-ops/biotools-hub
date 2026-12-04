@@ -130,6 +130,7 @@ tools:
     install: {bioconda: freebayes}
     io: {in: [bam, fasta], out: [vcf]}
     tags: [variant, bayesian]
+    wrapper: {status: runnable, spec: specs/freebayes.yaml}
 
   - id: deepvariant
     name: DeepVariant
