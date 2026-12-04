@@ -1,0 +1,24 @@
+schema_version: '1.0'
+tool: diamond
+dataset: protein-spike-sars-cov2
+title: DIAMOND：真实 spike 蛋白自比对流程
+description: 用真实 SARS-CoV-2 spike 蛋白 FASTA 建库并自比对，观察 hits TSV 格式。
+inputs:
+- name: query
+  path: spike.fa
+  type: file
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    hit_table: hit_table >= 1
+steps:
+- title: 准备
+  text: 下载并校验 NCBI RefSeq spike 蛋白 FASTA。
+- title: 运行
+  text: biotools practice run diamond。
+- title: 解读
+  text: 自比对仅验证流程，不代表真实同源关系。
+runtime: short
+notes: 数据来自 NCBI RefSeq，真实公开数据。
