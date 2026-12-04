@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_160034_plink_plink",
+  "tool": {
+    "id": "plink",
+    "name": "PLINK",
+    "version": "1.90",
+    "summary": "全基因组关联与群体遗传分析经典工具（PLINK 1.9）"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "plink",
+  "started_at": "2026-12-04T08:00:34+00:00",
+  "finished_at": "2026-12-04T08:00:35+00:00",
+  "duration_sec": 0.789,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink",
+  "inputs": [
+    {
+      "name": "bed",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bed/chr22.bed",
+      "format": "bed",
+      "exists": true,
+      "size": 3824237,
+      "sha256": null
+    },
+    {
+      "name": "bim",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bim/chr22.bim",
+      "format": "bim",
+      "exists": true,
+      "size": 183050,
+      "sha256": null
+    },
+    {
+      "name": "fam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/fam/chr22.fam",
+      "format": "fam",
+      "exists": true,
+      "size": 62600,
+      "sha256": null
+    }
+  ],
+  "params": {},
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink:/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink -v /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bed/chr22.bed:/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bed/chr22.bed -v /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bim/chr22.bim:/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bim/chr22.bim -v /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/fam/chr22.fam:/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/fam/chr22.fam -w /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink quay.io/biocontainers/plink:1.90--hb500b64_0 bash -lc 'cp /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bed/chr22.bed /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/data.bed && cp /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bim/chr22.bim /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/data.bim && cp /mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/fam/chr22.fam /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/data.fam && plink --bfile /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/data --freq --out /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/plink_freq > /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/plink.log 2>&1'",
+  "script": null,
+  "reproduce": "biotools run plink -i bed=/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bed/chr22.bed -i bim=/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/bim/chr22.bim -i fam=/mnt/d/1.WorkDir/biotools/practice_runs/plink/inputs/fam/chr22.fam --sample plink --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/plink/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "freq",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/plink/runs/20261204_160034_plink_plink/outputs/plink_freq.frq",
+      "description": "等位基因频率表",
+      "format": "tsv",
+      "exists": true,
+      "size": 507233,
+      "size_human": "495.3 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "freq_table",
+      "label": "频率表",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
