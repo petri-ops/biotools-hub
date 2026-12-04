@@ -1,0 +1,44 @@
+schema_version: "1.0"
+id: sourmash
+name: sourmash
+version: "4.9.4"
+summary: 快速 k-mer 签名计算、比较与基因组相似性检索
+homepage: https://sourmash.readthedocs.io/
+repo: https://github.com/dib-lab/sourmash
+license: BSD-3-Clause
+omics: [genomics, microbiomics]
+stages: [qc_preprocessing, benchmarking]
+tool_type: cli
+tags: [kmer, sketch, similarity]
+execution:
+  container: quay.io/biocontainers/sourmash:4.9.4--hdfd78af_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    sourmash sketch dna -p k=21,num=1000 --name {sample} -o {outdir}/{sample}.sig {inputs.sequence} > {outdir}/sourmash.log 2>&1
+inputs:
+  - {name: sequence, type: file, format: fasta, required: true}
+params: []
+outputs:
+  - {name: signature, type: file, path: "{sample}.sig"}
+  - {name: log, type: file, path: "sourmash.log"}
+results:
+  - {id: signature, path: "{sample}.sig", format: sig, description: sourmash 签名文件, primary: true}
+metrics:
+  - id: signature_file
+    label: 签名文件
+    type: int
+    source: {kind: files, file: "*.sig", aggregate: count}
+    reference: ">= 1"
+    meaning: sourmash 签名文件是否生成。
+interpretation:
+  rules:
+    - id: no_signature
+      when: signature_file < 1
+      level: critical
+      title: 未生成签名
+      message: sourmash 未输出 .sig 文件。
+      suggestion: 检查 FASTA 格式与 k-mer 参数。
+  disclaimer: 签名比较需同类 k-mer 参数与合适的规模。
+report:
+  title: sourmash 签名报告
