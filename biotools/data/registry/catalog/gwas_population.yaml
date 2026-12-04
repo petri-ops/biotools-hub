@@ -13,6 +13,7 @@ tools:
     install: {bioconda: plink}
     io: {in: [bed, bim, fam, vcf], out: [bed, bim, fam, assoc, log]}
     tags: [gwas, qc, ld, population]
+    wrapper: {status: runnable, spec: specs/plink.yaml}
 
   - id: plink2
     name: PLINK 2.0
