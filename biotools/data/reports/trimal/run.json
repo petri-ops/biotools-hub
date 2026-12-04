@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_151614_trimal_trimal",
+  "tool": {
+    "id": "trimal",
+    "name": "trimAl",
+    "version": "1.5.1",
+    "summary": "多序列比对的自动修剪与质量过滤"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "trimal",
+  "started_at": "2026-12-04T07:16:14+00:00",
+  "finished_at": "2026-12-04T07:16:26+00:00",
+  "duration_sec": 11.549,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal",
+  "inputs": [
+    {
+      "name": "alignment",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/inputs/alignment/protein_msa.fa",
+      "format": "fasta",
+      "exists": true,
+      "size": 8007,
+      "sha256": null
+    }
+  ],
+  "params": {},
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal:/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal -v /mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/trimal/inputs/alignment/protein_msa.fa:/mnt/d/1.WorkDir/biotools/practice_runs/trimal/inputs/alignment/protein_msa.fa -w /mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal quay.io/biocontainers/trimal:1.5.1--h9948957_0 bash -lc 'trimal -in /mnt/d/1.WorkDir/biotools/practice_runs/trimal/inputs/alignment/protein_msa.fa -out /mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/outputs/trimal_trimmed.fa -automated1'",
+  "script": null,
+  "reproduce": "biotools run trimal -i alignment=/mnt/d/1.WorkDir/biotools/practice_runs/trimal/inputs/alignment/protein_msa.fa --sample trimal --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "trimmed",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/trimal/runs/20261204_151614_trimal_trimal/outputs/trimal_trimmed.fa",
+      "description": "修剪后多序列比对",
+      "format": "fasta",
+      "exists": true,
+      "size": 1926,
+      "size_human": "1.9 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "trimmed_alignment",
+      "label": "修剪后比对",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
