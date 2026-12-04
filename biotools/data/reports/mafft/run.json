@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_151627_mafft_mafft",
+  "tool": {
+    "id": "mafft",
+    "name": "MAFFT",
+    "version": "7.470",
+    "summary": "快速多序列比对，输出对齐 FASTA 与序列数统计"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "mafft",
+  "started_at": "2026-12-04T07:16:27+00:00",
+  "finished_at": "2026-12-04T07:16:27+00:00",
+  "duration_sec": 0.747,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft",
+  "inputs": [
+    {
+      "name": "fasta",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa",
+      "format": "fasta",
+      "exists": true,
+      "size": 8007,
+      "sha256": null
+    }
+  ],
+  "params": {
+    "threads": 2,
+    "maxiterate": null,
+    "ep": null,
+    "anysymbol": false
+  },
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa -w /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft quay.io/biocontainers/mafft:7.470--h516909a_0 bash -lc 'mafft --auto --thread 2  /mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta && grep -c '\"'\"'^>'\"'\"' /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/sequence_count.txt && awk '\"'\"'BEGIN{s=0;l=0}/^>/{if(n>0 && l>s)s=l;n++;l=0;next}{l+=length($0)}END{if(l>s)s=l;print s}'\"'\"' /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/alignment_length.txt'",
+  "script": null,
+  "reproduce": "biotools run mafft -i fasta=/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa -p threads=2 -p anysymbol=False --sample mafft --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "aln",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta",
+      "description": "多序列比对结果",
+      "format": "fasta",
+      "exists": true,
+      "size": 8287,
+      "size_human": "8.1 KB"
+    },
+    {
+      "id": "count",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/sequence_count.txt",
+      "description": "序列数",
+      "format": "txt",
+      "exists": true,
+      "size": 3,
+      "size_human": "3 B"
+    },
+    {
+      "id": "length",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/alignment_length.txt",
+      "description": "比对长度",
+      "format": "txt",
+      "exists": true,
+      "size": 4,
+      "size_human": "4 B"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "sequences",
+      "label": "序列数",
+      "value": 20,
+      "display": "20",
+      "unit": "",
+      "reference": ">= 3",
+      "error": null,
+      "required": false
+    },
+    {
+      "id": "alignment_length",
+      "label": "比对长度",
+      "value": 371,
+      "display": "371",
+      "unit": "bp",
+      "reference": null,
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
