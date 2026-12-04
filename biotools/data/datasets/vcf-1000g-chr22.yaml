@@ -1,0 +1,25 @@
+schema_version: "1.0"
+id: vcf-1000g-chr22
+title: 1000 Genomes chr22:16-16.5Mb genotype VCF
+description: 1000 Genomes Phase III 真实基因型 VCF，chr22 16-16.5Mb 区间，6109 个变异，来自 vcflib 公开样本集。
+format: vcf
+omics: [genomics, population_genomics]
+stages: [variant_calling, qc_preprocessing]
+source:
+  type: other
+  url: https://github.com/vcflib/vcflib/tree/master/samples
+  license: "1000 Genomes public data (no restrictions)"
+  provenance: >-
+    1000 Genomes Project Phase III v5a release; chr22 16-16.5Mb subset distributed
+    as a public sample file in the vcflib GitHub repository. Downloaded from
+    raw.githubusercontent.com and checksum-pinned.
+  citation: "1000 Genomes Project Consortium"
+files:
+  - name: chr22.vcf.gz
+    url: https://raw.githubusercontent.com/vcflib/vcflib/master/samples/1kg-phaseIII-v5a.20130502.genotypes.chr22-16-16.5mb.vcf.gz
+    sha256: dc51bb225c075f451f9387a98f12b358b46276a8089181dcc2def43fcbe6b5e8
+    size_bytes: 913171
+    unpack: gzip
+    description: 压缩 VCF（gzip 解压后 6109 个变异位点）
+tags: [vcf, 1000-genomes, genotypes, chr22]
+notes: 真实公开数据；不含合成/手写位点。
