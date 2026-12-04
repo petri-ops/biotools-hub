@@ -1,0 +1,23 @@
+schema_version: '1.0'
+tool: trimal
+dataset: msa-protein
+title: trimAl：真实蛋白 MSA 自动修剪
+description: 用真实蛋白多序列比对运行 trimAl -automated1，观察修剪后比对文件。
+inputs:
+- name: alignment
+  path: protein_msa.fa
+  type: file
+params: {}
+expect:
+  status: success
+  metrics:
+    trimmed_alignment: trimmed_alignment >= 1
+steps:
+- title: 准备
+  text: 数据集含由真实公开序列经 MAFFT 比对得到的 MSA。
+- title: 运行
+  text: biotools practice run trimal。
+- title: 解读
+  text: automated1 适用于蛋白比对；此 MSA 来源非单一同源家族，仅验证流程。
+runtime: short
+notes: 派生 MSA 由公开序列与 MAFFT 生成，脚本可复现，非合成数据。
