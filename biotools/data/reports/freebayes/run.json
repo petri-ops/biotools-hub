@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204_131923_freebayes_freebayes",
+  "tool": {
+    "id": "freebayes",
+    "name": "FreeBayes",
+    "version": "1.3.10",
+    "summary": "单倍型感知的贝叶斯变异检测工具"
+  },
+  "status": "success",
+  "backend": "local",
+  "sample": "freebayes",
+  "started_at": "2026-12-04T05:19:23+00:00",
+  "finished_at": "2026-12-04T05:19:25+00:00",
+  "duration_sec": 1.502,
+  "outdir": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs",
+  "run_dir": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes",
+  "inputs": [
+    {
+      "name": "reference",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna",
+      "format": "fasta",
+      "exists": true,
+      "size": 4699745,
+      "sha256": null
+    },
+    {
+      "name": "bam",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam",
+      "format": "bam",
+      "exists": true,
+      "size": 2961796,
+      "sha256": null
+    }
+  ],
+  "params": {},
+  "command": "docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes:/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes -v /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna:/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna -v /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam:/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam -v /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam.bai:/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam.bai -w /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes quay.io/biocontainers/freebayes:1.3.10--h3752d28_1 bash -lc 'samtools faidx /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna 2>> /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs/freebayes.log && freebayes -f /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam > /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs/freebayes.vcf 2>> /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs/freebayes.log'",
+  "script": null,
+  "reproduce": "biotools run freebayes -i reference=/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/reference/ecoli_ref.fna -i bam=/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/inputs/bam/ecoli_aligned.bam --sample freebayes --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs",
+  "execution": {
+    "exit_code": 0,
+    "stdout_path": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/stdout.log",
+    "stderr_path": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/stderr.log",
+    "remote_workdir": null,
+    "dry_run": false,
+    "extra": {}
+  },
+  "outputs": [
+    {
+      "id": "vcf",
+      "path": "/mnt/d/1.WorkDir/biotools/practice_runs/freebayes/runs/20261204_131923_freebayes_freebayes/outputs/freebayes.vcf",
+      "description": "变异检测结果 VCF",
+      "format": "vcf",
+      "exists": true,
+      "size": 182671,
+      "size_human": "178.4 KB"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "vcf_file",
+      "label": "变异 VCF",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "reference": ">= 1",
+      "error": null,
+      "required": false
+    }
+  ],
+  "rules": {
+    "grade": "pass",
+    "triggered": [],
+    "errors": []
+  },
+  "grade": "pass",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "hostname": "DESKTOP-N94BLO7",
+    "biotools_version": "0.1.0"
+  },
+  "llm": null,
+  "llm_error": null,
+  "reports": {
+    "markdown": "report.md",
+    "html": "report.html"
+  }
+}
