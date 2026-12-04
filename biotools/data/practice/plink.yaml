@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool: plink
+dataset: plink-chr22
+title: PLINK：真实 1000 Genomes 等位基因频率
+description: 用公开 1000 Genomes chr22 派生 PLINK binary 运行 --freq，观察等位基因频率表。
+inputs:
+- name: bed
+  path: chr22.bed
+  type: file
+- name: bim
+  path: chr22.bim
+  type: file
+- name: fam
+  path: chr22.fam
+  type: file
+params: {}
+expect:
+  status: success
+  metrics:
+    freq_table: freq_table >= 1
+steps:
+- title: 准备
+  text: 数据集含真实 VCF 派生的 .bed/.bim/.fam 三件套。
+- title: 运行
+  text: biotools practice run plink。
+- title: 解读
+  text: .frq 表可用于质控与群体频率比较；采样设计影响解释。
+runtime: short
+notes: 数据来自 1000 Genomes Phase III，经 PLINK 1.90 确定性转换。
