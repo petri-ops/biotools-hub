@@ -365,6 +365,7 @@ tools:
     install: {bioconda: snippy}
     io: {in: [fastq, fasta, gff], out: [vcf, aln, txt]}
     tags: [snp, bacteria, outbreak, phylogeny]
+    wrapper: {status: runnable, spec: specs/snippy.yaml}
 
   - id: qiime2
     name: QIIME 2
