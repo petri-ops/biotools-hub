@@ -1,0 +1,23 @@
+schema_version: '1.0'
+tool: sourmash
+dataset: fasta-ecoli-reference
+title: sourmash：真实 E. coli 基因组签名
+description: 用真实 E. coli K-12 参考基因组运行 sourmash sketch，生成 21-mer 签名文件。
+inputs:
+- name: sequence
+  path: ecoli_ref.fna
+  type: file
+params: {}
+expect:
+  status: success
+  metrics:
+    signature_file: signature_file >= 1
+steps:
+- title: 准备
+  text: 解压 NCBI RefSeq E. coli K-12 参考基因组。
+- title: 运行
+  text: biotools practice run sourmash。
+- title: 解读
+  text: .sig 可用于 sourmash compare 与数据库检索；签名规模影响比较精度。
+runtime: short
+notes: 数据来自 NCBI RefSeq GCF_000005845.2，真实公开数据。
