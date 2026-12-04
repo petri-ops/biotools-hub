@@ -1,0 +1,45 @@
+schema_version: "1.0"
+id: diamond
+name: DIAMOND
+version: "2.2.9"
+summary: 高速蛋白序列比对与同源搜索工具
+homepage: https://github.com/bbuchfink/diamond
+repo: https://github.com/bbuchfink/diamond
+license: GPL-3.0
+omics: [proteomics, genomics]
+stages: [functional_analysis, alignment_assembly]
+tool_type: cli
+tags: [homology, protein, alignment]
+execution:
+  container: quay.io/biocontainers/diamond:2.2.9--he361c42_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    diamond makedb --in {inputs.query} -d {outdir}/ref > {outdir}/makedb.log 2>&1 && diamond blastp -d {outdir}/ref -q {inputs.query} -o {outdir}/{sample}_hits.tsv -f 6 qseqid sseqid pident evalue --threads {params.threads} > {outdir}/blastp.log 2>&1
+inputs:
+  - {name: query, type: file, format: fasta, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "--threads", exclude_from_flags: true}
+outputs:
+  - {name: hits, type: file, path: "{sample}_hits.tsv"}
+  - {name: log, type: file, path: "blastp.log"}
+results:
+  - {id: hits, path: "{sample}_hits.tsv", format: tsv, description: 同源命中表, primary: true, preview: true}
+metrics:
+  - id: hit_table
+    label: 命中表
+    type: int
+    source: {kind: files, file: "*_hits.tsv", aggregate: count}
+    reference: ">= 1"
+    meaning: DIAMOND 命中表是否生成。
+interpretation:
+  rules:
+    - id: no_hits
+      when: hit_table < 1
+      level: critical
+      title: 未生成命中表
+      message: DIAMOND 未输出 hits TSV。
+      suggestion: 检查蛋白 FASTA 与线程参数。
+  disclaimer: 自比对仅验证流程，无生物学同源意义。
+report:
+  title: DIAMOND 同源搜索报告
