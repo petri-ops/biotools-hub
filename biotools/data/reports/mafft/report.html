@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAFFT 分析报告 · 20261204_151627_mafft_mafft</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --ink: #17212b; --muted: #667085;
+    --line: #e4e9f0; --accent: #1565c0; --pass: #1b7f4b;
+    --warn: #b26a00; --fail: #b42318; --info: #475467;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+  header.hero { background: linear-gradient(135deg, #0d2b4e, #1565c0);
+                color: #fff; border-radius: 16px; padding: 28px 32px; }
+  header.hero h1 { margin: 0 0 8px; font-size: 30px; }
+  header.hero .meta { color: #d6e4f7; font-size: 14px; }
+  header.hero .lede { margin: 12px 0 0; font-size: 15px; color: #eaf2ff; }
+  .badges { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px;
+           font-size: 13px; font-weight: 600; background: rgba(255,255,255,.16); }
+  .badge.pass { background: var(--pass); } .badge.warn { background: var(--warn); }
+  .badge.fail, .badge.error { background: var(--fail); } .badge.info { background: var(--info); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 14px; margin: 20px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .stat .value { font-size: 20px; font-weight: 700; margin-top: 4px; word-break: break-all; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+            padding: 22px 24px; margin-top: 18px; }
+  section.layer-1 { border-top: 4px solid #1565c0; }
+  section.layer-2 { border-top: 4px solid #1b7f4b; }
+  section.layer-3 { border-top: 4px solid #b26a00; }
+  h2 { font-size: 19px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  p { margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: #fafbfc; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
+        overflow-x: auto; font-size: 12.5px; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  .rule { border-left: 4px solid var(--line); padding: 8px 14px; margin: 10px 0; background: #fafbfc; }
+  .rule.warning { border-color: var(--warn); } .rule.critical { border-color: var(--fail); }
+  .rule.good { border-color: var(--pass); } .rule.info { border-color: var(--info); }
+  .muted { color: var(--muted); }
+  .note { background: #f0f6ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>MAFFT 分析报告</h1>
+    <div class="meta">Run ID <code style="background:rgba(255,255,255,.15);color:#fff">20261204_151627_mafft_mafft</code>
+      · 样本 mafft · 后端 local · 2026-12-04T07:16:27+00:00</div>
+    <p class="lede">快速多序列比对，输出对齐 FASTA 与序列数统计</p>
+    <div class="badges">
+      <span class="badge pass">质控：通过</span>
+      <span class="badge">成功</span>
+      <span class="badge">mafft v7.470</span>
+      <span class="badge">解释来源：rule_engine</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="stat"><div class="label">状态</div><div class="value">成功</div></div>
+    <div class="stat"><div class="label">耗时</div><div class="value">0.7 s</div></div>
+    <div class="stat"><div class="label">指标数</div><div class="value">2</div></div>
+    <div class="stat"><div class="label">触发规则</div><div class="value">0</div></div>
+  </div>
+
+  <section>
+    <h2>0. 一页速览</h2>
+    <table>
+      <tr><th>关键指标</th><th>数值</th><th>参考阈值</th></tr>
+      <tr><td>序列数</td><td><strong>20</strong></td><td>>= 3</td></tr>
+      <tr><td>比对长度</td><td><strong>371</strong></td><td>-</td></tr>
+    </table>
+      <p class="muted">未触发警告或严重规则。请结合核心指标与结果文件综合判断。</p>
+  </section>
+
+  <section class="layer-1">
+    <h2>1. 原理层：这个工具是什么、怎么工作</h2>
+    <h3>1.1 工具定位</h3>
+    <p>快速多序列比对，输出对齐 FASTA 与序列数统计</p>
+    <h3>1.2 解决什么问题</h3>
+    <p>MAFFT面向系统发育与比较基因组、基因组学、微生物组学数据，用于比对与组装、系统发育分析环节。快速多序列比对，输出对齐 FASTA 与序列数统计。</p>
+    <h3>1.3 核心原理</h3>
+    <p>以命令行调用方式运行，读取fasta，产出结果文件；通过 threads、maxiterate、ep、anysymbol 等参数控制处理行为。结果由 序列数、比对长度 等指标刻画，判定依据来自 spec 中声明的解读规则。</p>
+    <h3>1.4 输入 → 处理 → 输出</h3>
+    <ol><li>输入：fasta（fasta）</li><li>处理：命令行调用，使用 spec 声明的命令模板</li><li>输出：aln（file）、count（file）、length（file）</li><li>结果文件：aln（多序列比对结果）、count（序列数）、length（比对长度）</li></ol>
+    <h3>1.5 适用组学与分析阶段</h3>
+    <table>
+      <tr><th>组学</th><td>系统发育与比较基因组、基因组学、微生物组学</td></tr>
+      <tr><th>分析阶段</th><td>比对与组装、系统发育分析</td></tr>
+      <tr><th>工具类型</th><td>命令行工具</td></tr>
+    </table>
+    <h3>参考来源</h3>
+    <ul><li><a href="https://mafft.cbrc.jp/alignment/software/" target="_blank" rel="noopener">项目主页 ↗</a></li></ul>
+  </section>
+
+  <section class="layer-2">
+    <h2>2. 结果层：本次运行得到了什么</h2>
+    <h3>2.1 运行信息</h3>
+    <table>
+      <tr><th>工具</th><td>MAFFT <code>mafft</code> v7.470</td></tr>
+      <tr><th>开始 / 结束</th><td>2026-12-04T07:16:27+00:00 → 2026-12-04T07:16:27+00:00</td></tr>
+      <tr><th>输出目录</th><td><code>/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs</code></td></tr>
+      <tr><th>退出码</th><td>0</td></tr>
+    </table>
+    <h3>输入</h3>
+    <table>
+      <tr><th>名称</th><th>路径</th><th>格式</th><th>大小</th></tr>
+      <tr><td>fasta</td><td><code>/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa</code></td><td>fasta</td><td>7.8 KB</td></tr>
+    </table>
+    <h3>参数</h3>
+    <table>
+      <tr><th>参数</th><th>值</th></tr>
+      <tr><td><code>threads</code></td><td>2</td></tr>
+      <tr><td><code>maxiterate</code></td><td>-</td></tr>
+      <tr><td><code>ep</code></td><td>-</td></tr>
+      <tr><td><code>anysymbol</code></td><td>False</td></tr>
+    </table>
+
+    <h3>2.2 核心指标</h3>
+    <table>
+      <tr><th>指标</th><th>数值</th><th>参考/阈值</th><th>含义</th><th>说明</th></tr>
+      <tr>
+        <td>序列数 <code>sequences</code></td>
+        <td><strong>20</strong></td>
+        <td>>= 3</td>
+        <td>序列数：从 count 提取，参考阈值 >= 3，相关规则：序列数过少。</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td>比对长度 <code>alignment_length</code></td>
+        <td><strong>371</strong></td>
+        <td>-</td>
+        <td>比对长度：从 length 提取，相关规则：比对长度偏短。</td>
+        <td>bp</td>
+      </tr>
+    </table>
+
+    <h3>2.3 规则解读</h3>
+      <p class="muted">所有内置规则均未触发。阈值是通用经验值，不应替代人工审查。</p>
+
+    <h3>2.4 结果文件</h3>
+    <table>
+      <tr><th>结果</th><th>文件</th><th>格式</th><th>大小</th><th>说明</th></tr>
+      <tr>
+        <td><code>aln</code></td>
+        <td><code>/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta</code></td>
+        <td>fasta</td><td>8.1 KB</td><td>多序列比对结果</td>
+      </tr>
+      <tr>
+        <td><code>count</code></td>
+        <td><code>/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/sequence_count.txt</code></td>
+        <td>txt</td><td>3 B</td><td>序列数</td>
+      </tr>
+      <tr>
+        <td><code>length</code></td>
+        <td><code>/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/alignment_length.txt</code></td>
+        <td>txt</td><td>4 B</td><td>比对长度</td>
+      </tr>
+    </table>
+
+    <h3>2.5 数据预览</h3>
+      <p class="muted">本次运行未配置表格预览，或结果文件为空。</p>
+
+    <h3>2.6 LLM 辅助解读</h3>
+      <p class="muted">未启用 LLM 辅助解读。可使用 <code>biotools report 20261204_151627_mafft_mafft --llm</code> 重新生成。</p>
+  </section>
+
+  <section class="layer-3">
+    <h2>3. 应用层：什么时候用、边界在哪</h2>
+    <h3>3.1 适用场景</h3>
+    <ul><li>快速多序列比对，输出对齐 FASTA 与序列数统计</li><li>适用组学：系统发育与比较基因组、基因组学、微生物组学；适用分析阶段：比对与组装、系统发育分析。</li></ul>
+    <h3>3.2 使用边界</h3>
+    <ul><li>多序列比对质量需结合 trimAl 修剪、比对可视化与树支持率评估。</li><li>触发「序列数过少」时需复核：检查 FASTA 输入、去冗余与同源筛选；过少序列不适合系统发育。</li><li>触发「比对长度偏短」时需复核：检查序列完整性、比对模式与是否包含过短片段。</li></ul>
+    <h3>3.3 上下游衔接</h3>
+    <p>上游需提供fasta输入；产出结果文件，可作为后续分析或报告的输入。</p>
+    <h3>3.4 注意事项</h3>
+    <ul><li>解读规则中的阈值是领域经验值，不构成临床诊断或生物学结论。</li><li>指标从工具输出文件自动提取；工具版本、参考资源或参数变化可能导致提取失败，报告中会显示 N/A。</li><li>本报告用于质量控制与结果概览，不替代统计审阅、实验验证或专业判断。</li></ul>
+  </section>
+
+  <section>
+    <h2>4. 复现与追溯</h2>
+    <pre>biotools run mafft -i fasta=/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa -p threads=2 -p anysymbol=False --sample mafft --backend local --outdir /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs</pre>
+    <p class="muted">原始执行命令：</p>
+    <pre>docker run --rm -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs -v /mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa:/mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa -w /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft quay.io/biocontainers/mafft:7.470--h516909a_0 bash -lc 'mafft --auto --thread 2  /mnt/d/1.WorkDir/biotools/practice_runs/mafft/inputs/fasta/protein_msa.fa > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta && grep -c '"'"'^>'"'"' /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/sequence_count.txt && awk '"'"'BEGIN{s=0;l=0}/^>/{if(n>0 && l>s)s=l;n++;l=0;next}{l+=length($0)}END{if(l>s)s=l;print s}'"'"' /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/mafft.aln.fasta > /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/outputs/alignment_length.txt'</pre>
+<p class="muted">stdout: /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/stdout.log · stderr: /mnt/d/1.WorkDir/biotools/practice_runs/mafft/runs/20261204_151627_mafft_mafft/stderr.log</p>  </section>
+
+  <section>
+    <h2>5. 说明与限制</h2>
+    <p class="muted">多序列比对质量需结合 trimAl 修剪、比对可视化与树支持率评估。</p>
+    <ul class="muted">
+      <li>指标由 mafft 的输出文件自动解析；输入、参考版本或参数变化可能使阈值解释失效。</li>
+      <li>原理、场景与边界由规则引擎从 spec 已有字段拼装，或采用人工审核的覆盖文本，不含模型生成的生物学结论。</li>
+      <li>本报告用于质量控制与结果概览，不替代统计审阅、实验验证或临床诊断。</li>
+    </ul>
+  </section>
+
+  <footer>biotools-hub · MAFFT v7.470 · 2026-12-04T07:16:27+00:00</footer>
+</div>
+</body>
+</html>
