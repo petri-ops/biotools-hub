@@ -1,0 +1,31 @@
+{
+  "tool": "trimal",
+  "dataset": "msa-protein",
+  "source_run_id": "20261204_151614_trimal_trimal",
+  "source_status": "success",
+  "started_at": "2026-12-04T07:16:14+00:00",
+  "published_at": "2026-12-04T07:16:53+00:00",
+  "tool_version": "1.5.1",
+  "grade": "pass",
+  "practice_checks": {
+    "status": "success",
+    "metrics": {
+      "trimmed_alignment": "trimmed_alignment >= 1"
+    }
+  },
+  "metrics": [
+    {
+      "id": "trimmed_alignment",
+      "label": "修剪后比对",
+      "value": 1,
+      "display": "1",
+      "unit": ""
+    }
+  ],
+  "tool_install": {
+    "url": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "provenance": "Real run of a public practice dataset. Raw data is not committed; see the dataset manifest for URL, sha256, size, license and provenance."
+}
