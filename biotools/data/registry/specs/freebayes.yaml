@@ -1,0 +1,45 @@
+schema_version: "1.0"
+id: freebayes
+name: FreeBayes
+version: "1.3.10"
+summary: 单倍型感知的贝叶斯变异检测工具
+homepage: https://github.com/freebayes/freebayes
+repo: https://github.com/freebayes/freebayes
+license: MIT
+omics: [genomics]
+stages: [variant_calling]
+tool_type: cli
+tags: [variant, snp, haplotype]
+execution:
+  container: quay.io/biocontainers/freebayes:1.3.10--h3752d28_1
+  container_runtime: docker
+  mode: command
+  command: >-
+    samtools faidx {inputs.reference} 2>> {outdir}/freebayes.log && freebayes -f {inputs.reference} {inputs.bam} > {outdir}/{sample}.vcf 2>> {outdir}/freebayes.log
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: bam, type: file, format: bam, required: true}
+params: []
+outputs:
+  - {name: vcf, type: file, path: "{sample}.vcf"}
+  - {name: log, type: file, path: "freebayes.log"}
+results:
+  - {id: vcf, path: "{sample}.vcf", format: vcf, description: 变异检测结果 VCF, primary: true, preview: true}
+metrics:
+  - id: vcf_file
+    label: 变异 VCF
+    type: int
+    source: {kind: files, file: "*.vcf", aggregate: count}
+    reference: ">= 1"
+    meaning: 变异检测结果 VCF 是否生成。
+interpretation:
+  rules:
+    - id: no_vcf
+      when: vcf_file < 1
+      level: critical
+      title: 未生成 VCF
+      message: FreeBayes 未输出变异结果。
+      suggestion: 检查 BAM 索引、参考 FASTA 与reads 格式。
+  disclaimer: 跨物种比对仅验证流程；真实变异检测需同源 BAM/参考。
+report:
+  title: FreeBayes 变异检测报告
