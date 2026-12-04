@@ -1,0 +1,46 @@
+schema_version: "1.0"
+id: plink
+name: PLINK
+version: "1.90"
+summary: 全基因组关联与群体遗传分析经典工具（PLINK 1.9）
+homepage: https://www.cog-genomics.org/plink/1.9/
+repo: https://github.com/chrchang/plink-ng
+license: GPL-3.0
+omics: [genomics, population_genomics]
+stages: [gwas_analysis, qc_preprocessing]
+tool_type: cli
+tags: [gwas, genotypes, plink]
+execution:
+  container: quay.io/biocontainers/plink:1.90--hb500b64_0
+  container_runtime: docker
+  mode: command
+  command: >-
+    cp {inputs.bed} {outdir}/data.bed && cp {inputs.bim} {outdir}/data.bim && cp {inputs.fam} {outdir}/data.fam && plink --bfile {outdir}/data --freq --out {outdir}/{sample}_freq > {outdir}/plink.log 2>&1
+inputs:
+  - {name: bed, type: file, format: bed, required: true}
+  - {name: bim, type: file, format: bim, required: true}
+  - {name: fam, type: file, format: fam, required: true}
+params: []
+outputs:
+  - {name: freq, type: file, path: "{sample}_freq.frq"}
+  - {name: log, type: file, path: "plink.log"}
+results:
+  - {id: freq, path: "{sample}_freq.frq", format: tsv, description: 等位基因频率表, primary: true, preview: true}
+metrics:
+  - id: freq_table
+    label: 频率表
+    type: int
+    source: {kind: files, file: "*_freq.frq", aggregate: count}
+    reference: ">= 1"
+    meaning: 等位基因频率表是否生成。
+interpretation:
+  rules:
+    - id: no_freq
+      when: freq_table < 1
+      level: critical
+      title: 未生成频率表
+      message: PLINK 未输出 .frq 文件。
+      suggestion: 检查 .bed/.bim/.fam 三件套是否完整且同名。
+  disclaimer: 频率基于所给样本，群体解释需考虑采样设计。
+report:
+  title: PLINK 频率分析报
