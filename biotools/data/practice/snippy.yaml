@@ -1,0 +1,32 @@
+schema_version: '1.0'
+tool: snippy
+dataset: fasta-ecoli-reference
+title: Snippy：真实 E. coli reads SNP 检测
+description: 用真实 ENA DRR205447 双端 reads 与 E. coli K-12 参考运行 Snippy，观察 SNP VCF 输出。
+inputs:
+- name: reference
+  path: ecoli_ref.fna
+  type: file
+- name: r1
+  path: R1.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+- name: r2
+  path: R2.fastq.gz
+  type: file
+  dataset: fastq-pe-ecoli
+params:
+  threads: 2
+expect:
+  status: success
+  metrics:
+    snps_vcf: snps_vcf >= 1
+steps:
+- title: 准备
+  text: 解压 E. coli K-12 参考与 ENA 真实双端 reads。
+- title: 运行
+  text: biotools practice run snippy。
+- title: 解读
+  text: ST131 reads 对 K-12 参考会产生大量 SNP；真实解释需同源参考。
+runtime: medium
+notes: 参考来自 NCBI RefSeq GCF_000005845.2，reads 来自 ENA DRR205447，均为真实公开数据。
