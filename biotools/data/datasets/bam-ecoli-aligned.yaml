@@ -1,0 +1,30 @@
+schema_version: "1.0"
+id: bam-ecoli-aligned
+title: Aligned E. coli DRR205447 BAM (with BAI)
+description: 由真实 ENA DRR205447 双端 reads 比对到 NCBI RefSeq E. coli K-12 参考基因组得到的 BAM 与 BAI 索引。
+format: bam
+omics: [genomics]
+stages: [alignment_assembly, variant_calling]
+source:
+  type: ncbi
+  accession: DRR205447
+  url: https://www.ebi.ac.uk/ena/browser/view/DRR205447
+  license: "ENA public data; NCBI RefSeq public data"
+  provenance: >-
+    Derived from public ENA DRR205447 reads and NCBI RefSeq GCF_000005845.2 by
+    scripts/derive_ecoli_bam.py: bowtie2 2.5.5 alignment + samtools 1.21 sort/index.
+    Deterministic from public data; no synthetic alignments.
+  citation: "ENA DRR205447"
+files:
+  - name: ecoli_aligned.bam
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/ecoli_aligned.bam
+    sha256: cb74fe1f857a0170328b5019fe323a0a63a249af7e9ee847715abad37c690454
+    size_bytes: 2961796
+    unpack: none
+  - name: ecoli_aligned.bam.bai
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/ecoli_aligned.bam.bai
+    sha256: 35b837a498eb0931b29ec528000ae8490392badb99d9dfcc65378d890db94909
+    size_bytes: 7608
+    unpack: none
+tags: [bam, ecoli, alignment, variant]
+notes: 派生比对结果，非原始测序数据；由公开数据与脚本确定性生成。
