@@ -1,0 +1,25 @@
+schema_version: "1.0"
+id: msa-protein
+title: Real protein MSA (20 sequences)
+description: 由公开蛋白序列集合经 MAFFT 比对得到的真实多序列比对，用于 MSA 修剪与系统发育流程验证。
+format: fasta
+omics: [proteomics, evolution]
+stages: [phylogenetic_analysis, qc_preprocessing]
+source:
+  type: other
+  url: https://gist.github.com/maxall41/98c985ce206b7f3d7308f113e95f733c
+  license: "Public GitHub gist"
+  provenance: >-
+    Sequences from a public GitHub gist (maxall41/fold.fasta); 20 sequences
+    (>=80 aa) selected and aligned with MAFFT 7.470 in a biocontainer via
+    scripts/derive_protein_msa.py. Deterministic from public data.
+  citation: "Public gist; sequences are real deposited antibody fragments"
+files:
+  - name: protein_msa.fa
+    url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/protein_msa.fa
+    sha256: 8b91b9fec9807b8d5d00e5ba80571eda09372337db285e13d20b7a90725a31e4
+    size_bytes: 8007
+    unpack: none
+tags: [msa, protein, phylogeny]
+notes: >-
+  来源序列不是单一同源家族；此 MSA 用于格式/修剪/建树流程验证，不做生物学推断。
