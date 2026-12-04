@@ -1,0 +1,47 @@
+schema_version: "1.0"
+id: kallisto
+name: kallisto
+version: "0.52.0"
+summary: 基于 k-mer 的快速转录本定量（伪比对）
+homepage: https://pachterlab.github.io/kallisto/
+repo: https://github.com/pachterlab/kallisto
+license: BSD-3-Clause
+omics: [transcriptomics]
+stages: [quantification]
+tool_type: cli
+tags: [quantification, kmer, rna-seq]
+execution:
+  container: quay.io/biocontainers/kallisto:0.52.0--hd638d68_1
+  container_runtime: docker
+  mode: command
+  command: >-
+    kallisto index -i {outdir}/ref.idx {inputs.reference} > {outdir}/index.log 2>&1 && kallisto quant -i {outdir}/ref.idx -o {outdir}/quant -t {params.threads} {inputs.r1} {inputs.r2} > {outdir}/quant.log 2>&1
+inputs:
+  - {name: reference, type: file, format: fasta, required: true}
+  - {name: r1, type: file, format: fastq, required: true}
+  - {name: r2, type: file, format: fastq, required: true}
+params:
+  - {name: threads, type: int, default: 4, flag: "-t", exclude_from_flags: true}
+outputs:
+  - {name: abundance, type: file, path: "quant/abundance.tsv"}
+  - {name: log, type: file, path: "quant.log"}
+results:
+  - {id: abundance, path: "quant/abundance.tsv", format: tsv, description: 表达定量表, primary: true, preview: true}
+metrics:
+  - id: abundance_table
+    label: 定量表
+    type: int
+    source: {kind: files, file: "quant/abundance.tsv*", aggregate: count}
+    reference: ">= 1"
+    meaning: 表达定量表是否生成。
+interpretation:
+  rules:
+    - id: no_abundance
+      when: abundance_table < 1
+      level: critical
+      title: 未生成定量表
+      message: kallisto 未输出 abundance.tsv。
+      suggestion: 检查参考 FASTA 与 reads 格式。
+  disclaimer: 此处用基因组 FASTA 建索引仅验证流程；真实定量应使用转录组 FASTA。
+report:
+  title: kallisto 定量报告
