@@ -246,6 +246,7 @@ tools:
     install: {bioconda: sourmash, pip: sourmash}
     io: {in: [fasta, fastq, sig], out: [sig, csv, txt]}
     tags: [minhash, sketching, metagenomics]
+    wrapper: {status: runnable, spec: specs/sourmash.yaml}
 
   - id: maxbin2
     name: MaxBin 2.0
