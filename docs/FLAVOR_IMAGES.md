@@ -39,7 +39,7 @@
 
 ### 1. `qc` — 测序数据与质控
 ```dockerfile
-FROM condaforge/mambaforge:24.7
+FROM condaforge/miniforge3:latest
 RUN mamba create -n qc -c bioconda -c conda-forge \
       fastp=0.23.4 fastqc=0.12.1 cutadapt=4.9 trimmomatic=0.39 \
       filtlong=0.3.1 nanoplot=1.41.0 multiqc=1.21 jellyfish=2.2.6 \
@@ -51,7 +51,7 @@ COPY --from=ghcr.io/petri-ops/biotools-hub:latest /usr/local/bin/biotools /usr/l
 
 ### 2. `alignment` — 比对、组装与注释
 ```dockerfile
-FROM condaforge/mambaforge:24.7
+FROM condaforge/miniforge3:latest
 RUN mamba create -n align -c bioconda -c conda-forge \
       bwa-mem2=2.3 bowtie2=2.5.5 minimap2=2.28 chromap=0.3.2 \
       spades=4.3.0 megahit=1.2.9 quast=5.2.0 samtools=1.21 prokka=1.14.6 -y \
@@ -62,7 +62,7 @@ ENV PATH=/opt/conda/envs/align/bin:$PATH
 
 ### 3. `variant` — 变异检测与群体遗传
 ```dockerfile
-FROM condaforge/mambaforge:24.7
+FROM condaforge/miniforge3:latest
 RUN mamba create -n variant -c bioconda -c conda-forge \
       bcftools=1.21 freebayes=1.3.10 snippy=4.6.0 vcftools=0.1.17 \
       plink=1.90 samtools=1.21 bwa=0.7.18 -y \
