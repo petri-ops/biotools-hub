@@ -1,5 +1,7 @@
 FROM condaforge/miniforge3:latest
 
+# QC flavor: preinstalled, version-locked QC/preprocessing tools.
+# The biotools CLI stays on the host; this image is the analysis environment.
 RUN mamba create -n qc -c bioconda -c conda-forge \
       fastp=0.23.4 fastqc=0.12.1 cutadapt=4.9 trimmomatic=0.39 \
       filtlong=0.3.1 nanoplot=1.41.0 multiqc=1.21 jellyfish=2.2.6 \
@@ -8,7 +10,4 @@ RUN mamba create -n qc -c bioconda -c conda-forge \
 
 ENV PATH=/opt/conda/envs/qc/bin:$PATH
 
-COPY --from=ghcr.io/petri-ops/biotools-hub:latest /usr/local/bin/biotools /usr/local/bin/biotools
-ENV BIOTOOLS_DISABLE_CONTAINER=1
-
-ENTRYPOINT ["biotools"]
+ENTRYPOINT ["/bin/bash"]
