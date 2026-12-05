@@ -1,4 +1,4 @@
-FROM condaforge/mambaforge:24.7
+FROM condaforge/miniforge3:latest
 
 RUN mamba create -n qc -c bioconda -c conda-forge \
       fastp=0.23.4 fastqc=0.12.1 cutadapt=4.9 trimmomatic=0.39 \
