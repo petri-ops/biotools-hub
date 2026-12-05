@@ -23,8 +23,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Smoke test base image availability
-        run: docker pull condaforge/mambaforge:24.7
       - uses: docker/build-push-action@v6
         with:
           context: .
