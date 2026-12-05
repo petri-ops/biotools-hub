@@ -1,10 +1,11 @@
 FROM condaforge/miniforge3:latest
 
-# Alignment/assembly flavor: preinstalled tool set. The biotools CLI stays on
-# the host. Exact per-tool versions are guaranteed by individual specs and
-# their biocontainers images; this flavor provides a compatible environment.
+# Alignment flavor: fast short-read aligners + SAM/BAM utilities.
+# Assembly tools (SPAdes, MEGAHIT) and annotation (PROKKA) are excluded
+# because their conda dependency graphs make image builds unreliable;
+# use their individual biocontainers images via spec instead.
 RUN mamba create -n align -c bioconda -c conda-forge \
-      bwa-mem2 bowtie2 minimap2 chromap spades megahit quast samtools prokka -y \
+      bwa-mem2 bowtie2 minimap2 chromap samtools quast -y \
     && conda clean -afy
 
 ENV PATH=/opt/conda/envs/align/bin:$PATH
