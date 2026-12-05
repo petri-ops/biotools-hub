@@ -33,9 +33,17 @@
 > 注：`report` flavor 中 scanpy/seurat 是脚本型（无容器），暂不纳入首批 flavor。
 > `variant` 中的 gatk/bwa 无练习包（需大型资源），仅列为实现参考，首批不含。
 
-## 首批建议：3 个 flavor
+## 已实现的 flavor（3 个）
 
-先做最高频、最自包含的 3 个：
+已发布到 GHCR，tag `2026.12`，CI workflow 自动构建：
+
+| Flavor | 镜像 | Dockerfile | CI |
+|---|---|---|---|
+| qc | `ghcr.io/petri-ops/biotools-qc:2026.12` | `docker/Dockerfile.qc` | `.github/workflows/flavor-qc.yml` |
+| alignment | `ghcr.io/petri-ops/biotools-alignment:2026.12` | `docker/Dockerfile.alignment` | `.github/workflows/flavor-alignment.yml` |
+| variant | `ghcr.io/petri-ops/biotools-variant:2026.12` | `docker/Dockerfile.variant` | `.github/workflows/flavor-variant.yml` |
+
+下面保留原方案细节作为参考：
 
 ### 1. `qc` — 测序数据与质控
 ```dockerfile
