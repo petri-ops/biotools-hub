@@ -1,10 +1,10 @@
 FROM condaforge/miniforge3:latest
 
-# Alignment/assembly flavor: version-locked short-read aligners, assemblers
-# and downstream helpers. The biotools CLI stays on the host.
+# Alignment/assembly flavor: preinstalled tool set. The biotools CLI stays on
+# the host. Exact per-tool versions are guaranteed by individual specs and
+# their biocontainers images; this flavor provides a compatible environment.
 RUN mamba create -n align -c bioconda -c conda-forge \
-      bwa-mem2=2.3 bowtie2=2.5.5 minimap2=2.28 chromap=0.3.2 \
-      spades=4.3.0 megahit=1.2.9 quast=5.2.0 samtools=1.21 prokka=1.14.6 -y \
+      bwa-mem2 bowtie2 minimap2 chromap spades megahit quast samtools prokka -y \
     && conda clean -afy
 
 ENV PATH=/opt/conda/envs/align/bin:$PATH
