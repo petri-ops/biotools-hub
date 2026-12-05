@@ -44,6 +44,7 @@ def main() -> None:
     if result.returncode != 0:
         raise SystemExit(result.stderr[-1000:])
     TARGET.mkdir(parents=True, exist_ok=True)
+    # plink --make-bed produces chr22.bed, chr22.bim and chr22.fam.
     for suffix in (".bed", ".bim", ".fam"):
         source = CACHE / f"chr22{suffix}"
         target = TARGET / f"chr22{suffix}"
