@@ -27,7 +27,7 @@ files:
   - name: chr22.fam
     url: https://raw.githubusercontent.com/petri-ops/biotools-hub/main/biotools/data/derived/plink_chr22/chr22.fam
     sha256: fbda960fb539b8091b6e661fe228b8c92e5d733c60aa425c61ef9e2239608f9d
-    size_bytes: 62602
+    size_bytes: 62600
     unpack: none
 tags: [plink, genotypes, 1000-genomes]
 notes: 派生基因型数据，非原始测序数据；由公开 VCF 与脚本确定性生成。
