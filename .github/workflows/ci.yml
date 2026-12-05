@@ -62,6 +62,8 @@ jobs:
         run: python scripts/build_site.py --out site-mkdocs
       - name: Check internal links
         run: python scripts/check_site_links.py
+      - name: Quality audit
+        run: python scripts/audit_quality.py
 
   real-data:
     runs-on: ubuntu-latest
