@@ -13,7 +13,7 @@
 **原则**：
 1. **只装已验证工具**：进入 flavor 的工具必须有精确镜像 tag + 真实练习包 + 审计通过（`quality_audit.json` 零 error）。
 2. **按领域切分，不做全能镜像**：每个 flavor 对应一组分析阶段，控制体积在 3–8 GB。
-3. **版本锁定**：每个工具固定版本（与 spec version 一致），不用 `latest`。
+3. **版本策略**：flavor 内工具取 bioconda 当前兼容版本（精确版本由每个 spec 的 biocontainers 镜像单独保证）。flavor 是可选加速环境，不替代 spec 的版本锁定。
 4. **数据库不入库**：大数据库（Kraken2/BUSCO/VEP 等）仍通过挂载卷提供，不烤进镜像。
 5. **与 spec 共存**：flavor 只是可选加速路径；spec 的 `container` 字段不变，CLI 默认仍走单工具容器。
 
