@@ -24,7 +24,7 @@
 | Flavor | 工具（已验证） | 主要阶段 |
 |---|---|---|
 | **qc** | fastp, fastqc, cutadapt, trimmomatic, filtlong, nanoplot, multiqc, fastq_screen, jellyfish, sourmash | QC / 预处理 |
-| **alignment** | bwa-mem2, bowtie2, minimap2, chromap, spades, megahit, quast, samtools, prokka | 比对 / 组装 |
+| **alignment** | bwa-mem2, bowtie2, minimap2, chromap, samtools, quast | 比对 / BAM 处理（组装/注释工具用单工具容器） |
 | **quant** | htseq, stringtie, kallisto, featurecounts, salmon, deeptools | 定量 / 覆盖度 |
 | **variant** | bcftools, freebayes, snippy, vcftools, plink, gatk, bwa | 变异 / 群体遗传 |
 | **phylo** | mafft, trimal, fasttree, iqtree2, mafft | 多序列比对 / 系统发育 |
