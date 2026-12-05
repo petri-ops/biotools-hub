@@ -1,0 +1,12 @@
+FROM condaforge/miniforge3:latest
+
+# Variant flavor: version-locked variant calling and population genetics tools.
+# Large reference bundles are NOT included; mount them at runtime.
+RUN mamba create -n variant -c bioconda -c conda-forge \
+      bcftools=1.21 freebayes=1.3.10 snippy=4.6.0 vcftools=0.1.17 \
+      plink=1.90 samtools=1.21 bwa=0.7.18 -y \
+    && conda clean -afy
+
+ENV PATH=/opt/conda/envs/variant/bin:$PATH
+
+ENTRYPOINT ["/bin/bash"]
